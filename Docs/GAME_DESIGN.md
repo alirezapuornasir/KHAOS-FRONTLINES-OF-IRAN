@@ -1,146 +1,64 @@
 # KHAOS — Game Design Document
-**Version:** 1.0  
-**Status:** Approved foundation; details remain subject to playtesting.
+**Version:** 1.1 — first-release scope lock  
+**Status:** Approved production target; details remain subject to playtesting.
 
-## 1. Product vision
-Create an atmospheric, character-driven, single-player open-world action/adventure game rooted in Iranian places, everyday life, architecture, road culture and landscapes. The game combines exploration, driving, investigation, dialogue, stealth and occasional action. The experience should feel grounded and locally recognizable rather than imitate another game's map, story or assets.
+> **Scope authority:** This one-year release lock supersedes any broader or conflicting multi-city, multi-mission, open-world, driving, traffic, police, side-mission and ending plans elsewhere in this legacy design document. Only the compact standalone chapter defined here is in scope through 17 December 2027.
 
-**Player promise:** follow a personal mystery across distinct Iranian regions, build trust or lose it, and discover that the truth about one missing father is connected to a much larger hidden network.
+## 1. First-release product vision
+Create a polished, character-driven single-player action-adventure chapter rooted in an original Iranian-inspired place. The player follows one focused mystery through one compact district and one complete main mission.
 
-## 2. Identity
-- Project umbrella: KHAOS: Frontlines of Iran
-- Season-one title: BLACKLINE IRAN: THE LAST ROUTE
-- Genre: third-person open-world action, crime, driving and adventure
-- Platform: Windows PC
-- Mode: single-player
-- Languages: Persian first, English localization
-- Engine: Unreal Engine 5
-- Content creation: Blender plus original, licensed or procedurally generated assets
-- Visual identity: charcoal/black foundations, restrained crimson and deep violet accents, worn metal, natural Iranian light and believable material response.
+**Player promise:** experience a memorable, locally grounded story as Kian Farzan, investigate a personal clue, meet a small essential cast and reach a meaningful chapter conclusion.
 
-## 3. Design pillars
-1. **Place authenticity:** each region has distinct topography, architecture, street rhythm, soundscape and daily routines.
-2. **Character-first mystery:** story clues, relationships and consequences matter more than collectible volume.
-3. **Believable driving:** vehicles differ in mass, steering, braking, suspension, sound and damage.
-4. **Reactive but affordable world:** NPCs appear purposeful through schedules, local reactions and smart simulation budgets.
-5. **Readable cinematic craft:** strong composition, lighting, sound and animation without sacrificing performance.
-6. **Honest production:** no feature is marked complete without a reproducible build and a test result.
+## 2. Locked release scope
+- One compact, authored Iranian-inspired district with readable boundaries and a deliberately limited playable footprint.
+- One complete main mission with beginning, middle and ending.
+- Kian Farzan as the playable protagonist.
+- A small essential NPC cast only.
+- Basic third-person movement and camera, interaction, objective tracking, checkpoint/save, UI, dialogue and audio.
+- Clear pause, win/fail and retry behavior.
+- Windows PC, single-player; Persian first.
+- Driving is optional. Cut it entirely if a reliable prototype cannot be completed without putting the core mission or release date at risk.
 
-## 4. Story premise
-Kian Farzan, 27, is a mechanic and former professional driver. His father Reza disappeared years ago. A message from an unknown sender tells Kian not to trust what he believes about his father and gives him a location in Khorramabad. Following the clue exposes a fictional clandestine network called BLACKLINE, whose activities involve illicit information brokerage, corruption and hidden commercial dealings.
+## 3. Explicitly deferred
+The following are not part of the 17 December 2027 release: four-city open world; Khorramabad, Tehran, Isfahan and Kish as separate explorable regions; ten missions; side missions; three endings; dense traffic; advanced police simulation; multiplayer; DLC; additional countries; large crowds; broad vehicle roster and expansive economy. Reconsider only after the first chapter ships and capacity is measured.
 
-The narrative is fictional. It is not a simulation of real political or military operations and does not accuse real people or organizations.
+## 4. Story foundation
+Kian Farzan is a mechanic and former professional driver. His father Reza disappeared years ago. A message from an unknown sender points Kian toward a clue in a fictionalized Iranian district. The clue exposes a connection to BLACKLINE, a fictional clandestine information-brokerage network. The first chapter resolves its immediate mission objective while leaving the larger mystery open for a possible later release.
 
-## 5. Main cast
-- **Kian Farzan:** playable lead; practical, observant, guarded and emotionally invested in the truth. Player decisions shape his trust, restraint and willingness to take risks.
-- **Reza Farzan:** Kian's missing father; revealed through recordings, photographs, documents and other characters' memories.
-- **Soroush Kaveh:** calculating, controlled figure connected to BLACKLINE; motives are initially unclear.
-- **Farhad Rostami:** operational threat and recurring antagonist.
-- **Arman Darya:** ally who helps with driving, contacts and field support.
-- **Nika Rahimi:** analyst who interprets documents, records and digital traces.
-- **Saman Azadi:** intermediary with links to the city's informal networks.
-- **Leila Farzan:** family connection and emotional anchor who reveals parts of the family's history.
-- **Daryoush Kaveh:** ambiguous figure whose loyalties remain uncertain.
+The story is fictional and does not depict real political or military operations or accuse real people or organizations.
 
-All character names and identities are fictional. Final character bibles must include age range, silhouette, face references, clothing sets, voice, accent direction, movement style, motivation, fear, secrets, relationships and mission availability.
+## 5. Character policy
+Kian is practical, observant, guarded and emotionally invested in the truth. Supporting characters are limited to those required to make the single mission understandable and emotionally effective. Legacy names in the wider season outline are not automatically approved for this release.
 
-## 6. Season-one world
-The world is a set of authored, connected regional play spaces rather than a promise to reproduce all of Iran at 1:1 scale.
+## 6. Core gameplay loop
+Explore the compact district → notice a lead → speak to or inspect an essential story element → complete a readable objective → reach a checkpoint → resolve the mission.
 
-### Khorramabad — opening region
-A compact urban and valley environment with steep streets, mountain backdrops, residential blocks, workshops and roads toward nearby villages. Landmark inspirations include Falak-ol-Aflak Castle and Lake Kio. Opening mission: **01 — The Last Message**.
+Player verbs for the first release: walk, run, look, interact, talk, inspect and use mission-specific objects. Combat is not mandatory unless the mission prototype demonstrates it is essential and affordable.
 
-### Tehran — primary urban region
-A larger, denser district network with arterial roads, residential streets, commercial corridors, markets, industrial edges and skyline landmarks. The first vertical slice should use a compact original district inspired by the approach to Azadi Square; it must not reproduce Google map geometry. Mission 02: **City of Shadows**.
+## 7. Mission structure
+The one mission must be specified as a short sequence of testable objectives, with:
+- A clear start and player motivation.
+- A small number of authored spaces and essential actors.
+- At least one meaningful interaction or investigation beat.
+- Checkpoint and retry behavior.
+- A clear completion state and chapter ending.
+- A repeatable playtest checklist.
 
-### Isfahan — heritage and urban contrast
-A distinct district combining historic public spaces, bazaars, bridges, modern streets and workshops. Landmark inspirations include Naqsh-e Jahan Square, Si-o-se-pol and Khaju Bridge. The playable layout is an original interpretation.
+Do not add a second mission to compensate for a weak first one.
 
-### Kish — coastal finale region
-Coastal roads, marina-inspired spaces, commercial districts, hotels, beaches and fictional logistics facilities. Emphasize sea, wind, salt haze and bright reflected light.
+## 8. World and art direction
+Use an original, compact layout inspired by Iranian urban textures, architecture, signage, materials and daily life. Do not reproduce real map geometry or use Google Maps tiles, Street View imagery or Google-derived geometry. Favor modular environment pieces and a controlled art budget over sheer map size.
 
-Additional Iranian provinces and foreign countries are expansion candidates only. They are not promised for season one. Any expansion must earn its scope through story, production capacity and technical validation.
+Visual direction: grounded cinematic craft, believable scale and materials, natural Iranian light, readable silhouettes and restrained charcoal/crimson/deep-violet identity accents. Expensive rendering features are optional and must be profiled on target hardware.
 
-## 7. Main mission outline
-1. **The Last Message — Khorramabad:** receive the anonymous message, travel to its coordinates, discover a clue tied to Reza.
-2. **City of Shadows — Tehran:** arrive in Tehran, learn the city-driving loop, meet an information contact and find the first BLACKLINE connection.
-3. **The Trail — Tehran:** connect documents and locations through exploration, dialogue and a pursuit sequence.
-4. **Silent File — Tehran:** access an abandoned records location and uncover a contradiction in the accepted story of Reza's disappearance.
-5. **Blind Spot — Khorramabad:** revisit a family-linked place and recover a missing piece of context.
-6. **City of Mirrors — Isfahan:** follow an old record and discover that the case is wider than one city.
-7. **Red Line — Isfahan:** confront Farhad Rostami; player choices affect trust and access to information.
-8. **Silent Island — Kish:** pursue a clue linking BLACKLINE to the coast and commercial networks.
-9. **The Last Route — Kish:** assemble the evidence and decide whom to trust.
-10. **End of the Line — multiple regions:** resolve the season's immediate conflict, separate the group and reveal a hook for season two.
+## 9. Driving, NPCs and simulation
+Driving is a stretch feature, not a promise. No traffic simulation or police simulation is required for the first release. Use only a few mission-essential NPCs with simple, reliable behavior. Do not build generalized city simulation systems for this chapter.
 
-## 8. Side activities
-Initial authored side-mission targets:
-- The Old Workshop: help a mechanic and uncover a family clue.
-- The Missing Driver: locate a driver holding a useful lead.
-- Family File: investigate a supporting character's past.
-- Unknown Route: discover an optional road or location.
-- The Last Call: help an NPC whose history intersects with BLACKLINE.
+## 10. UI and audio
+Required: title/pause flow, objective display, interaction feedback, checkpoint/save feedback, subtitles/dialogue presentation and clear win/fail/retry states. Audio must include essential ambience, interaction feedback and mission-critical dialogue or equivalent text presentation. Use original or properly licensed material.
 
-Further side content is gated until the core loop is fun and stable.
+## 11. First vertical-slice acceptance
+A new tester can launch the Windows build, control Kian in the compact district, understand the objective, interact with required story elements, reach checkpoints, complete the mission and see the ending without a blocking bug. Save/reload must preserve the documented checkpoint state. The same test must be repeatable on the declared minimum PC.
 
-## 9. Endings
-Three ending families are planned:
-- **Truth:** Kian uncovers much of the truth but pays a serious personal cost.
-- **Betrayal:** a misplaced act of trust fractures the group.
-- **Unknown Route:** Kian refuses a simple resolution and follows a new lead.
-The exact branching logic, flags and scene requirements must be specified before mission implementation.
-
-## 10. Core gameplay loop
-Explore → notice a lead → talk, inspect or drive → choose an approach → complete a mission objective → receive a consequence or new clue → improve access, relationships or resources.
-
-### Player verbs
-Walk, run, look, interact, talk, inspect, drive, exit/enter a vehicle, navigate, hide, evade, and use mission-specific tools. Combat is a supporting system, not the sole identity of the game.
-
-## 11. Driving and vehicles
-The first prototype uses one original sedan inspired by the general class and era of a Peugeot 405, without copying protected badges or branding. Future vehicle classes may include compact cars, family sedans, taxis, vans, pickups, buses, service vehicles and SUVs.
-
-Each vehicle should have tuned parameters for mass, acceleration, top speed, braking, steering response, suspension, tire grip, engine sound and damage response. Customization is deferred until the base handling is validated.
-
-## 12. NPC and world simulation
-NPC categories: pedestrians, drivers, vendors, mechanics, guards, police, service workers and named story characters.
-
-Simulation tiers:
-- Near player: full interaction and reaction logic.
-- Mid distance: simplified schedules, movement and traffic behavior.
-- Far distance: statistical or visual representation only.
-
-NPC routines can include commuting, shopping, waiting, working and returning home. Reactions can respond to collisions, loud noises, blocked paths and witnessed events. Persistent memory is reserved for named or mission-relevant NPCs; ordinary pedestrians use lightweight state.
-
-## 13. Police and pursuit
-A fictional game-system response model progresses from normal city activity to investigation, search and active pursuit. It must be readable, fair and escapable through line-of-sight breaks and time. Avoid real-world tactical instruction; focus on game readability and player feedback.
-
-## 14. Progression and economy
-Mission rewards and optional activities provide currency. Initial spending categories: repairs, basic vehicle improvements, clothing and selected services. Avoid grind-heavy economies and pay-to-win systems. Inventory initially focuses on documents, keys, mission tools and usable items.
-
-## 15. UI/UX
-- Main menu: New Game, Continue, Load, Settings, Credits, Exit.
-- In-game HUD: mission objective, compact minimap/GPS, health/status where needed, vehicle condition and alert state.
-- Map: discovered locations, active objectives and player markers.
-- Accessibility: scalable subtitles, adjustable text size, remappable controls, independent music/dialogue/ambience levels, color-independent alert indicators and graphics presets.
-
-## 16. Audio direction
-Use original or properly licensed recordings and music. Region-specific ambience should distinguish city traffic, markets, workshops, mountain wind, birds, coast, marina and indoor reverberation. Vehicle audio should include start, idle, acceleration, gear changes, braking, tire noise, collision and shutdown. Music direction: restrained cinematic tension, dark electronic textures, emotional themes and regional acoustic color without unlicensed recordings.
-
-## 17. Visual direction
-Aim for grounded, cinematic realism. Use physically based materials, believable scale, strong composition, natural color response and selective crimson/violet accents in UI and story motifs. Build a performance budget before enabling expensive rendering features globally. Nanite, Lumen, Virtual Shadow Maps and other UE features are options, not unconditional requirements.
-
-## 18. First vertical-slice target
-A compact original Tehran district inspired by Azadi Square, one controllable Kian character, one sedan, one short complete mission, basic pedestrian/vehicle traffic, GPS/minimap, one dialogue interaction, one save/load cycle, a day/night lighting setup and representative sound. Placeholder assets are acceptable during the first mechanics pass; final art comes after the loop is validated.
-
-## 19. Explicit non-goals for the first slice
-- Full Iran or 1:1 national map.
-- Multiplayer.
-- Every building enterable.
-- Hundreds of fully simulated NPCs.
-- Foreign countries.
-- Large vehicle roster.
-- Unbounded destructibility.
-- Photorealistic assets before the core loop works.
-
-## 20. Acceptance rule
-A feature is done only when it is implemented in the target project, builds, passes its defined test, has no blocking regression and is documented with evidence. A design statement or generated image is not proof of an implemented game feature.
+## 12. Definition of done
+A feature is done only when implemented in the target Unreal project, included in a reproducible build, tested against written pass/fail criteria and recorded with evidence. A design statement, prototype in another engine, generated image or unverified asset is not proof of completion.
