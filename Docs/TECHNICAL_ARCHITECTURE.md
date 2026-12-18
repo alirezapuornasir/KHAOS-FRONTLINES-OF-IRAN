@@ -1,118 +1,75 @@
 # KHAOS Technical Architecture
 **Target engine:** Unreal Engine 5  
 **Content authoring:** Blender  
-**Target:** Windows PC, single-player
+**Target:** Windows PC, single-player  
+**First-release deadline:** 17 Dec 2027
+
+## 0. First-release architecture constraint
+This compact architecture is authoritative for the one-year standalone chapter and overrides legacy plans below that describe a national open world or generalized simulation systems.
+
+Build only what the single-district, single-mission release needs:
+- One playable third-person character and camera.
+- A small authored level/district.
+- Interaction and objective state.
+- One mission flow with checkpoints, save/load and completion/failure.
+- A small essential NPC/dialogue set.
+- Minimal UI and audio.
+- Optional driving only after the complete on-foot loop works; remove it if it threatens schedule.
+
+Do not implement world partition for multiple cities, generalized traffic, advanced police response, multiplayer, DLC systems, broad vehicle frameworks or large-scale NPC simulation for this release.
 
 ## 1. Architecture principles
 - Prefer modular systems with explicit ownership and testable interfaces.
-- Keep gameplay data separate from level-specific content.
-- Stream world regions; never load the imagined entire country at once.
-- Use data assets/tables for tuning missions, vehicles, NPC archetypes and localization.
+- Keep mission data separate from level-specific presentation.
+- Favor a single compact authored level and simple reliable persistence.
 - Keep source assets, exports and runtime assets traceable.
-- Profile before optimizing and before enabling expensive rendering features globally.
+- Profile before enabling expensive rendering features globally.
 
-## 2. Suggested Unreal modules
-- **GameInstance / Save subsystem:** global session, profile and save orchestration.
-- **World/Region subsystem:** region streaming, time, weather and world-state ownership.
-- **Mission subsystem:** mission graph, objective state, branching flags and checkpoints.
-- **Player character:** movement, camera, interaction and context actions.
-- **Vehicle framework:** handling data, enter/exit, damage state, audio hooks and tuning.
-- **NPC framework:** archetypes, schedules, perception and simulation tiers.
-- **Traffic subsystem:** lane/path data, intersections, vehicle spawning and density controls.
-- **Police response subsystem:** witness reports, alert state, search and pursuit state machine.
-- **Dialogue subsystem:** localized lines, speaker metadata, conditions and consequences.
-- **UI subsystem:** HUD, map, menus, subtitles and accessibility.
-- **Audio subsystem:** ambience zones, dialogue, vehicle audio, music states and mix snapshots.
-- **Telemetry/debug subsystem:** mission events, performance counters and reproducible bug reports.
+## 2. Minimum Unreal gameplay systems
+- **GameMode / PlayerController:** single-player chapter flow and input.
+- **Player Character:** third-person movement, camera and interaction trace.
+- **Mission component or subsystem:** objective state, activation, completion and failure.
+- **Checkpoint/Save:** explicit checkpoint identifier and required player/mission state.
+- **NPC interaction:** small set of authored dialogue/interactable actors.
+- **UI:** objective, interaction prompt, subtitles, pause and result states.
+- **Audio:** essential ambience, dialogue and feedback.
 
-## 3. Mission data model
-Each mission should define:
-- Stable mission ID and localized title/summary.
-- Preconditions and unlock conditions.
-- Ordered or branching objectives.
-- Checkpoints and failure/retry behavior.
-- Actors, locations and required assets.
-- Dialogue references and subtitles.
-- Choice flags and consequences.
-- Completion rewards and next-mission links.
-- Automated smoke-test steps.
+Keep mission logic out of a monolithic level Blueprint. Use small components and data assets where they simplify testing, not as architecture for hypothetical future content.
 
-Mission logic should not be hard-coded into a single level blueprint. Use data-driven definitions and small reusable objective components.
+## 3. Mission data and testability
+The mission should define a stable ID, localized title, preconditions, ordered objectives, checkpoint transitions, failure/retry behavior, required actors/assets, dialogue references and completion state. Each objective must have an observable pass/fail condition and a reproducible test path.
 
-## 4. Vehicle data model
-Each vehicle archetype should expose tunable data:
-- Mass and center of mass.
-- Engine torque/acceleration curve.
-- Gear ratios and shift behavior.
-- Steering response and speed sensitivity.
-- Brake strength and handbrake response.
-- Tire grip and suspension.
-- Damage thresholds and resulting handling penalties.
-- Audio event references.
-- Visual mesh, collision mesh and LODs.
-
-Start with one sedan and a controlled test course. Do not build a fleet before the handling model is accepted.
-
-## 5. NPC simulation tiers
-- **Tier 0 — Near:** full navigation, perception, interactions and animation.
-- **Tier 1 — Mid:** simplified movement and schedule transitions.
-- **Tier 2 — Far:** low-cost representation or aggregated traffic/crowd data.
-- **Tier 3 — Unloaded:** persist only required story/world state.
-
-Use deterministic seeds where practical so bugs can be reproduced.
-
-## 6. World partition and geography
-- Build authored regions as separate streaming cells or region packages.
-- Use original layouts informed by lawful geographic research.
-- Avoid Google Maps tiles, Street View imagery and Google-derived geometry.
-- If OpenStreetMap data is used, comply with ODbL and attribution requirements; verify the exact dataset and derived-work obligations before shipping.
-- Store coordinates, source provenance and attribution with imported datasets.
-- Landmark-inspired structures must be modeled as original assets and checked for applicable rights.
-
-## 7. Blender → Unreal pipeline
+## 4. Blender → Unreal pipeline
 - Maintain clean object names, real-world scale, applied transforms and sensible origins.
 - Separate render meshes and collision meshes.
 - Use consistent material slots and texture naming.
-- Export FBX or glTF/GLB according to asset type and tested import behavior.
-- Preserve editable .blend source files outside the packaged game.
-- Validate normals, tangents, UVs, collision, LODs and texture budgets in Unreal.
-- Keep an asset manifest linking each runtime asset to its source file and license.
+- Export FBX or GLB according to the asset type and a verified import test.
+- Preserve editable .blend source files.
+- Validate normals, UVs, collision, scale and texture budgets in Unreal.
+- Keep an asset manifest linking each runtime asset to its source and license.
 
-## 8. Source control and large files
+## 5. Source control and large files
 - Git stores code, config, docs, small metadata and automation.
 - Use Git LFS or a dedicated object store for large binary assets and source art.
 - Do not commit credentials, private tokens, user data or generated build artifacts.
-- Keep Unreal-generated folders (for example Intermediate, Saved, DerivedDataCache and local build output) out of source control unless a specific workflow requires otherwise.
-- Every release candidate should be traceable to a commit and build environment.
+- Keep Unreal-generated folders (Intermediate, Saved, DerivedDataCache and local build output) out of source control unless a specific workflow requires otherwise.
+- Every release candidate must be traceable to a commit and build environment.
 
-## 9. Performance budgets
-Budgets are provisional until hardware is chosen:
-- Define minimum and recommended PC specs before the vertical slice.
-- Track frame time, GPU time, CPU time, memory, streaming hitches and load times.
-- Set separate budgets for city center, traffic-heavy scenes and interior spaces.
-- Scale NPC count, shadow quality, view distance, texture resolution and effects by graphics preset.
-- Avoid treating Nanite or Lumen as mandatory if the minimum hardware cannot sustain them.
+## 6. Performance and hardware
+The minimum and recommended PC specifications remain unverified. First prove that the development PC can open and run a minimal UE5 project. Measure CPU, GPU, memory, frame time and load behavior before choosing rendering features or setting the game's minimum requirements. Do not promise high-end rendering on unvalidated hardware.
 
-## 10. Testability
-Every subsystem should expose:
-- A repeatable test map or scenario.
-- A debug view or state inspection method.
-- Clear pass/fail criteria.
-- A short regression checklist.
-- Logs that identify mission, region, build and relevant state.
+## 7. Geography and asset provenance
+Use original authored layouts informed by lawful cultural and geographic research. Do not use Google Maps tiles, Street View or Google-derived geometry. If OpenStreetMap data is used, comply with ODbL and attribution obligations and record the exact source and processing. Record author, source, license, modifications and intended use for every shipped asset.
 
-## 11. Initial project folders
-Suggested Unreal content layout:
+## 8. Suggested project content layout
 - Content/KHAOS/Core
 - Content/KHAOS/Characters
-- Content/KHAOS/Vehicles
-- Content/KHAOS/World/Regions
-- Content/KHAOS/Missions
-- Content/KHAOS/AI
+- Content/KHAOS/World/FirstDistrict
+- Content/KHAOS/Missions/Chapter01
+- Content/KHAOS/Dialogue
 - Content/KHAOS/UI
 - Content/KHAOS/Audio
 - Content/KHAOS/Materials
-- Content/KHAOS/FX
 - Content/KHAOS/Tests
 
-The exact folder structure should be created in the Unreal project and committed only after the project opens and the team validates it.
+Create these folders in the actual Unreal project only after it exists, opens and the workflow is verified.
