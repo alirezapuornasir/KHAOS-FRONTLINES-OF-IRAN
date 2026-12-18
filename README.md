@@ -1,22 +1,30 @@
 # KHAOS: Frontlines of Iran
-## BLACKLINE IRAN: THE LAST ROUTE — Season One
+## BLACKLINE IRAN: THE LAST ROUTE
 
-KHAOS is the umbrella project for an original, single-player, third-person open-world action, crime, driving and adventure game set in a fictionalized contemporary Iran. The first narrative season is **BLACKLINE IRAN: THE LAST ROUTE**.
+KHAOS is an original, single-player, third-person action-adventure for Windows PC, built with Unreal Engine 5 and Blender.
+
+### First-release scope — locked
+**Target date: 17 December 2027.** This is an aggressive target, not a guarantee.
+
+The first release is one small, polished, standalone chapter:
+- One compact, authored Iranian-inspired district (not a 1:1 real-world map).
+- One complete main mission with a clear beginning, middle and ending.
+- Kian Farzan and only the essential supporting NPCs.
+- Third-person movement and camera, interaction, objective tracking, checkpoint/save, UI and audio.
+- Driving is optional and will be cut if its prototype threatens the schedule.
+
+The four-city open world, ten missions, side missions, three endings, dense traffic, advanced police simulation, multiplayer, DLC and additional countries are explicitly deferred until after this release.
 
 ### Project status
-**Current phase: Foundation and technical validation.** This repository currently stores the authoritative design and production documents. It does not yet contain a verified Unreal Engine playable build, production-ready 3D assets, or a Windows executable.
+**Current phase: Foundation and technical validation.** The repository contains design and production documents. It does not yet contain a verified Unreal Engine playable build, production-ready 3D assets, or a Windows installer.
 
 ### Canon
-- Protagonist: Kian Farzan, 27, mechanic and former professional driver.
-- Core mystery: the disappearance of his father, Reza Farzan.
-- Central fictional network: BLACKLINE.
-- Season-one regions: Khorramabad, Tehran, Isfahan and Kish.
-- Season-one structure: 10 main missions, at least 5 side missions, 3 narrative endings.
-- Main engine target: Unreal Engine 5.
-- Main 3D content tool: Blender.
-- Target platform: Windows PC, single-player.
-- Primary language: Persian; English localization planned.
-- The world is inspired by real Iranian geography and culture but uses original game layouts and assets. Do not copy Google Maps tiles, Street View imagery, or Google-derived geometry.
+- Protagonist: Kian Farzan.
+- Central fictional mystery: the disappearance of his father, Reza Farzan.
+- Fictional network: BLACKLINE.
+- Primary language: Persian; English localization is stretch scope.
+- Target: Windows PC, single-player.
+- Engine: Unreal Engine 5; content authoring: Blender.
 
 ### Documents
 - [Game Design Document](Docs/GAME_DESIGN.md)
@@ -26,8 +34,7 @@ KHAOS is the umbrella project for an original, single-player, third-person open-
 - [Asset and Licensing Policy](Docs/ASSET_POLICY.md)
 - [Testing Strategy](Docs/TESTING.md)
 
-### Development rule
-Build a small, testable vertical slice before expanding the world. The first target is a compact, original Tehran district around a fictionalized Azadi Square/monument approach, Kian, one original 405-inspired sedan, a short mission, basic traffic and a working save/load loop. All features must be verified before being marked complete.
+### Development and licensing rules
+Build and test a small vertical slice before expanding content. Use original, procedural or properly licensed assets and record provenance. Do not copy Google Maps tiles, Street View imagery or Google-derived geometry. If OpenStreetMap data is used, comply with its license and attribution obligations.
 
-### Reality check
-This is an ambitious multi-year project. A solo creator with AI assistance still needs a narrow scope, reliable hardware, asset licensing discipline, frequent playable builds and real testing. The five-year roadmap is a planning horizon, not a guarantee of completion or AAA quality.
+A feature is complete only after it exists in the target Unreal project and passes a reproducible test. Plans, mockups and generated images are not proof of an implemented game feature.
