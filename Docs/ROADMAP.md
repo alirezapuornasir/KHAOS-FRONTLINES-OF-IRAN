@@ -1,94 +1,94 @@
 # KHAOS Production Roadmap
-**Planning horizon:** 18 Dec 2026 – 17 Dec 2031  
+**Planning horizon:** 18 Dec 2026 – 17 Dec 2027 (12 months)  
 **Target:** Windows PC, single-player, Unreal Engine 5  
-**Important:** this is a planning framework, not a delivery guarantee. Actual dates must be re-estimated after hardware, team capacity and the first playable prototype are measured.
+**Release scope:** a small, polished standalone action-adventure chapter, not the originally imagined full open-world game. This is an aggressive target, not a guarantee; hardware and prototype results may force a revised date.
 
-## Phase 0 — Foundation and feasibility
-**Target window:** Dec 2026 – May 2027  
-**Goal:** turn the concept into a buildable, technically verified project.
-- Lock the core loop, player camera and first mission scope.
-- Create project conventions, asset naming, folder structure and source-control rules.
-- Confirm a working UE5 editor environment and Blender Bridge workflow.
-- Establish target hardware tiers and a frame-time budget.
-- Create a small test map and validate import/export from Blender.
-- Create an original asset/licensing register.
-**Exit criteria:** UE project opens on the target development machine; a graybox map runs; a test mesh round-trips Blender → UE; Git LFS or an equivalent binary-asset strategy is documented; first automated or repeatable smoke test passes.
+## One-year scope lock
+The original four-city open world, ten main missions, side missions and three endings are not feasible for one solo creator in twelve months at high quality. They are deferred beyond this release.
+
+The 2027 release target:
+- One compact, authored district inspired by an Iranian city.
+- One complete main mission with a beginning, middle and ending.
+- Kian Farzan as protagonist, using a production-ready character solution.
+- One drivable vehicle only if its prototype proves reliable; otherwise cut driving.
+- A small essential NPC cast, limited interactions and one short dialogue sequence.
+- Third-person movement/camera, interaction, objective tracking, checkpoint/save, pause/settings and win/fail states.
+- Original or properly licensed assets/audio; no copied maps or branded vehicles.
+- Persian first; English subtitles only if time permits.
+- Stable Windows build and repeatable packaging checklist.
+
+## Phase 0 — Feasibility and scope lock
+**18 Dec 2026 – 15 Jan 2027**
+- Verify that the development PC can open and run a minimal UE5 project.
+- Lock the one-district/one-mission scope and defer all other regions/content.
+- Verify source control, asset provenance and a minimal Blender-to-Unreal import path.
+**Exit:** UE5 project opens and runs; hardware limits and scope are documented.
 
 ## Phase 1 — Core prototype
-**Target window:** May – Dec 2027  
-**Goal:** prove the core loop using graybox assets.
-- Third-person movement and camera.
-- Basic interaction and dialogue.
-- One drivable vehicle and enter/exit flow.
-- One compact district.
-- Mission objective and completion flow.
-- Minimal NPC pedestrian and traffic prototypes.
-- Save/load and settings.
-**Exit criteria:** a new player can complete a short mission without developer intervention; no blocking crash; repeatable build and test checklist.
+**16 Jan – 28 Feb 2027**
+- Third-person movement/camera, basic interaction and one objective.
+- Graybox the compact district.
+- Prototype driving only after movement works.
+**Exit:** a tester can play the rough core loop for several minutes without a blocking bug.
 
 ## Phase 2 — Vertical slice
-**Target window:** Dec 2027 – Sep 2028  
-**Goal:** one short section at representative final quality.
-- Kian's approved character model and animation set.
-- One production-quality vehicle.
-- One polished Tehran district.
-- One complete mission with dialogue, sound, UI and a narrative choice.
-- Representative traffic, NPC reactions, weather and lighting.
-- Performance profiling on minimum and recommended hardware.
-**Exit criteria:** the slice demonstrates the intended look, feel, audio and mission quality; content cost and production pipeline are measured.
+**1 Mar – 24 Apr 2027**
+- One short mission from start to finish.
+- Basic dialogue, objective markers, checkpoint/save, sound and UI.
+- Replace only the most visible graybox assets.
+**Exit:** one representative mission is playable end-to-end and its production cost is measured.
 
-## Phase 3 — Season-one production
-**Target window:** Sep 2028 – Sep 2030  
-**Goal:** produce the ten main missions and approved side content.
-- Build Khorramabad, Tehran, Isfahan and Kish as authored regional spaces.
-- Complete story characters, vehicles, NPC archetypes and mission systems.
-- Integrate original audio, localization and accessibility.
-- Maintain a playable internal build and regression suite.
-**Exit criteria:** content complete; all critical story paths can be completed; no known blocker prevents a full playthrough.
+## Phase 3 — Content completion
+**25 Apr – 17 Sep 2027**
+- Finish the single district and mission.
+- Complete essential character, environment, animation and audio work.
+- Add a small number of tested NPC behaviors.
+- No second city, extra story chapter or open-world systems.
+**Exit:** all promised content is present and playable.
 
-## Phase 4 — Alpha to beta
-**Target window:** Sep 2030 – Jun 2031  
-**Goal:** stabilize, balance and optimize.
-- Full playthrough testing.
-- Mission-state and save migration tests.
-- Performance and memory optimization.
-- Input, UI, subtitle and localization checks.
-- Accessibility and usability playtests.
-- Crash and regression triage.
-**Exit criteria:** content/feature lock; no known critical or blocker bugs; performance targets met on declared minimum hardware.
+## Phase 4 — Alpha, beta and optimization
+**18 Sep – 11 Nov 2027**
+- Full playthrough and save/checkpoint testing.
+- Fix crashes, mission blockers and high-priority bugs.
+- Profile frame time, memory and loading on declared minimum hardware.
+- Test with players unfamiliar with the project.
+**Exit:** content lock, no known critical bugs and acceptable performance on the stated target PC.
 
 ## Phase 5 — Polish and release
-**Target window:** Jun – Dec 2031  
-**Goal:** prepare a stable Windows release.
-- Final QA and compatibility matrix.
-- Installer/package validation.
-- Credits and third-party notices.
-- Store assets, trailer and release notes.
-- Release candidate and rollback/patch plan.
-**Exit criteria:** signed-off release candidate, tested installer, complete legal notices and a support/patch process.
+**12 Nov – 17 Dec 2027**
+- Final UI, audio mix, subtitles and accessibility basics.
+- Windows packaging and clean-machine install test.
+- Credits, asset attributions, store materials and release notes.
+**Exit:** verified Windows release build and installer, with legal notices complete.
+
+## Deferred beyond the one-year release
+- Khorramabad, Tehran, Isfahan and Kish as multiple explorable regions.
+- Ten main missions, five side missions and three branching endings.
+- Large open world, dense traffic, advanced police simulation and large NPC populations.
+- Multiplayer, online services, DLC and additional countries.
+These may be reconsidered only after the one-year game ships and actual capacity is measured.
 
 ## Weekly operating rhythm
 - Every work session: one small, reviewable increment.
-- Every increment: define objective, change, test and result.
-- Weekly: playable build or documented reason it is blocked.
-- Monthly: scope and risk review.
-- At each phase gate: test with people who did not build the feature.
+- Every increment: record objective, change, test and result.
+- Weekly: playable build or documented blocker.
+- Monthly: scope/risk review; new features require cutting something of equal effort.
 
 ## Risk register
 | Risk | Mitigation |
 |---|---|
-| Scope is too large for one creator | Prioritize a small vertical slice; cut features before expanding geography. |
-| Current PC is underpowered for UE5 production | Validate with a minimal project first; plan hardware upgrade before heavy asset production. |
-| Replit prototype diverges from UE5 target | Treat Replit as a separate prototype/tooling surface; do not assume its code ports to UE. |
-| Blender Bridge is not connected | Complete its account/Desktop/extension setup and run a test scene before relying on it. |
-| Huge binary assets overwhelm Git | Use Git LFS or object storage; keep source and metadata in Git. |
-| Asset rights are unclear | Maintain an asset register with source, license, author and attribution. |
-| Open-world simulation harms performance | Use streaming, simulation tiers, budgets and profiling. |
-| Generated assets are inconsistent | Approve style guides and reference sheets; maintain reusable materials and character sheets. |
+| One-year target is aggressive for one creator | Keep one district and one mission; use placeholders/licensed assets where sensible. |
+| Current PC may be underpowered for UE5 | Validate a minimal project before production. |
+| 3D art takes longer than expected | Reuse modular assets and limit bespoke hero assets. |
+| Driving expands scope | Treat it as optional and cut it if unstable by the vertical-slice gate. |
+| Replit prototype diverges from UE5 | Treat Replit as separate prototype/tooling only. |
+| Blender Bridge is not connected | Complete setup and verify a simple scene before relying on it. |
+| Large binary assets overwhelm Git | Use Git LFS or object storage; keep source and metadata in Git. |
+| Asset rights are unclear | Track source, license, author and attribution for every shipped asset. |
 
 ## Current next actions
 1. Confirm the development PC can run a minimal UE5 project.
 2. Complete Blender Bridge setup and verify a simple scene operation.
-3. Create the UE5 project skeleton and source-control strategy.
-4. Graybox the first compact Tehran district.
-5. Prototype movement, camera and the first mission before adding content.
+3. Create the UE5 project skeleton and asset/source-control strategy.
+4. Graybox one compact district.
+5. Prototype movement and the first mission before adding optional driving.
