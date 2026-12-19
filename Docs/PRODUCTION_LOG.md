@@ -47,3 +47,22 @@
 2. Confirm UE5 is installed and opens on the development PC; record the exact UE version and hardware result.
 3. Create and commit the minimal UE5 project skeleton only after that local editor check.
 4. Establish one reproducible Blender-to-Unreal test asset import.
+
+
+## 2026-12-19 — Day 2: UE5 feasibility gate documented
+**Status:** One production-readiness artifact committed. Unreal feasibility remains untested.
+
+### Concrete change
+- Added `Docs/UE5_FEASIBILITY_GATE.md` with a repeatable local test for opening a UE5 Third Person template, running Play-in-Editor for 10 minutes, reopening the project and recording memory/performance/crash results.
+- Recorded the currently reported PC configuration (i5-7500, RX 580 8 GB, 8 GB RAM) as owner-reported rather than independently verified. Flagged 8 GB RAM as a serious likely bottleneck without claiming a measured failure.
+- Updated the roadmap's immediate next action to use this gate before creating production content.
+
+### Checks and blockers
+- GitHub repository metadata, default branch `main`, and write permission were confirmed.
+- Read the current production log and roadmap before making this increment.
+- Blender Bridge setup and connection checks both stopped with the service message: open the Blender Bridge account and check trial/subscription. No Desktop/Blender runtime readiness could be established; no scene was touched.
+- No local UE5 runtime or development-PC telemetry is exposed in this run. UE5 install, editor launch, Play-in-Editor, asset import, automated tests and Windows packaging were not run.
+- Replit was not inspected because this increment concerns the UE5 hardware feasibility gate, not the web prototype.
+
+### Next required action
+Run the steps in `Docs/UE5_FEASIBILITY_GATE.md` on the development PC and record the exact UE version and test outcome. Separately complete Blender Bridge account/trial setup before retrying its connection check.
