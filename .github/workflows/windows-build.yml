@@ -19,6 +19,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Run source and DOM smoke tests
+        run: npm run test:smoke
       - name: Build Windows x64 installer
         run: npm run dist:win
       - name: Upload installer artifacts
