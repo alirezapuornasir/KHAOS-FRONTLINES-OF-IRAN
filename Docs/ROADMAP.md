@@ -1,94 +1,41 @@
-# KHAOS Production Roadmap
-**Planning horizon:** 18 Dec 2026 – 17 Dec 2027 (12 months)  
-**Target:** Windows PC, single-player, Unreal Engine 5  
-**Release scope:** a small, polished standalone action-adventure chapter, not the originally imagined full open-world game. This is an aggressive target, not a guarantee; hardware and prototype results may force a revised date.
+# KHAOS — Seven-day production sprint
+**Sprint:** 20–27 December 2026  
+**Delivery target:** standalone Windows build and installer, only if actually built and verified.  
+**Selected stack:** Three.js + Electron + Vite; Blender optional. No Unreal Engine or Godot.
 
-## One-year scope lock
-The original four-city open world, ten main missions, side missions and three endings are not feasible for one solo creator in twelve months at high quality. They are deferred beyond this release.
+## Locked one-week scope
+- One compact, fictional Iranian-inspired street district.
+- Kian Farzan, one short objective-driven mission.
+- Third-person movement and camera, one interactable objective.
+- Minimal mission HUD, checkpoint/save only if time permits.
+- One Windows x64 desktop package.
+- Realistic/cinematic art direction is the target, but visual fidelity must be reported honestly. Procedural blockout geometry is not final photorealistic art.
 
-The 2027 release target:
-- One compact, authored district inspired by an Iranian city.
-- One complete main mission with a beginning, middle and ending.
-- Kian Farzan as protagonist, using a production-ready character solution.
-- One drivable vehicle only if its prototype proves reliable; otherwise cut driving.
-- A small essential NPC cast, limited interactions and one short dialogue sequence.
-- Third-person movement/camera, interaction, objective tracking, checkpoint/save, pause/settings and win/fail states.
-- Original or properly licensed assets/audio; no copied maps or branded vehicles.
-- Persian first; English subtitles only if time permits.
-- Stable Windows build and repeatable packaging checklist.
+## Sprint plan
+1. **Day 1 — Desktop/runtime foundation:** Electron shell, Three.js renderer, offline asset bundling, controls and first blockout.
+2. **Day 2 — District art pass:** replace primitive blockout with a small consistent modular environment; only use assets with documented rights.
+3. **Day 3 — Kian:** final character asset or clearly documented placeholder, camera tuning and movement polish.
+4. **Day 4 — Mission loop:** interactable, objective state, short narrative beats and end condition.
+5. **Day 5 — Atmosphere/UI/audio:** lighting, post-processing only if performant, Persian/English UI decision, original/licensed audio.
+6. **Day 6 — Stability:** save/checkpoint if feasible, controls, bug fixes and performance profile.
+7. **Day 7 — Windows packaging:** build x64 installer, test launch and clean install, record exact artifact/hash and known issues.
 
-## Phase 0 — Feasibility and scope lock
-**18 Dec 2026 – 15 Jan 2027**
-- Verify that the development PC can open and run a minimal UE5 project.
-- Lock the one-district/one-mission scope and defer all other regions/content.
-- Verify source control, asset provenance and a minimal Blender-to-Unreal import path.
-**Exit:** UE5 project opens and runs; hardware limits and scope are documented.
+## Day-one increment
+- Added Electron + Vite + Three.js project under Prototype/.
+- Added a procedural fictional bazaar-street blockout, third-person proxy movement/camera, signal beacon objective and minimal HUD.
+- Removed remote font loading so the renderer does not require Google Fonts at runtime.
+- Added a Windows CI packaging workflow; it must run successfully before claiming an installer exists.
 
-## Phase 1 — Core prototype
-**16 Jan – 28 Feb 2027**
-- Third-person movement/camera, basic interaction and one objective.
-- Graybox the compact district.
-- Prototype driving only after movement works.
-**Exit:** a tester can play the rough core loop for several minutes without a blocking bug.
+## Exit criteria
+- App launches as a Windows desktop process.
+- Player can move, rotate camera, reach and interact with the objective.
+- Mission completion state is visible.
+- No blocking console/runtime errors during a 10-minute play session.
+- Windows x64 installer installs and launches on a clean Windows environment.
+- Asset provenance and third-party notices are complete.
 
-## Phase 2 — Vertical slice
-**1 Mar – 24 Apr 2027**
-- One short mission from start to finish.
-- Basic dialogue, objective markers, checkpoint/save, sound and UI.
-- Replace only the most visible graybox assets.
-**Exit:** one representative mission is playable end-to-end and its production cost is measured.
+## Risks and hard truth
+A polished, photorealistic game plus a verified installer in seven days is not guaranteed. The current source is only a graybox prototype scaffold. The existing user-reported PC (i5-7500, RX 580 8 GB, 8 GB RAM) may constrain high-quality real-time rendering and packaging. If the art or build gate fails, deliver a playable prototype and report the gap rather than mislabeling it as a finished game.
 
-## Phase 3 — Content completion
-**25 Apr – 17 Sep 2027**
-- Finish the single district and mission.
-- Complete essential character, environment, animation and audio work.
-- Add a small number of tested NPC behaviors.
-- No second city, extra story chapter or open-world systems.
-**Exit:** all promised content is present and playable.
-
-## Phase 4 — Alpha, beta and optimization
-**18 Sep – 11 Nov 2027**
-- Full playthrough and save/checkpoint testing.
-- Fix crashes, mission blockers and high-priority bugs.
-- Profile frame time, memory and loading on declared minimum hardware.
-- Test with players unfamiliar with the project.
-**Exit:** content lock, no known critical bugs and acceptable performance on the stated target PC.
-
-## Phase 5 — Polish and release
-**12 Nov – 17 Dec 2027**
-- Final UI, audio mix, subtitles and accessibility basics.
-- Windows packaging and clean-machine install test.
-- Credits, asset attributions, store materials and release notes.
-**Exit:** verified Windows release build and installer, with legal notices complete.
-
-## Deferred beyond the one-year release
-- Khorramabad, Tehran, Isfahan and Kish as multiple explorable regions.
-- Ten main missions, five side missions and three branching endings.
-- Large open world, dense traffic, advanced police simulation and large NPC populations.
-- Multiplayer, online services, DLC and additional countries.
-These may be reconsidered only after the one-year game ships and actual capacity is measured.
-
-## Weekly operating rhythm
-- Every work session: one small, reviewable increment.
-- Every increment: record objective, change, test and result.
-- Weekly: playable build or documented blocker.
-- Monthly: scope/risk review; new features require cutting something of equal effort.
-
-## Risk register
-| Risk | Mitigation |
-|---|---|
-| One-year target is aggressive for one creator | Keep one district and one mission; use placeholders/licensed assets where sensible. |
-| Current PC may be underpowered for UE5 | Validate a minimal project before production. |
-| 3D art takes longer than expected | Reuse modular assets and limit bespoke hero assets. |
-| Driving expands scope | Treat it as optional and cut it if unstable by the vertical-slice gate. |
-| Replit prototype diverges from UE5 | Treat Replit as separate prototype/tooling only. |
-| Blender Bridge is not connected | Complete setup and verify a simple scene before relying on it. |
-| Large binary assets overwhelm Git | Use Git LFS or object storage; keep source and metadata in Git. |
-| Asset rights are unclear | Track source, license, author and attribution for every shipped asset. |
-
-## Current next actions
-1. Run [Collect-UE5-Feasibility.ps1](../Tools/Collect-UE5-Feasibility.ps1) on the development PC, then complete the documented [UE5 Feasibility Gate](UE5_FEASIBILITY_GATE.md) and record the exact UE version, launch result, 10-minute Play-in-Editor result and observed memory/performance.
-2. Complete Blender Bridge account/trial setup; rerun the read-only readiness check and verify a simple scene operation only after Desktop + Blender are genuinely connected.
-3. Create the UE5 project skeleton and asset/source-control strategy only after the local editor gate passes.
-4. Graybox one compact district.
-5. Prototype movement and the first mission before adding optional driving.
+## Deferred
+All four-city/open-world content, extra missions, side missions, branching endings, driving, traffic simulation, advanced police AI, multiplayer, DLC and additional countries.
