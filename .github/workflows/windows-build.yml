@@ -1,0 +1,32 @@
+name: KHAOS Windows build
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "Prototype/**"
+      - ".github/workflows/windows-build.yml"
+    branches: [main]
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: Prototype
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Prototype/package-lock.json
+      - name: Install dependencies
+        run: npm install
+      - name: Build Windows x64 installer
+        run: npm run dist:win
+      - name: Upload installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: KHAOS-Windows-x64
+          path: Prototype/release/*.exe
+          if-no-files-found: error
+          retention-days: 14
