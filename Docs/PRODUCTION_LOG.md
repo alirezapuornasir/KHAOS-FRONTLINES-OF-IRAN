@@ -271,3 +271,20 @@ On a Windows PC with Node.js LTS installed, run npm install and npm start from P
 - The installer has not been downloaded, installed or launched on the user's Windows PC from this environment.
 - Mission progression, save/load round trip, NPC movement, audio output, GPU performance, 10-minute stability and clean-install behavior remain untested on the target PC.
 - Procedural assets remain blockout quality; the build is a testable prototype, not a finished photorealistic game.
+
+
+## 2026-12-21 — Reliability and testability pass
+**Status:** Source-level hardening and automated smoke-test gate committed; final CI result pending at the time of this log entry.
+
+### Changes
+- Cached static building/prop collision bounds instead of allocating a merged array on every movement frame.
+- Moved suspended Web Audio context resume to the user interaction path rather than retrying it every animation frame.
+- Prevented repeated keydown events from repeatedly triggering one-shot interactions and toggles.
+- Cleared held movement keys when the application loses focus.
+- Added a Node-based smoke test for JavaScript syntax, required DOM IDs and presence of core game systems.
+- Added the smoke test as a mandatory Windows workflow step before packaging.
+
+### Verification limits
+- GitHub Actions is the authoritative remote Windows build/test environment for this increment; its latest run is being checked.
+- Static smoke tests and packaging do not replace a real Electron launch, GPU rendering, mission playthrough, save/load round trip, audio device test or performance test on the target PC.
+- No local Windows session or target-PC FPS measurement is available from this environment.
