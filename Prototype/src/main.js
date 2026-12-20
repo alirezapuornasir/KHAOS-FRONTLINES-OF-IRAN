@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { createDistrictMaterials } from "./materials.js";
 import "./style.css";
 
 const root = document.querySelector("#game");
@@ -30,15 +31,7 @@ try {
   sun.shadow.camera.top = 48; sun.shadow.camera.bottom = -48;
   scene.add(sun);
 
-  const mats = {
-    asphalt: new THREE.MeshStandardMaterial({color:0x292d30,roughness:.94}),
-    stone: new THREE.MeshStandardMaterial({color:0xb5a28a,roughness:.92}),
-    plaster: new THREE.MeshStandardMaterial({color:0xc2ad91,roughness:.9}),
-    dark: new THREE.MeshStandardMaterial({color:0x333a3d,roughness:.8}),
-    teal: new THREE.MeshStandardMaterial({color:0x385c5b,roughness:.85}),
-    brass: new THREE.MeshStandardMaterial({color:0xb28a4f,metalness:.55,roughness:.42}),
-    glass: new THREE.MeshStandardMaterial({color:0x293d49,metalness:.35,roughness:.22})
-  };
+  const mats = createDistrictMaterials();
   const box = (w,h,d,mat,x,y,z,cast=true) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
     m.position.set(x,y,z); m.castShadow=cast; m.receiveShadow=true; scene.add(m); return m;
@@ -46,6 +39,15 @@ try {
 
   // Compact fictional Iranian-inspired bazaar street: authored geometry, not map-derived.
   box(180,.5,180,mats.asphalt,0,-.35,0,false);
+  // Worn curb stones and restrained lane markings add scale cues to the street.
+  for (let side of [-1, 1]) {
+    for (let z = -42; z <= 42; z += 3) {
+      box(0.42, 0.16, 2.7, mats.stone, side * 14.8, -0.02, z, false);
+    }
+  }
+  for (let z = -35; z <= 30; z += 13) {
+    box(0.12, 0.025, 4.2, new THREE.MeshStandardMaterial({ color: 0xb9ad91, roughness: 0.9 }), 0, -0.075, z, false);
+  }
   box(5,.12,100,mats.stone,-12,-.04,0,false); box(5,.12,100,mats.stone,12,-.04,0,false);
   for(let side of [-1,1]){
     for(let i=0;i<7;i++){
@@ -60,6 +62,14 @@ try {
       // Shop awning and sign fascia.
       box(5,.16,2.1,mats.brass,x,2.3,z+side*6.2,false);
       box(4.4,.65,.16,mats.dark,x,3.3,z+side*5.7,false);
+      // Small projecting balconies, railings and rooftop utility units.
+      if (i % 2 === 0) {
+        box(4.2,.16,1.15,mats.stone,x,5.25,z+side*6.25,false);
+        box(4.2,.12,.12,mats.dark,x,6.05,z+side*6.8,false);
+        for (let post=-2; post<=2; post++) box(.09,.8,.09,mats.dark,x+post*.95,5.65,z+side*6.8,false);
+      }
+      box(1.25,.8,.75,mats.dark,x+side*2.7,h+.65,z+side*3.1,false);
+      box(1.4,.1,.9,mats.stone,x+side*2.7,h+1.08,z+side*3.1,false);
     }
   }
   // Hanging lamps, cables and a distant landmark arch.
@@ -70,6 +80,13 @@ try {
     lamp.position.set(0,7.8,z); scene.add(lamp);
   }
   box(1,8,1,mats.stone,-5,4,-49); box(1,8,1,mats.stone,5,4,-49); box(11,1.2,1.2,mats.brass,0,8,-49);
+  // Street furniture: utility poles, bins and low shop-side details.
+  for (let z = -30; z <= 24; z += 18) {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.11,.16,7,8),mats.dark);
+    pole.position.set(-10,3.5,z); pole.castShadow=true; scene.add(pole);
+    box(1.1,1.25,.9,mats.teal,10,.65,z+4,false);
+  }
+
   // Player proxy with visible silhouette; production character art is a later milestone.
   const player = new THREE.Group(); scene.add(player);
   const body = new THREE.Mesh(new THREE.CapsuleGeometry(.48,1.05,5,10),new THREE.MeshStandardMaterial({color:0x252a30,roughness:.78}));
