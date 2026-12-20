@@ -177,6 +177,47 @@ try {
   function changeOutfit() { const dark=cloth.color.getHex()===0x202832; cloth.color.setHex(dark?0x344c3b:0x202832); clothLight.color.setHex(dark?0x52654b:0x343e49); toast.textContent=dark?"OUTFIT · FIELD OLIVE":"OUTFIT · URBAN DARK"; }
 
   player.position.set(0,0,18);
+
+  // Mission, NPC, world interaction, local save/load and procedural ambience.
+  const missionTitle=document.querySelector("#mission-title"), missionObjective=document.querySelector("#mission-objective"), missionProgress=document.querySelector("#mission-progress");
+  const saveStatus=document.querySelector("#save-status"), npcPanel=document.querySelector("#npc-panel"), npcLine=document.querySelector("#npc-line");
+  const missionSteps=[
+    {title:"Find the signal source",text:"Reach the transmitter in the old bazaar."},
+    {title:"Speak with the local contact",text:"Find the contact near the side street."},
+    {title:"Recover the radio component",text:"Collect the missing component from the supply crate."},
+    {title:"Restore the transmitter",text:"Return to the signal beacon and interact."},
+    {title:"Chapter complete",text:"The signal is back online. Mission complete."}
+  ];
+  let missionStep=0, componentCollected=false, npcTalked=false, npcMood="calm", lastDialogue=0;
+  function refreshMission(){const step=missionSteps[missionStep];missionTitle.textContent=step.title;missionObjective.textContent=step.text;missionProgress.style.background=`linear-gradient(90deg,#c9a36e ${missionStep/4*100}%,#ffffff22 ${missionStep/4*100}%)`;}
+  refreshMission();
+  const npc=new THREE.Group();scene.add(npc);npc.position.set(5,0,-15);
+  const npcCoat=new THREE.MeshStandardMaterial({color:0x536052,roughness:.92}), npcSkin=new THREE.MeshStandardMaterial({color:0x987052,roughness:.9});
+  const npcBody=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.72,4,8),npcCoat);npcBody.position.y=1.05;npc.add(npcBody);
+  const npcHead=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),npcSkin);npcHead.position.y=1.72;npc.add(npcHead);
+  const npcHair=new THREE.Mesh(new THREE.SphereGeometry(.225,12,8,0,Math.PI*2,0,Math.PI*.48),bootMat);npcHair.position.y=1.82;npc.add(npcHair);
+  npc.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  const npcRoute=[new THREE.Vector3(5,0,-15),new THREE.Vector3(7,0,-11),new THREE.Vector3(4,0,-8),new THREE.Vector3(5,0,-15)];
+  let npcRouteIndex=1,npcWait=1.5;
+  const pickup=new THREE.Group();scene.add(pickup);pickup.position.set(-5,0,-3);
+  const pickupMesh=new THREE.Mesh(new THREE.BoxGeometry(.48,.28,.32),new THREE.MeshStandardMaterial({color:0xb78a4d,metalness:.45,roughness:.5,emissive:0x3c2108}));pickupMesh.position.y=.35;pickup.add(pickupMesh);
+  const pickupRing=new THREE.Mesh(new THREE.TorusGeometry(.55,.025,6,24),mats.brass);pickupRing.rotation.x=Math.PI/2;pickupRing.position.y=.06;pickup.add(pickupRing);
+  function nearObject(pos,r=2.7){return player.position.distanceTo(pos)<r;}
+  function interactWorld(){
+    if(missionStep===0&&nearObject(objective.position,3.2)){missionStep=1;toast.textContent="TRANSMITTER LOCATED";refreshMission();return;}
+    if(missionStep===1&&nearObject(npc.position,3.1)){npcTalked=true;missionStep=2;npcLine.textContent="The radio part was left beside the supply crates. Take it back to the transmitter.";npcPanel.classList.remove("hidden");setTimeout(()=>npcPanel.classList.add("hidden"),4800);refreshMission();toast.textContent="CONTACT UPDATED YOUR OBJECTIVE";return;}
+    if(missionStep===2&&!componentCollected&&nearObject(pickup.position,2.6)){componentCollected=true;pickup.visible=false;missionStep=3;toast.textContent="RADIO COMPONENT RECOVERED";refreshMission();return;}
+    if(missionStep===3&&nearObject(objective.position,3.2)){missionStep=4;complete=true;toast.textContent="CHAPTER 01 COMPLETE · SIGNAL RESTORED";refreshMission();saveGame();return;}
+    if(nearObject(npc.position,3.1)){npcLine.textContent=npcMood==="alert"?"Keep your distance. The streets aren't safe.":"Stay sharp. Something is wrong with the signal.";npcPanel.classList.remove("hidden");lastDialogue=performance.now();return;}
+    toast.textContent="NOTHING TO INTERACT WITH";
+  }
+  function saveGame(){try{const data={version:1,player:{x:player.position.x,y:player.position.y,z:player.position.z,yaw,rotation:player.rotation.y},missionStep,componentCollected,npcTalked,weapon:equippedWeapon,outfit:cloth.color.getHex(),quality:graphicsQuality,stamina};localStorage.setItem("khaos-save-v1",JSON.stringify(data));saveStatus.textContent="GAME SAVED · LOCAL SLOT 01";return true;}catch(err){saveStatus.textContent="SAVE FAILED";return false;}}
+  function loadGame(){try{const raw=localStorage.getItem("khaos-save-v1");if(!raw){saveStatus.textContent="NO SAVE FOUND";return;}const d=JSON.parse(raw);if(d.version!==1)throw new Error("Unsupported save version");player.position.set(d.player.x,d.player.y,d.player.z);yaw=d.player.yaw;player.rotation.y=d.player.rotation??0;missionStep=Math.max(0,Math.min(4,d.missionStep|0));componentCollected=!!d.componentCollected;npcTalked=!!d.npcTalked;complete=missionStep===4;pickup.visible=!componentCollected;if(d.weapon==="pistol"||d.weapon==="rifle")equipWeapon(d.weapon);if(Number.isInteger(d.outfit)){cloth.color.setHex(d.outfit);clothLight.color.setHex(d.outfit===0x344c3b?0x52654b:0x343e49);}if(qualitySettings[d.quality])applyGraphicsQuality(d.quality);stamina=THREE.MathUtils.clamp(d.stamina??100,0,100);refreshMission();saveStatus.textContent="SAVE LOADED · LOCAL SLOT 01";}catch(err){saveStatus.textContent="LOAD FAILED · SAVE INVALID";console.error(err);}}
+  let audioContext=null,ambientGain=null;
+  function startAmbience(){if(audioContext)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioContext=new AC();ambientGain=audioContext.createGain();ambientGain.gain.value=.0001;ambientGain.connect(audioContext.destination);const osc=audioContext.createOscillator(),filter=audioContext.createBiquadFilter();osc.type="triangle";osc.frequency.value=68;filter.type="lowpass";filter.frequency.value=145;const gain=audioContext.createGain();gain.gain.value=.18;osc.connect(filter);filter.connect(gain);gain.connect(ambientGain);osc.start();const lfo=audioContext.createOscillator(),lfoGain=audioContext.createGain();lfo.frequency.value=.13;lfoGain.gain.value=16;lfo.connect(lfoGain);lfoGain.connect(osc.frequency);lfo.start();ambientGain.gain.setTargetAtTime(.055,audioContext.currentTime,.8);}
+  function updateNPC(dt){const target=npcRoute[npcRouteIndex],delta=target.clone().sub(npc.position);if(delta.length()<.35){npcWait-=dt;if(npcWait<=0){npcRouteIndex=(npcRouteIndex+1)%npcRoute.length;npcWait=1.2+Math.random()*1.8;}}else{delta.normalize();npc.position.addScaledVector(delta,dt*.72);npc.rotation.y=Math.atan2(delta.x,delta.z);}const distance=player.position.distanceTo(npc.position);npcMood=distance<5?"alert":"calm";npcBody.material.color.setHex(npcMood==="alert"?0x685247:0x536052);}
+  addEventListener("beforeunload",saveGame);
+
   let gaitTime=0;
 
   const objective = new THREE.Group(); scene.add(objective); objective.position.set(0,0,-35);
@@ -221,7 +262,10 @@ try {
     keys.add(e.code);
     if(e.code==="Space"&&grounded&&!crouching){verticalVelocity=7.2;grounded=false;}
     if(e.code==="ControlLeft"||e.code==="ControlRight")crouching=true;
-    if(e.code==="KeyE"&&nearObjective()&&!complete){complete=true;toast.textContent="SIGNAL RECOVERED · OBJECTIVE COMPLETE";prompt.classList.add("hidden");}
+    if(e.code==="KeyE"){interactWorld();startAmbience();}
+    if(e.code==="F5"){e.preventDefault();saveGame();}
+    if(e.code==="F9"){e.preventDefault();loadGame();}
+    if(e.code==="Escape")npcPanel.classList.add("hidden");
     if(e.code==="Digit1")equipWeapon("rifle");
     if(e.code==="Digit2")equipWeapon("pistol");
     if(e.code==="KeyP")showPhone();
@@ -233,10 +277,10 @@ try {
   renderer.domElement.addEventListener("click",()=>renderer.domElement.requestPointerLock?.());
   document.addEventListener("pointerlockchange",()=>locked=document.pointerLockElement===renderer.domElement);
   document.addEventListener("mousemove",e=>{if(locked){yaw-=e.movementX*.0022;pitch=Math.max(-.55,Math.min(.25,pitch-e.movementY*.0017));}});
-  function nearObjective(){return player.position.distanceTo(objective.position)<3.1;}
+  function nearObjective(){return missionStep===0&&player.position.distanceTo(objective.position)<3.1 || missionStep===3&&player.position.distanceTo(objective.position)<3.1;}
   const clock=new THREE.Clock();
   function animate(){
-    requestAnimationFrame(animate); const dt=Math.min(clock.getDelta(),.04);
+    requestAnimationFrame(animate); const dt=Math.min(clock.getDelta(),.04); updateNPC(dt); if(audioContext&&audioContext.state==="suspended")audioContext.resume();
     forward.set(-Math.sin(yaw),0,-Math.cos(yaw)); right.set(Math.cos(yaw),0,-Math.sin(yaw));
     const move=new THREE.Vector3();
     if(keys.has("KeyW"))move.add(forward); if(keys.has("KeyS"))move.sub(forward);
@@ -292,7 +336,10 @@ try {
     mapCtx.fillStyle="#d8ae70";mapCtx.beginPath();mapCtx.arc(THREE.MathUtils.clamp(72+(objective.position.x-player.position.x)*2.1,4,140),THREE.MathUtils.clamp(72+(objective.position.z-player.position.z)*2.1,4,140),4,0,Math.PI*2);mapCtx.fill();
     mapCtx.fillStyle="#e9eee9";mapCtx.beginPath();mapCtx.arc(72,72,3.5,0,Math.PI*2);mapCtx.fill();
     mapCtx.strokeStyle="#dce4e4";mapCtx.lineWidth=1.5;mapCtx.beginPath();mapCtx.moveTo(72,72);mapCtx.lineTo(72+Math.sin(player.rotation.y)*9,72-Math.cos(player.rotation.y)*9);mapCtx.stroke();
-    prompt.classList.toggle("hidden",!nearObjective()||complete);
+    const canInteract=nearObjective()||(missionStep===1&&nearObject(npc.position,3.1))||(missionStep===2&&!componentCollected&&nearObject(pickup.position,2.6));
+    prompt.classList.toggle("hidden",!canInteract||complete);
+    if(!componentCollected){pickup.rotation.y+=dt*.7;pickup.position.y=.04+Math.sin(performance.now()*.002)*.07;}
+    if(performance.now()-lastDialogue>5200)npcPanel.classList.add("hidden");
     renderer.render(scene,camera);
   }
   addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
