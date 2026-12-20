@@ -102,3 +102,11 @@ The user requested a broad life-simulation and character feature set. This is in
 - [x] Procedural low-level ambient drone generated with Web Audio after the first interaction key press; no external audio asset.
 - [ ] Runtime test mission progression, save/load round trip, NPC pathing, dialogue, audio unlock and browser storage behavior on Windows.
 - [ ] Replace procedural ambience with original/licensed environmental recordings and expand NPC behavior only after performance validation.
+
+
+## Windows test handoff — 21 Dec 2026
+- [x] Latest Windows x64 NSIS installer built successfully by GitHub Actions (run `50686021956`, commit `300fe6c1`).
+- [x] `KHAOS-Windows-x64` artifact uploaded (about 83 MB; expires 3 Jan 2027).
+- [x] Added `Docs/WINDOWS_TEST_GUIDE.md` with install steps, controls, mission walkthrough and manual test checklist.
+- [ ] User-side install/launch and gameplay verification on the target PC.
+- [ ] Verify mission completion, F5/F9 persistence round trip, 10-minute stability and LOW/MED/HIGH performance on the actual hardware.
