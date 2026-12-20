@@ -110,3 +110,12 @@ The user requested a broad life-simulation and character feature set. This is in
 - [x] Added `Docs/WINDOWS_TEST_GUIDE.md` with install steps, controls, mission walkthrough and manual test checklist.
 - [ ] User-side install/launch and gameplay verification on the target PC.
 - [ ] Verify mission completion, F5/F9 persistence round trip, 10-minute stability and LOW/MED/HIGH performance on the actual hardware.
+
+
+## Reliability gate — 21 Dec 2026
+- [x] Cache static collision bounds to reduce per-frame allocations.
+- [x] Resume Web Audio only on user interaction instead of retrying every animation frame.
+- [x] Ignore repeated keydown events for one-shot interactions and clear stuck keys on window blur.
+- [x] Add source syntax, DOM-ID and core-system smoke checks to the Windows CI pipeline.
+- [ ] Confirm the newest smoke-test and Windows packaging run succeeds.
+- [ ] Complete actual Windows launch, mission, save/load, audio and 10-minute stability tests on the target PC.
