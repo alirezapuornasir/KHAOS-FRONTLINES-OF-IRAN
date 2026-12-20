@@ -181,3 +181,30 @@ On a Windows PC with Node.js LTS installed, run npm install and npm start from P
 1. Confirm the Day 4 Windows CI build succeeds and inspect its artifact.
 2. On Windows, test wall sliding, corners, narrow gaps and camera behavior beside building edges.
 3. Add interaction polish and objective feedback after collision behavior is verified.
+
+
+## 2026-12-21 — Combined milestones: Days 6–8 (graphics, map, gameplay)
+**Status:** Source changes committed; Windows CI pending. No live gameplay or visual verification has been performed.
+
+### Day 6 — Graphics controls
+- Added runtime LOW / MED / HIGH graphics presets.
+- Presets adjust render resolution scale, shadow enablement/map size and fog density.
+- Medium is the default to avoid assuming the user's RX 580 / 8 GB RAM can sustain the highest setting.
+
+### Day 7 — Map and world readability
+- Added a live schematic minimap showing Kian, the objective marker and the bazaar street/building layout.
+- Added crates and barrels as authored static obstacles.
+- The map remains a handcrafted fictional prototype area, not a real geographic map or open-world map.
+
+### Day 8 — Gameplay and physical behavior
+- Added jump with gravity and grounded reset.
+- Added crouch movement and stamina-limited sprint with recovery.
+- Added crate/barrel obstacle bounds to the lightweight collision resolver.
+- Added a movement-state label and stamina bar.
+
+### Verification and limitations
+- Confirmed the Day 3 character workflow and both Day 2 art-pass workflows succeeded.
+- Day 4 collision workflow was still in progress at the time of this combined implementation.
+- Reviewed the source edits for the expected graphics, map, jump, crouch and stamina code paths.
+- No local dependency install, Vite build, Electron launch, screenshot review, Windows gameplay, collision regression, jump test or frame-rate benchmark was run.
+- Collision remains an approximate horizontal footprint test; props are static obstacles, not movable rigid bodies. The minimap is a simplified schematic, not a navigable world map. Quality presets are runtime controls, not a guarantee of stable FPS on every machine.
