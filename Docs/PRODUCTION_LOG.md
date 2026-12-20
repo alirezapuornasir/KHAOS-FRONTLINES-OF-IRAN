@@ -116,3 +116,25 @@ Run the steps in `Docs/UE5_FEASIBILITY_GATE.md` on the development PC and record
 
 ### Next required action
 On a Windows PC with Node.js LTS installed, run npm install and npm start from Prototype/; report startup errors and a screenshot/video of the first scene. Then improve one visible district block and character asset only after the runtime works. The GitHub Actions Windows workflow must complete successfully before any EXE/installer is claimed.
+
+
+## 2026-12-21 — Day 2: procedural district art pass
+**Status:** Source changes committed; Windows CI validation is running. Visual quality is improved from the initial graybox, but still not photorealistic and not yet reviewed in a live game session.
+
+### Concrete changes
+- Added `Prototype/src/materials.js` with deterministic, locally generated CanvasTextures for weathered plaster, asphalt and stone. Textures do not require external network assets.
+- Updated the Three.js district to use textured surfaces rather than flat single-color materials.
+- Added curb stones, restrained road markings, small balconies and rails, rooftop utility units, utility poles and street-side props.
+- Kept the scope constrained to one fictional street and preserved the no-map-derived-geometry rule.
+- Added no third-party art, fonts, sound or models; there are no new external asset-license claims.
+
+### Verification
+- Confirmed the source files and commits are present on the canonical `main` branch.
+- The previous Windows x64 workflow run completed successfully and uploaded an 83,249,769-byte installer artifact. This proves the earlier source revision packages; it does not verify installation or runtime gameplay.
+- A new Windows workflow for the day-two source revision was observed queued/in progress at the time of this log update. Its result is not yet known.
+- No local browser/gameplay visual inspection, Windows clean-install test, 10-minute stability test or GPU performance test was run in this session.
+
+### Next
+1. Confirm the new CI run succeeds and inspect its uploaded installer artifact.
+2. Review the build on a real Windows machine for material scale, texture repetition, lighting and frame rate.
+3. Proceed to Kian's actual character model/animation only after the district build remains stable.
