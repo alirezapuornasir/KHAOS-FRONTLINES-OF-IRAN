@@ -59,3 +59,10 @@ All four-city/open-world content, extra missions, side missions, branching endin
 - [x] Add third-person camera obstruction handling against building meshes.
 - [ ] Verify wall sliding, corners, and camera clearance in a live Windows session.
 - [ ] Extend collision coverage to selected street props only where playtesting shows it is needed.
+
+
+## Combined sprint update — Days 6, 7 and 8 (21 Dec 2026)
+- [x] Day 6: runtime graphics presets (LOW / MED / HIGH).
+- [x] Day 7: schematic minimap, objective marker and street props.
+- [x] Day 8: gravity/jump, crouch, stamina-limited sprint and prop collision.
+- [ ] Verify all new systems in the packaged Windows build and inspect actual frame rate.
