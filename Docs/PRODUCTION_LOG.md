@@ -234,3 +234,21 @@ On a Windows PC with Node.js LTS installed, run npm install and npm start from P
 - Outfit change is a material-color toggle, not a wardrobe/customization system.
 - Vehicle entry/driving, house/interior, hair presets, food, exercise, park activities, sleep, NPC dialogue, watches and mirrors remain planned work.
 - No local Vite build, Electron launch, screenshot review, Windows gameplay or FPS benchmark was run. CI result must be checked separately.
+
+
+## 2026-12-21 — Mission, save/load, world interaction, NPC and ambience foundation
+**Status:** Source implementation committed; Windows CI pending; no runtime verification.
+
+### Implemented
+- Replaced the one-step beacon interaction with a five-state mission progression: locate transmitter, contact local NPC, recover radio component, return to transmitter, chapter completion.
+- Added contextual E interactions for the transmitter, NPC contact and pickup object.
+- Added a lightweight NPC patrol across a small authored route, proximity alert color/state and short contextual dialogue.
+- Added versioned localStorage save data for player position/rotation, mission state, pickup state, weapon, outfit palette, graphics preset and stamina. F5 saves; F9 loads; beforeunload attempts autosave.
+- Added a procedural ambient low-frequency drone using Web Audio, started from a user interaction to comply with browser audio autoplay restrictions.
+- Added mission progress panel, NPC dialogue panel and save-slot status indicator.
+
+### Limitations and verification
+- NPC is a single scripted patrol/contact with proximity state, not advanced navigation, combat AI, schedules or dialogue trees.
+- Save is a single local browser/Electron profile slot, not cloud sync, multiple slots or encrypted data. Autosave on window close is best-effort.
+- Ambient audio is a synthesized drone, not recorded street ambience, footsteps, traffic, voices or spatial sound.
+- No local Vite build, Electron launch, Windows playtest, save/load round-trip, NPC behavior test or audio device test was run. CI is the next verification gate.
