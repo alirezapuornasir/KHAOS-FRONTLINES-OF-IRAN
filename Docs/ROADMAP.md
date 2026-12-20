@@ -87,7 +87,7 @@ These may be reconsidered only after the one-year game ships and actual capacity
 | Asset rights are unclear | Track source, license, author and attribution for every shipped asset. |
 
 ## Current next actions
-1. Run the documented [UE5 Feasibility Gate](UE5_FEASIBILITY_GATE.md) on the development PC and record the exact UE version, launch result, 10-minute Play-in-Editor result and observed memory/performance.
+1. Run [Collect-UE5-Feasibility.ps1](../Tools/Collect-UE5-Feasibility.ps1) on the development PC, then complete the documented [UE5 Feasibility Gate](UE5_FEASIBILITY_GATE.md) and record the exact UE version, launch result, 10-minute Play-in-Editor result and observed memory/performance.
 2. Complete Blender Bridge account/trial setup; rerun the read-only readiness check and verify a simple scene operation only after Desktop + Blender are genuinely connected.
 3. Create the UE5 project skeleton and asset/source-control strategy only after the local editor gate passes.
 4. Graybox one compact district.
