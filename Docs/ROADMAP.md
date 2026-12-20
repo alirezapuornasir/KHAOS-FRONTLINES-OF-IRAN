@@ -20,6 +20,12 @@
 6. **Day 6 — Stability:** save/checkpoint if feasible, controls, bug fixes and performance profile.
 7. **Day 7 — Windows packaging:** build x64 installer, test launch and clean install, record exact artifact/hash and known issues.
 
+## Day-two increment — district art pass
+- Added deterministic procedural CanvasTextures for worn plaster, asphalt and stone; generated locally at runtime, no external texture downloads.
+- Added modest curb stones, lane markers, projecting balconies, railings, rooftop utility details and street furniture to give the district stronger scale and lived-in cues.
+- These are still procedural materials and geometry, not photogrammetry or final authored high-poly assets.
+- Windows CI packaging was triggered for this revision; its result must be checked before calling this increment build-verified.
+
 ## Day-one increment
 - Added Electron + Vite + Three.js project under Prototype/.
 - Added a procedural fictional bazaar-street blockout, third-person proxy movement/camera, signal beacon objective and minimal HUD.
