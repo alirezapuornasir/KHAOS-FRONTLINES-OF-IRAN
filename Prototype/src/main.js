@@ -15,9 +15,21 @@ try {
   const camera = new THREE.PerspectiveCamera( sixty(), innerWidth / innerHeight, 0.1, 260 );
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setSize(innerWidth, innerHeight);
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.15));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  let graphicsQuality = "medium";
+  const qualitySettings = { low:{pixelRatio:.85,shadows:false,shadowSize:512,fog:.016}, medium:{pixelRatio:1.15,shadows:true,shadowSize:1024,fog:.012}, high:{pixelRatio:1.5,shadows:true,shadowSize:2048,fog:.009} };
+  function applyGraphicsQuality(level) {
+    graphicsQuality = qualitySettings[level] ? level : "medium";
+    const settings = qualitySettings[graphicsQuality];
+    renderer.setPixelRatio(Math.min(devicePixelRatio * settings.pixelRatio, settings.pixelRatio * 1.5));
+    renderer.setSize(innerWidth,innerHeight);
+    renderer.shadowMap.enabled=settings.shadows;
+    sun.shadow.mapSize.set(settings.shadowSize,settings.shadowSize);
+    scene.fog.density=settings.fog;
+    document.querySelectorAll("[data-quality]").forEach(button=>button.classList.toggle("selected",button.dataset.quality===graphicsQuality));
+  }
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -26,14 +38,17 @@ try {
   scene.add(new THREE.HemisphereLight(0xc9d8e2, 0x44372c, 1.8));
   const sun = new THREE.DirectionalLight(0xffd5a0, 3.2);
   sun.position.set(-28, 48, 20); sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.camera.left = -48; sun.shadow.camera.right = 48;
   sun.shadow.camera.top = 48; sun.shadow.camera.bottom = -48;
   scene.add(sun);
+  document.querySelectorAll("[data-quality]").forEach(button=>button.addEventListener("click",()=>applyGraphicsQuality(button.dataset.quality)));
+  applyGraphicsQuality("medium");
 
   const mats = createDistrictMaterials();
   const buildingMeshes = [];
   const buildingColliders = [];
+  const propColliders = [];
   const box = (w,h,d,mat,x,y,z,cast=true) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
     m.position.set(x,y,z); m.castShadow=cast; m.receiveShadow=true; scene.add(m); return m;
@@ -91,6 +106,19 @@ try {
     box(1.1,1.25,.9,mats.teal,10,.65,z+4,false);
   }
 
+  // Static street obstacles: simple authored props for navigation and collision.
+  const crateMat=new THREE.MeshStandardMaterial({color:0x72583b,roughness:.94});
+  const barrelMat=new THREE.MeshStandardMaterial({color:0x48545a,metalness:.45,roughness:.62});
+  for(const [x,z] of [[-8,5],[8,-7],[-8,-19],[8,17]]) {
+    const crate=box(1.05,1.05,1.05,crateMat,x,.525,z);
+    propColliders.push(new THREE.Box3().setFromObject(crate));
+  }
+  for(const [x,z] of [[-7,-11],[7,10]]) {
+    const barrel=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,1.15,12),barrelMat);
+    barrel.position.set(x,.575,z);barrel.castShadow=true;barrel.receiveShadow=true;scene.add(barrel);
+    propColliders.push(new THREE.Box3().setFromObject(barrel));
+  }
+
   // Kian Farzan blockout: a lightweight procedural humanoid rig, not final character art.
   const player = new THREE.Group(); scene.add(player);
   const rig = new THREE.Group(); player.add(rig);
@@ -145,8 +173,13 @@ try {
   const desiredCamera = new THREE.Vector3();
   const cameraTarget = new THREE.Vector3();
   const playerRadius = .58;
+  let verticalVelocity=0, grounded=true, crouching=false, stamina=100;
+  const staminaFill=document.querySelector("#stamina-fill");
+  const movementState=document.querySelector("#movement-state");
+  const mapCanvas=document.querySelector("#minimap");
+  const mapCtx=mapCanvas.getContext("2d");
   function resolveBuildingCollision(position) {
-    for (const bounds of buildingColliders) {
+    for (const bounds of [...buildingColliders,...propColliders]) {
       if (position.y + 2.15 < bounds.min.y || position.y > bounds.max.y) continue;
       const closestX = THREE.MathUtils.clamp(position.x,bounds.min.x,bounds.max.x);
       const closestZ = THREE.MathUtils.clamp(position.z,bounds.min.z,bounds.max.z);
@@ -166,8 +199,13 @@ try {
       }
     }
   }
-  addEventListener("keydown",e=>{keys.add(e.code); if(e.code==="KeyE" && nearObjective() && !complete){complete=true;toast.textContent="SIGNAL RECOVERED · OBJECTIVE COMPLETE";prompt.classList.add("hidden");}});
-  addEventListener("keyup",e=>keys.delete(e.code));
+  addEventListener("keydown",e=>{
+    keys.add(e.code);
+    if(e.code==="Space"&&grounded&&!crouching){verticalVelocity=7.2;grounded=false;}
+    if(e.code==="ControlLeft"||e.code==="ControlRight")crouching=true;
+    if(e.code==="KeyE"&&nearObjective()&&!complete){complete=true;toast.textContent="SIGNAL RECOVERED · OBJECTIVE COMPLETE";prompt.classList.add("hidden");}
+  });
+  addEventListener("keyup",e=>{keys.delete(e.code);if(e.code==="ControlLeft"||e.code==="ControlRight")crouching=false;});
   renderer.domElement.addEventListener("click",()=>renderer.domElement.requestPointerLock?.());
   document.addEventListener("pointerlockchange",()=>locked=document.pointerLockElement===renderer.domElement);
   document.addEventListener("mousemove",e=>{if(locked){yaw-=e.movementX*.0022;pitch=Math.max(-.55,Math.min(.25,pitch-e.movementY*.0017));}});
@@ -180,11 +218,13 @@ try {
     if(keys.has("KeyW"))move.add(forward); if(keys.has("KeyS"))move.sub(forward);
     if(keys.has("KeyD"))move.add(right); if(keys.has("KeyA"))move.sub(right);
     const moving=move.lengthSq()>0;
-    const sprinting=keys.has("ShiftLeft");
+    const sprinting=keys.has("ShiftLeft")&&moving&&stamina>0&&!crouching;
+    if(sprinting)stamina=Math.max(0,stamina-dt*24);else stamina=Math.min(100,stamina+dt*(grounded?15:5));
+    const moveSpeed=crouching?2.1:(sprinting?7:4.2);
     if(moving){
       move.normalize();
       const previousX=player.position.x, previousZ=player.position.z;
-      player.position.addScaledVector(move,dt*(sprinting?7:4.2));
+      player.position.addScaledVector(move,dt*moveSpeed);
       resolveBuildingCollision(player.position);
       player.position.x=THREE.MathUtils.clamp(player.position.x,-9,9);
       player.position.z=THREE.MathUtils.clamp(player.position.z,-43,27);
@@ -198,8 +238,12 @@ try {
     rightLeg.rotation.x=THREE.MathUtils.damp(rightLeg.rotation.x,moving?-gait*.62:0,12,dt);
     leftArm.rotation.x=THREE.MathUtils.damp(leftArm.rotation.x,moving?-gait*.48:0,12,dt);
     rightArm.rotation.x=THREE.MathUtils.damp(rightArm.rotation.x,moving?gait*.48:0,12,dt);
-    rig.position.y=THREE.MathUtils.damp(rig.position.y,moving?Math.abs(gait)*.045:0,12,dt);
+    rig.position.y=THREE.MathUtils.damp(rig.position.y,(moving?Math.abs(gait)*.045:0)+(crouching?-.35:0),12,dt);
     rig.rotation.z=THREE.MathUtils.damp(rig.rotation.z,moving?(sprinting?-.035:-.018):0,10,dt);
+    verticalVelocity-=18*dt;player.position.y+=verticalVelocity*dt;
+    if(player.position.y<=0){player.position.y=0;verticalVelocity=0;grounded=true;}
+    movementState.textContent=crouching?"CROUCH":sprinting?"SPRINT":!grounded?"AIRBORNE":"READY";
+    staminaFill.style.width=stamina.toFixed(0)+"%";
     cameraTarget.set(player.position.x,1.3,player.position.z);
     const offset=new THREE.Vector3(Math.sin(yaw)*6,3.1+pitch*3,Math.cos(yaw)*6);
     desiredCamera.copy(cameraTarget).add(offset);
@@ -211,6 +255,13 @@ try {
     camera.position.lerp(desiredCamera,1-Math.pow(.001,dt));
     camera.lookAt(cameraTarget);
     objective.rotation.y+=dt*.45; beacon.material.emissiveIntensity=1.1+Math.sin(performance.now()*.003)*.35;
+    mapCtx.clearRect(0,0,144,144);mapCtx.fillStyle="#101820";mapCtx.fillRect(0,0,144,144);
+    mapCtx.strokeStyle="#8b806b";mapCtx.lineWidth=7;mapCtx.beginPath();mapCtx.moveTo(72,5);mapCtx.lineTo(72,139);mapCtx.stroke();
+    mapCtx.strokeStyle="#8c806c";mapCtx.lineWidth=4;
+    for(let i=0;i<7;i++){const y=18+i*18;mapCtx.strokeRect(16,y,28,12);mapCtx.strokeRect(100,y,28,12);}
+    mapCtx.fillStyle="#d8ae70";mapCtx.beginPath();mapCtx.arc(THREE.MathUtils.clamp(72+(objective.position.x-player.position.x)*2.1,4,140),THREE.MathUtils.clamp(72+(objective.position.z-player.position.z)*2.1,4,140),4,0,Math.PI*2);mapCtx.fill();
+    mapCtx.fillStyle="#e9eee9";mapCtx.beginPath();mapCtx.arc(72,72,3.5,0,Math.PI*2);mapCtx.fill();
+    mapCtx.strokeStyle="#dce4e4";mapCtx.lineWidth=1.5;mapCtx.beginPath();mapCtx.moveTo(72,72);mapCtx.lineTo(72+Math.sin(player.rotation.y)*9,72-Math.cos(player.rotation.y)*9);mapCtx.stroke();
     prompt.classList.toggle("hidden",!nearObjective()||complete);
     renderer.render(scene,camera);
   }
