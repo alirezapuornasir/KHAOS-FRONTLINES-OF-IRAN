@@ -1,0 +1,32 @@
+{
+  "name": "khaos-frontlines-of-iran",
+  "version": "0.1.0",
+  "private": true,
+  "description": "KHAOS: a compact cinematic third-person action-adventure prototype",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "desktop": "electron .",
+    "start": "concurrently -k \"npm:dev\" \"npm:desktop\"",
+    "build": "vite build",
+    "dist:win": "npm run build && electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "three": "^0.171.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "vite": "^6.0.7",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.khaos.frontlinesiran",
+    "productName": "KHAOS Frontlines of Iran",
+    "directories": { "output": "release" },
+    "files": ["dist/**/*", "electron/**/*", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
