@@ -32,6 +32,8 @@ try {
   scene.add(sun);
 
   const mats = createDistrictMaterials();
+  const buildingMeshes = [];
+  const buildingColliders = [];
   const box = (w,h,d,mat,x,y,z,cast=true) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
     m.position.set(x,y,z); m.castShadow=cast; m.receiveShadow=true; scene.add(m); return m;
@@ -52,7 +54,9 @@ try {
   for(let side of [-1,1]){
     for(let i=0;i<7;i++){
       const z=-38+i*12, h=9+(i%3)*2, w=10+(i%2)*2, x=side*20;
-      box(w,h,11,i%3===0?mats.teal:mats.plaster,x,h/2,z);
+      const building = box(w,h,11,i%3===0?mats.teal:mats.plaster,x,h/2,z);
+      buildingMeshes.push(building);
+      buildingColliders.push(new THREE.Box3().setFromObject(building));
       box(w+.3,.45,11.3,mats.dark,x,h+.2,z);
       for(let f=0;f<2;f++) for(let c=0;c<2;c++){
         const wx=x-side*2.7+c*5.2, wy=2.7+f*3.1;
@@ -136,6 +140,32 @@ try {
 
   const keys = new Set(); let yaw=0, pitch=-.12, locked=false, complete=false;
   const forward = new THREE.Vector3(), right = new THREE.Vector3();
+  const cameraRay = new THREE.Raycaster();
+  const cameraDirection = new THREE.Vector3();
+  const desiredCamera = new THREE.Vector3();
+  const cameraTarget = new THREE.Vector3();
+  const playerRadius = .58;
+  function resolveBuildingCollision(position) {
+    for (const bounds of buildingColliders) {
+      if (position.y + 2.15 < bounds.min.y || position.y > bounds.max.y) continue;
+      const closestX = THREE.MathUtils.clamp(position.x,bounds.min.x,bounds.max.x);
+      const closestZ = THREE.MathUtils.clamp(position.z,bounds.min.z,bounds.max.z);
+      const dx = position.x - closestX, dz = position.z - closestZ;
+      const distanceSq = dx*dx + dz*dz;
+      if (distanceSq < playerRadius*playerRadius) {
+        if (distanceSq < 1e-8) {
+          const pushX = Math.min(Math.abs(position.x-bounds.min.x),Math.abs(bounds.max.x-position.x));
+          const pushZ = Math.min(Math.abs(position.z-bounds.min.z),Math.abs(bounds.max.z-position.z));
+          if (pushX < pushZ) position.x += position.x < (bounds.min.x+bounds.max.x)/2 ? -playerRadius : playerRadius;
+          else position.z += position.z < (bounds.min.z+bounds.max.z)/2 ? -playerRadius : playerRadius;
+        } else {
+          const distance = Math.sqrt(distanceSq), push = playerRadius-distance;
+          position.x += dx/distance*push;
+          position.z += dz/distance*push;
+        }
+      }
+    }
+  }
   addEventListener("keydown",e=>{keys.add(e.code); if(e.code==="KeyE" && nearObjective() && !complete){complete=true;toast.textContent="SIGNAL RECOVERED · OBJECTIVE COMPLETE";prompt.classList.add("hidden");}});
   addEventListener("keyup",e=>keys.delete(e.code));
   renderer.domElement.addEventListener("click",()=>renderer.domElement.requestPointerLock?.());
@@ -152,9 +182,15 @@ try {
     const moving=move.lengthSq()>0;
     const sprinting=keys.has("ShiftLeft");
     if(moving){
-      move.normalize(); player.position.addScaledVector(move,dt*(sprinting?7:4.2));
+      move.normalize();
+      const previousX=player.position.x, previousZ=player.position.z;
+      player.position.addScaledVector(move,dt*(sprinting?7:4.2));
+      resolveBuildingCollision(player.position);
+      player.position.x=THREE.MathUtils.clamp(player.position.x,-9,9);
+      player.position.z=THREE.MathUtils.clamp(player.position.z,-43,27);
       player.rotation.y=Math.atan2(move.x,move.z);
       gaitTime+=dt*(sprinting?11:7.5);
+      if (Math.abs(player.position.x-previousX)+Math.abs(player.position.z-previousZ)<.0005) gaitTime-=dt*(sprinting?11:7.5);
     }
     const gait=moving?Math.sin(gaitTime):0;
     const blend=1-Math.exp(-dt*12);
@@ -164,11 +200,16 @@ try {
     rightArm.rotation.x=THREE.MathUtils.damp(rightArm.rotation.x,moving?gait*.48:0,12,dt);
     rig.position.y=THREE.MathUtils.damp(rig.position.y,moving?Math.abs(gait)*.045:0,12,dt);
     rig.rotation.z=THREE.MathUtils.damp(rig.rotation.z,moving?(sprinting?-.035:-.018):0,10,dt);
-    player.position.x=THREE.MathUtils.clamp(player.position.x,-9,9);
-    player.position.z=THREE.MathUtils.clamp(player.position.z,-43,27);
-    const target=new THREE.Vector3(player.position.x,1.3,player.position.z);
+    cameraTarget.set(player.position.x,1.3,player.position.z);
     const offset=new THREE.Vector3(Math.sin(yaw)*6,3.1+pitch*3,Math.cos(yaw)*6);
-    camera.position.lerp(target.clone().add(offset),1-Math.pow(.001,dt)); camera.lookAt(target);
+    desiredCamera.copy(cameraTarget).add(offset);
+    cameraDirection.copy(desiredCamera).sub(cameraTarget).normalize();
+    cameraRay.set(cameraTarget,cameraDirection);
+    cameraRay.far=offset.length();
+    const cameraHits=cameraRay.intersectObjects(buildingMeshes,false);
+    if(cameraHits.length) desiredCamera.copy(cameraTarget).addScaledVector(cameraDirection,Math.max(1.05,cameraHits[0].distance-.32));
+    camera.position.lerp(desiredCamera,1-Math.pow(.001,dt));
+    camera.lookAt(cameraTarget);
     objective.rotation.y+=dt*.45; beacon.material.emissiveIntensity=1.1+Math.sin(performance.now()*.003)*.35;
     prompt.classList.toggle("hidden",!nearObjective()||complete);
     renderer.render(scene,camera);
