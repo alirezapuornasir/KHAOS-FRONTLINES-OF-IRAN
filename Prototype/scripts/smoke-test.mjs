@@ -6,7 +6,7 @@ const root = process.cwd();
 const source = readFileSync(resolve(root, "src/main.js"), "utf8");
 const html = readFileSync(resolve(root, "index.html"), "utf8");
 const requiredIds = [...source.matchAll(/querySelector\(["']#([\w-]+)["']\)/g)].map((m) => m[1]);
-const missing = [...new Set(requiredIds)].filter((id) => !new RegExp('id=["\\']' + id + '["\\']').test(html));
+const missing = [...new Set(requiredIds)].filter((id) => !html.includes('id="' + id + '"') && !html.includes("id='" + id + "'"));
 if (missing.length) {
   console.error("Missing DOM elements:", missing.join(", "));
   process.exitCode = 1;
