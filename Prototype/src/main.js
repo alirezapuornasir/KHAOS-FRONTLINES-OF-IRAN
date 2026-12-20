@@ -118,6 +118,8 @@ try {
     barrel.position.set(x,.575,z);barrel.castShadow=true;barrel.receiveShadow=true;scene.add(barrel);
     propColliders.push(new THREE.Box3().setFromObject(barrel));
   }
+  // Cache static world bounds once; do not allocate a merged collider array every frame.
+  const allCollisionBounds=[...buildingColliders,...propColliders];
 
   // Kian Farzan blockout: a lightweight procedural humanoid rig, not final character art.
   const player = new THREE.Group(); scene.add(player);
@@ -214,7 +216,7 @@ try {
   function saveGame(){try{const data={version:1,player:{x:player.position.x,y:player.position.y,z:player.position.z,yaw,rotation:player.rotation.y},missionStep,componentCollected,npcTalked,weapon:equippedWeapon,outfit:cloth.color.getHex(),quality:graphicsQuality,stamina};localStorage.setItem("khaos-save-v1",JSON.stringify(data));saveStatus.textContent="GAME SAVED · LOCAL SLOT 01";return true;}catch(err){saveStatus.textContent="SAVE FAILED";return false;}}
   function loadGame(){try{const raw=localStorage.getItem("khaos-save-v1");if(!raw){saveStatus.textContent="NO SAVE FOUND";return;}const d=JSON.parse(raw);if(d.version!==1)throw new Error("Unsupported save version");player.position.set(d.player.x,d.player.y,d.player.z);yaw=d.player.yaw;player.rotation.y=d.player.rotation??0;missionStep=Math.max(0,Math.min(4,d.missionStep|0));componentCollected=!!d.componentCollected;npcTalked=!!d.npcTalked;complete=missionStep===4;pickup.visible=!componentCollected;if(d.weapon==="pistol"||d.weapon==="rifle")equipWeapon(d.weapon);if(Number.isInteger(d.outfit)){cloth.color.setHex(d.outfit);clothLight.color.setHex(d.outfit===0x344c3b?0x52654b:0x343e49);}if(qualitySettings[d.quality])applyGraphicsQuality(d.quality);stamina=THREE.MathUtils.clamp(d.stamina??100,0,100);refreshMission();saveStatus.textContent="SAVE LOADED · LOCAL SLOT 01";}catch(err){saveStatus.textContent="LOAD FAILED · SAVE INVALID";console.error(err);}}
   let audioContext=null,ambientGain=null;
-  function startAmbience(){if(audioContext)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioContext=new AC();ambientGain=audioContext.createGain();ambientGain.gain.value=.0001;ambientGain.connect(audioContext.destination);const osc=audioContext.createOscillator(),filter=audioContext.createBiquadFilter();osc.type="triangle";osc.frequency.value=68;filter.type="lowpass";filter.frequency.value=145;const gain=audioContext.createGain();gain.gain.value=.18;osc.connect(filter);filter.connect(gain);gain.connect(ambientGain);osc.start();const lfo=audioContext.createOscillator(),lfoGain=audioContext.createGain();lfo.frequency.value=.13;lfoGain.gain.value=16;lfo.connect(lfoGain);lfoGain.connect(osc.frequency);lfo.start();ambientGain.gain.setTargetAtTime(.055,audioContext.currentTime,.8);}
+  function startAmbience(){if(audioContext){if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});return;}const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioContext=new AC();ambientGain=audioContext.createGain();ambientGain.gain.value=.0001;ambientGain.connect(audioContext.destination);const osc=audioContext.createOscillator(),filter=audioContext.createBiquadFilter();osc.type="triangle";osc.frequency.value=68;filter.type="lowpass";filter.frequency.value=145;const gain=audioContext.createGain();gain.gain.value=.18;osc.connect(filter);filter.connect(gain);gain.connect(ambientGain);osc.start();const lfo=audioContext.createOscillator(),lfoGain=audioContext.createGain();lfo.frequency.value=.13;lfoGain.gain.value=16;lfo.connect(lfoGain);lfoGain.connect(osc.frequency);lfo.start();ambientGain.gain.setTargetAtTime(.055,audioContext.currentTime,.8);}
   function updateNPC(dt){const target=npcRoute[npcRouteIndex],delta=target.clone().sub(npc.position);if(delta.length()<.35){npcWait-=dt;if(npcWait<=0){npcRouteIndex=(npcRouteIndex+1)%npcRoute.length;npcWait=1.2+Math.random()*1.8;}}else{delta.normalize();npc.position.addScaledVector(delta,dt*.72);npc.rotation.y=Math.atan2(delta.x,delta.z);}const distance=player.position.distanceTo(npc.position);npcMood=distance<5?"alert":"calm";npcBody.material.color.setHex(npcMood==="alert"?0x685247:0x536052);}
   addEventListener("beforeunload",saveGame);
 
@@ -238,7 +240,7 @@ try {
   const mapCanvas=document.querySelector("#minimap");
   const mapCtx=mapCanvas.getContext("2d");
   function resolveBuildingCollision(position) {
-    for (const bounds of [...buildingColliders,...propColliders]) {
+    for (const bounds of allCollisionBounds) {
       if (position.y + 2.15 < bounds.min.y || position.y > bounds.max.y) continue;
       const closestX = THREE.MathUtils.clamp(position.x,bounds.min.x,bounds.max.x);
       const closestZ = THREE.MathUtils.clamp(position.z,bounds.min.z,bounds.max.z);
@@ -259,6 +261,8 @@ try {
     }
   }
   addEventListener("keydown",e=>{
+    if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","F5","F9"].includes(e.code))e.preventDefault();
+    if(e.repeat&&["KeyE","F5","F9","Digit1","Digit2","KeyP","KeyC","KeyF","KeyX"].includes(e.code))return;
     keys.add(e.code);
     if(e.code==="Space"&&grounded&&!crouching){verticalVelocity=7.2;grounded=false;}
     if(e.code==="ControlLeft"||e.code==="ControlRight")crouching=true;
@@ -274,13 +278,14 @@ try {
     if(e.code==="KeyX")sitting=!sitting;
   });
   addEventListener("keyup",e=>{keys.delete(e.code);if(e.code==="ControlLeft"||e.code==="ControlRight")crouching=false;});
+  addEventListener("blur",()=>{keys.clear();crouching=false;});
   renderer.domElement.addEventListener("click",()=>renderer.domElement.requestPointerLock?.());
   document.addEventListener("pointerlockchange",()=>locked=document.pointerLockElement===renderer.domElement);
   document.addEventListener("mousemove",e=>{if(locked){yaw-=e.movementX*.0022;pitch=Math.max(-.55,Math.min(.25,pitch-e.movementY*.0017));}});
   function nearObjective(){return missionStep===0&&player.position.distanceTo(objective.position)<3.1 || missionStep===3&&player.position.distanceTo(objective.position)<3.1;}
   const clock=new THREE.Clock();
   function animate(){
-    requestAnimationFrame(animate); const dt=Math.min(clock.getDelta(),.04); updateNPC(dt); if(audioContext&&audioContext.state==="suspended")audioContext.resume();
+    requestAnimationFrame(animate); const dt=Math.min(clock.getDelta(),.04); updateNPC(dt);
     forward.set(-Math.sin(yaw),0,-Math.cos(yaw)); right.set(Math.cos(yaw),0,-Math.sin(yaw));
     const move=new THREE.Vector3();
     if(keys.has("KeyW"))move.add(forward); if(keys.has("KeyS"))move.sub(forward);
