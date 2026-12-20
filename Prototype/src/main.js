@@ -87,13 +87,47 @@ try {
     box(1.1,1.25,.9,mats.teal,10,.65,z+4,false);
   }
 
-  // Player proxy with visible silhouette; production character art is a later milestone.
+  // Kian Farzan blockout: a lightweight procedural humanoid rig, not final character art.
   const player = new THREE.Group(); scene.add(player);
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(.48,1.05,5,10),new THREE.MeshStandardMaterial({color:0x252a30,roughness:.78}));
-  body.position.y=1.05; body.castShadow=true; player.add(body);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),new THREE.MeshStandardMaterial({color:0x9b7255,roughness:.9}));
-  head.position.y=1.95; head.castShadow=true; player.add(head);
+  const rig = new THREE.Group(); player.add(rig);
+  const cloth = new THREE.MeshStandardMaterial({color:0x202832,roughness:.86});
+  const clothLight = new THREE.MeshStandardMaterial({color:0x343e49,roughness:.9});
+  const skin = new THREE.MeshStandardMaterial({color:0x9b7255,roughness:.92});
+  const bootMat = new THREE.MeshStandardMaterial({color:0x17191c,roughness:.95});
+  const limb = (radius,length,material,parent,x,y,z) => {
+    const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(radius,length,4,8),material);
+    mesh.position.set(x,y,z); mesh.castShadow=true; parent.add(mesh); return mesh;
+  };
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(.39,.72,5,10),cloth);
+  torso.position.y=1.18; torso.castShadow=true; rig.add(torso);
+  const vest = new THREE.Mesh(new THREE.BoxGeometry(.72,.58,.43),clothLight);
+  vest.position.set(0,1.25,-.015); vest.castShadow=true; rig.add(vest);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.13,.15,.18,10),skin);
+  neck.position.y=1.72; rig.add(neck);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.255,16,12),skin);
+  head.position.y=1.98; head.scale.set(.92,1.08,.94); head.castShadow=true; rig.add(head);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(.258,14,8,0,Math.PI*2,0,Math.PI*.48),bootMat);
+  hair.position.set(0,2.08,.015); rig.add(hair);
+  const leftArm = new THREE.Group(), rightArm = new THREE.Group();
+  leftArm.position.set(-.48,1.48,0); rightArm.position.set(.48,1.48,0);
+  rig.add(leftArm,rightArm);
+  for (const [arm,sign] of [[leftArm,-1],[rightArm,1]]) {
+    limb(.13,.48,cloth,arm,0,-.28,0);
+    limb(.105,.38,skin,arm,0,-.72,0);
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(.11,10,8),skin);
+    hand.position.y=-.94; arm.add(hand);
+  }
+  const leftLeg = new THREE.Group(), rightLeg = new THREE.Group();
+  leftLeg.position.set(-.2,.78,0); rightLeg.position.set(.2,.78,0);
+  rig.add(leftLeg,rightLeg);
+  for (const leg of [leftLeg,rightLeg]) {
+    limb(.17,.48,cloth,leg,0,-.28,0);
+    limb(.135,.43,clothLight,leg,0,-.7,0);
+    const boot = new THREE.Mesh(new THREE.BoxGeometry(.27,.16,.42),bootMat);
+    boot.position.set(0,-.98,-.09); boot.castShadow=true; leg.add(boot);
+  }
   player.position.set(0,0,18);
+  let gaitTime=0;
 
   const objective = new THREE.Group(); scene.add(objective); objective.position.set(0,0,-35);
   const beacon = new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,2.4,12),new THREE.MeshStandardMaterial({color:0xd9ad69,emissive:0x9b5b1e,emissiveIntensity:1.3}));
@@ -115,7 +149,21 @@ try {
     const move=new THREE.Vector3();
     if(keys.has("KeyW"))move.add(forward); if(keys.has("KeyS"))move.sub(forward);
     if(keys.has("KeyD"))move.add(right); if(keys.has("KeyA"))move.sub(right);
-    if(move.lengthSq()>0){move.normalize(); player.position.addScaledVector(move,dt*(keys.has("ShiftLeft")?9:5)); player.rotation.y=Math.atan2(move.x,move.z);}
+    const moving=move.lengthSq()>0;
+    const sprinting=keys.has("ShiftLeft");
+    if(moving){
+      move.normalize(); player.position.addScaledVector(move,dt*(sprinting?7:4.2));
+      player.rotation.y=Math.atan2(move.x,move.z);
+      gaitTime+=dt*(sprinting?11:7.5);
+    }
+    const gait=moving?Math.sin(gaitTime):0;
+    const blend=1-Math.exp(-dt*12);
+    leftLeg.rotation.x=THREE.MathUtils.damp(leftLeg.rotation.x,moving?gait*.62:0,12,dt);
+    rightLeg.rotation.x=THREE.MathUtils.damp(rightLeg.rotation.x,moving?-gait*.62:0,12,dt);
+    leftArm.rotation.x=THREE.MathUtils.damp(leftArm.rotation.x,moving?-gait*.48:0,12,dt);
+    rightArm.rotation.x=THREE.MathUtils.damp(rightArm.rotation.x,moving?gait*.48:0,12,dt);
+    rig.position.y=THREE.MathUtils.damp(rig.position.y,moving?Math.abs(gait)*.045:0,12,dt);
+    rig.rotation.z=THREE.MathUtils.damp(rig.rotation.z,moving?(sprinting?-.035:-.018):0,10,dt);
     player.position.x=THREE.MathUtils.clamp(player.position.x,-9,9);
     player.position.z=THREE.MathUtils.clamp(player.position.z,-43,27);
     const target=new THREE.Vector3(player.position.x,1.3,player.position.z);
