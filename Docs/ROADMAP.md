@@ -66,3 +66,29 @@ All four-city/open-world content, extra missions, side missions, branching endin
 - [x] Day 7: schematic minimap, objective marker and street props.
 - [x] Day 8: gravity/jump, crouch, stamina-limited sprint and prop collision.
 - [ ] Verify all new systems in the packaged Windows build and inspect actual frame rate.
+
+
+## Character & life-systems expansion — next production track
+The user requested a broad life-simulation and character feature set. This is intentionally split into deliverable systems rather than falsely labeling a single pass as complete.
+
+### Implemented foundation in this increment
+- Procedural rifle and pistol props with 1/2 equipment switching.
+- F-key melee/punch pose prototype.
+- P-key phone overlay prototype.
+- C-key two-tone outfit material toggle.
+- X-key sit/stand pose toggle.
+- These are prototype interactions using procedural meshes and poses; they are not final animation clips, detailed weapon assets, phone apps, or character customization UI.
+
+### Planned follow-on milestones (not implemented yet)
+1. Locomotion animation state machine: idle, walk, run, sprint, jump, land, crouch, punch, sit, sleep, eat, exercise, talk, pickup and phone-use clips.
+2. Vehicle system: enter/exit, seat transition, steering, acceleration, braking, collision and camera.
+3. Weapon system: inventory, reload, aiming, firing feedback, safe handling, animation, weapon models and audio.
+4. Character customization: outfit slots, hair styles, saved presets and quality character assets.
+5. Home interior: bedroom, living room, mirror, clock, phone charging, bed/sleep and furniture interactions.
+6. Activities and world locations: food, exercise, park visits, NPC conversations and activity-specific animations.
+7. Asset/art pass: original or properly licensed models, PBR materials, optimized textures, LODs and performance budgets for LOW/MED/HIGH.
+
+### Scope and quality gate
+- Cars, home interior, full inventory, food, exercise, park, sleep, detailed watch/mirror props, NPC dialogue and production animation clips are not delivered by this increment.
+- Procedural placeholders must not be presented as final realistic art.
+- Runtime, visual, animation and FPS tests remain required on Windows before calling any feature verified.
