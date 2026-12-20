@@ -252,3 +252,22 @@ On a Windows PC with Node.js LTS installed, run npm install and npm start from P
 - Save is a single local browser/Electron profile slot, not cloud sync, multiple slots or encrypted data. Autosave on window close is best-effort.
 - Ambient audio is a synthesized drone, not recorded street ambience, footsteps, traffic, voices or spatial sound.
 - No local Vite build, Electron launch, Windows playtest, save/load round-trip, NPC behavior test or audio device test was run. CI is the next verification gate.
+
+
+## 2026-12-21 — Windows build handoff and first-playtest preparation
+**Status:** Windows x64 installer build and artifact upload verified by GitHub Actions; installation and gameplay on the target PC remain unverified.
+
+### Verified in GitHub Actions
+- Latest run: `50686021956` for commit `300fe6c1e5c4dd5b4ccdba00fe3445df42d72c75`.
+- Dependency installation, Windows x64 NSIS packaging and artifact upload all completed successfully.
+- Uploaded artifact: `KHAOS-Windows-x64`, approximately 83 MB, available until 3 Jan 2027.
+- Previous mission/save/NPC increment run `50685986152` also completed successfully and uploaded its own Windows artifact.
+
+### Concrete handoff
+- Added `Docs/WINDOWS_TEST_GUIDE.md` with the exact Actions download route, installer steps, controls, mission walkthrough, save/load test and bug-report checklist.
+- Updated roadmap to distinguish successful automated packaging from still-pending real-machine gameplay verification.
+
+### Not claimed
+- The installer has not been downloaded, installed or launched on the user's Windows PC from this environment.
+- Mission progression, save/load round trip, NPC movement, audio output, GPU performance, 10-minute stability and clean-install behavior remain untested on the target PC.
+- Procedural assets remain blockout quality; the build is a testable prototype, not a finished photorealistic game.
