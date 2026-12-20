@@ -158,6 +158,24 @@ try {
     const boot = new THREE.Mesh(new THREE.BoxGeometry(.27,.16,.42),bootMat);
     boot.position.set(0,-.98,-.09); boot.castShadow=true; leg.add(boot);
   }
+
+  // Character equipment and interaction prototype: two swappable procedural weapons.
+  const weaponRoot = new THREE.Group(); weaponRoot.position.set(.36,1.08,-.42); rig.add(weaponRoot);
+  const weaponDark = new THREE.MeshStandardMaterial({color:0x20262b,metalness:.62,roughness:.48});
+  const weaponSteel = new THREE.MeshStandardMaterial({color:0x59636a,metalness:.78,roughness:.32});
+  const rifle = new THREE.Group(); weaponRoot.add(rifle);
+  const rifleBody = new THREE.Mesh(new THREE.BoxGeometry(.13,.15,.78),weaponDark); rifleBody.position.z=-.12; rifle.add(rifleBody);
+  const rifleBarrel = new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.42,8),weaponSteel); rifleBarrel.rotation.x=Math.PI/2; rifleBarrel.position.z=-.68; rifle.add(rifleBarrel);
+  const rifleStock = new THREE.Mesh(new THREE.BoxGeometry(.12,.13,.28),weaponDark); rifleStock.position.z=.38; rifle.add(rifleStock);
+  const pistol = new THREE.Group(); weaponRoot.add(pistol);
+  const pistolBody = new THREE.Mesh(new THREE.BoxGeometry(.13,.13,.34),weaponSteel); pistolBody.position.z=-.08; pistol.add(pistolBody);
+  const pistolGrip = new THREE.Mesh(new THREE.BoxGeometry(.11,.2,.13),weaponDark); pistolGrip.position.set(0,-.15,.04); pistol.add(pistolGrip);
+  let equippedWeapon = "rifle", punching = 0, sitting = false;
+  pistol.visible=false;
+  function equipWeapon(type) { equippedWeapon=type==="pistol"?"pistol":"rifle"; rifle.visible=equippedWeapon==="rifle"; pistol.visible=equippedWeapon==="pistol"; toast.textContent="EQUIPPED · "+equippedWeapon.toUpperCase(); }
+  function showPhone() { const phone=document.querySelector("#phone-panel"); phone.classList.toggle("hidden"); }
+  function changeOutfit() { const dark=cloth.color.getHex()===0x202832; cloth.color.setHex(dark?0x344c3b:0x202832); clothLight.color.setHex(dark?0x52654b:0x343e49); toast.textContent=dark?"OUTFIT · FIELD OLIVE":"OUTFIT · URBAN DARK"; }
+
   player.position.set(0,0,18);
   let gaitTime=0;
 
@@ -204,6 +222,12 @@ try {
     if(e.code==="Space"&&grounded&&!crouching){verticalVelocity=7.2;grounded=false;}
     if(e.code==="ControlLeft"||e.code==="ControlRight")crouching=true;
     if(e.code==="KeyE"&&nearObjective()&&!complete){complete=true;toast.textContent="SIGNAL RECOVERED · OBJECTIVE COMPLETE";prompt.classList.add("hidden");}
+    if(e.code==="Digit1")equipWeapon("rifle");
+    if(e.code==="Digit2")equipWeapon("pistol");
+    if(e.code==="KeyP")showPhone();
+    if(e.code==="KeyC")changeOutfit();
+    if(e.code==="KeyF")punching=.42;
+    if(e.code==="KeyX")sitting=!sitting;
   });
   addEventListener("keyup",e=>{keys.delete(e.code);if(e.code==="ControlLeft"||e.code==="ControlRight")crouching=false;});
   renderer.domElement.addEventListener("click",()=>renderer.domElement.requestPointerLock?.());
@@ -238,7 +262,13 @@ try {
     rightLeg.rotation.x=THREE.MathUtils.damp(rightLeg.rotation.x,moving?-gait*.62:0,12,dt);
     leftArm.rotation.x=THREE.MathUtils.damp(leftArm.rotation.x,moving?-gait*.48:0,12,dt);
     rightArm.rotation.x=THREE.MathUtils.damp(rightArm.rotation.x,moving?gait*.48:0,12,dt);
-    rig.position.y=THREE.MathUtils.damp(rig.position.y,(moving?Math.abs(gait)*.045:0)+(crouching?-.35:0),12,dt);
+    punching=Math.max(0,punching-dt);
+    const punchPose=punching>0?Math.sin((1-punching/.42)*Math.PI)*1.25:0;
+    rightArm.rotation.x=THREE.MathUtils.damp(rightArm.rotation.x,(moving?gait*.48:0)-punchPose,14,dt);
+    rig.position.y=THREE.MathUtils.damp(rig.position.y,(moving?Math.abs(gait)*.045:0)+(crouching?-.35:0)+(sitting?-.42:0),12,dt);
+    rig.rotation.x=THREE.MathUtils.damp(rig.rotation.x,sitting?-.12:0,10,dt);
+    leftLeg.rotation.x=THREE.MathUtils.damp(leftLeg.rotation.x,sitting?-.95:(moving?gait*.62:0),12,dt);
+    rightLeg.rotation.x=THREE.MathUtils.damp(rightLeg.rotation.x,sitting?-.95:(moving?-gait*.62:0),12,dt);
     rig.rotation.z=THREE.MathUtils.damp(rig.rotation.z,moving?(sprinting?-.035:-.018):0,10,dt);
     verticalVelocity-=18*dt;player.position.y+=verticalVelocity*dt;
     if(player.position.y<=0){player.position.y=0;verticalVelocity=0;grounded=true;}
