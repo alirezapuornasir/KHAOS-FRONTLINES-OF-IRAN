@@ -160,3 +160,24 @@ On a Windows PC with Node.js LTS installed, run npm install and npm start from P
 1. Confirm Windows CI for this character increment.
 2. Run the packaged build on the target PC and inspect proportions, foot contact, camera framing and frame rate.
 3. Only after runtime verification, replace primitive geometry with a properly authored/licensed character asset and improve locomotion.
+
+
+## 2026-12-21 — Day 4: building collision and camera obstruction
+**Status:** Source implementation committed; Windows CI pending. Collision and camera behavior have not been tested in a live session.
+
+### Concrete changes
+- Added static collision bounds for the primary district building masses.
+- Added horizontal player-radius resolution so Kian is pushed out of building footprints instead of walking through their main walls.
+- Added a camera raycast against building meshes; the third-person camera shortens its distance when a building blocks the view.
+- Kept the existing compact district boundaries and did not add physics-engine dependencies.
+
+### Verification and limitations
+- Confirmed the Day 3 character build and both Day 2 art-pass Windows CI runs completed successfully before this increment.
+- Reviewed the collision and camera changes against the current source and committed only after the expected code blocks were found.
+- No local browser run, Windows launch, collision playtest, camera obstruction test, screenshot review or performance measurement was available here.
+- Collision currently covers the main building volumes, not every balcony, railing, lamp, curb, bin or decorative prop. This is a lightweight prototype solution, not a full rigid-body physics system.
+
+### Next
+1. Confirm the Day 4 Windows CI build succeeds and inspect its artifact.
+2. On Windows, test wall sliding, corners, narrow gaps and camera behavior beside building edges.
+3. Add interaction polish and objective feedback after collision behavior is verified.
