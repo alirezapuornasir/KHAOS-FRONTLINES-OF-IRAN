@@ -1,40 +1,43 @@
 # KHAOS: Frontlines of Iran
 ## BLACKLINE IRAN: THE LAST ROUTE
 
-KHAOS is an original, single-player, third-person action-adventure for Windows PC, built with Unreal Engine 5 and Blender.
+KHAOS is an original single-player action-adventure project. The first deliverable is a compact, cinematic Windows game prototype.
 
-### First-release scope — locked
-**Target date: 17 December 2027.** This is an aggressive target, not a guarantee.
+## Current production decision — 20 Dec 2026
+**Seven-day target: 27 December 2026.** The user has explicitly reset the immediate target to a maximum of one week and selected:
+- Windows desktop application with a standalone installer target.
+- Realistic, cinematic visual direction.
+- No Unreal Engine and no Godot.
+- One small Iranian-inspired fictional district, one short mission, Kian Farzan and only essential interactions.
+- Driving, open world, extra cities, multiplayer and side content are cut from this build.
 
-The first release is one small, polished, standalone chapter:
-- One compact, authored Iranian-inspired district (not a 1:1 real-world map).
-- One complete main mission with a clear beginning, middle and ending.
-- Kian Farzan and only the essential supporting NPCs.
-- Third-person movement and camera, interaction, objective tracking, checkpoint/save, UI and audio.
-- Driving is optional and will be cut if its prototype threatens the schedule.
+### Technology
+- Three.js for real-time 3D rendering.
+- Electron for the Windows desktop shell and installer packaging.
+- Vite for bundling local renderer assets.
+- Blender is an optional content-authoring tool; its Bridge connection is not yet verified.
+- GitHub main is the canonical source of truth.
 
-The four-city open world, ten missions, side missions, three endings, dense traffic, advanced police simulation, multiplayer, DLC and additional countries are explicitly deferred until after this release.
+### Prototype status
+Prototype/ now contains the first desktop/Three.js scaffold, a procedural graybox district, a controllable third-person proxy character, a signal objective and a minimal cinematic HUD. This is an early blockout, not final realistic art. No Windows EXE or installer has been built or tested yet.
 
-### Project status
-**Current phase: Foundation and technical validation.** The repository contains design and production documents. It does not yet contain a verified Unreal Engine playable build, production-ready 3D assets, or a Windows installer.
+### Run locally
+From Prototype/:
+```powershell
+npm install
+npm start
+```
 
-### Canon
+Build the Windows installer on a Windows machine:
+```powershell
+npm install
+npm run dist:win
+```
+The installer output is expected under Prototype/release/ after a successful build. Do not treat this expected path as an existing artifact.
+
+### Canon and licensing
 - Protagonist: Kian Farzan.
-- Central fictional mystery: the disappearance of his father, Reza Farzan.
+- Fictional mystery: the disappearance of his father, Reza Farzan.
 - Fictional network: BLACKLINE.
-- Primary language: Persian; English localization is stretch scope.
-- Target: Windows PC, single-player.
-- Engine: Unreal Engine 5; content authoring: Blender.
-
-### Documents
-- [Game Design Document](Docs/GAME_DESIGN.md)
-- [Production Roadmap](Docs/ROADMAP.md)
-- [Technical Architecture](Docs/TECHNICAL_ARCHITECTURE.md)
-- [Production Log](Docs/PRODUCTION_LOG.md)
-- [Asset and Licensing Policy](Docs/ASSET_POLICY.md)
-- [Testing Strategy](Docs/TESTING.md)
-
-### Development and licensing rules
-Build and test a small vertical slice before expanding content. Use original, procedural or properly licensed assets and record provenance. Do not copy Google Maps tiles, Street View imagery or Google-derived geometry. If OpenStreetMap data is used, comply with its license and attribution obligations.
-
-A feature is complete only after it exists in the target Unreal project and passes a reproducible test. Plans, mockups and generated images are not proof of an implemented game feature.
+- Use original, procedural or properly licensed assets only. Record provenance.
+- Do not use Google Maps tiles, Street View or Google-derived geometry.
