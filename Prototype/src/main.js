@@ -1,0 +1,118 @@
+import * as THREE from "three";
+import "./style.css";
+
+const root = document.querySelector("#game");
+const loading = document.querySelector("#loading");
+const errorBox = document.querySelector("#error");
+const prompt = document.querySelector("#prompt");
+const toast = document.querySelector("#toast");
+
+try {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x89949a);
+  scene.fog = new THREE.FogExp2(0x89949a, 0.012);
+  const camera = new THREE.PerspectiveCamera( sixty(), innerWidth / innerHeight, 0.1, 260 );
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  root.prepend(renderer.domElement);
+
+  scene.add(new THREE.HemisphereLight(0xc9d8e2, 0x44372c, 1.8));
+  const sun = new THREE.DirectionalLight(0xffd5a0, 3.2);
+  sun.position.set(-28, 48, 20); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.left = -48; sun.shadow.camera.right = 48;
+  sun.shadow.camera.top = 48; sun.shadow.camera.bottom = -48;
+  scene.add(sun);
+
+  const mats = {
+    asphalt: new THREE.MeshStandardMaterial({color:0x292d30,roughness:.94}),
+    stone: new THREE.MeshStandardMaterial({color:0xb5a28a,roughness:.92}),
+    plaster: new THREE.MeshStandardMaterial({color:0xc2ad91,roughness:.9}),
+    dark: new THREE.MeshStandardMaterial({color:0x333a3d,roughness:.8}),
+    teal: new THREE.MeshStandardMaterial({color:0x385c5b,roughness:.85}),
+    brass: new THREE.MeshStandardMaterial({color:0xb28a4f,metalness:.55,roughness:.42}),
+    glass: new THREE.MeshStandardMaterial({color:0x293d49,metalness:.35,roughness:.22})
+  };
+  const box = (w,h,d,mat,x,y,z,cast=true) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+    m.position.set(x,y,z); m.castShadow=cast; m.receiveShadow=true; scene.add(m); return m;
+  };
+
+  // Compact fictional Iranian-inspired bazaar street: authored geometry, not map-derived.
+  box(180,.5,180,mats.asphalt,0,-.35,0,false);
+  box(5,.12,100,mats.stone,-12,-.04,0,false); box(5,.12,100,mats.stone,12,-.04,0,false);
+  for(let side of [-1,1]){
+    for(let i=0;i<7;i++){
+      const z=-38+i*12, h=9+(i%3)*2, w=10+(i%2)*2, x=side*20;
+      box(w,h,11,i%3===0?mats.teal:mats.plaster,x,h/2,z);
+      box(w+.3,.45,11.3,mats.dark,x,h+.2,z);
+      for(let f=0;f<2;f++) for(let c=0;c<2;c++){
+        const wx=x-side*2.7+c*5.2, wy=2.7+f*3.1;
+        box(1.7,1.8,.12,mats.glass,wx,wy,z+side*5.57,false);
+        box(2,.12,.2,mats.brass,wx,wy-.98,z+side*5.7,false);
+      }
+      // Shop awning and sign fascia.
+      box(5,.16,2.1,mats.brass,x,2.3,z+side*6.2,false);
+      box(4.4,.65,.16,mats.dark,x,3.3,z+side*5.7,false);
+    }
+  }
+  // Hanging lamps, cables and a distant landmark arch.
+  for(let z=-30;z<40;z+=15){
+    const cable = new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,24,6),mats.dark);
+    cable.rotation.z=Math.PI/2; cable.position.set(0,8,z); scene.add(cable);
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(.22,12,8),new THREE.MeshStandardMaterial({color:0xffc879,emissive:0x9a4f13,emissiveIntensity:1.4}));
+    lamp.position.set(0,7.8,z); scene.add(lamp);
+  }
+  box(1,8,1,mats.stone,-5,4,-49); box(1,8,1,mats.stone,5,4,-49); box(11,1.2,1.2,mats.brass,0,8,-49);
+  // Player proxy with visible silhouette; production character art is a later milestone.
+  const player = new THREE.Group(); scene.add(player);
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(.48,1.05,5,10),new THREE.MeshStandardMaterial({color:0x252a30,roughness:.78}));
+  body.position.y=1.05; body.castShadow=true; player.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),new THREE.MeshStandardMaterial({color:0x9b7255,roughness:.9}));
+  head.position.y=1.95; head.castShadow=true; player.add(head);
+  player.position.set(0,0,18);
+
+  const objective = new THREE.Group(); scene.add(objective); objective.position.set(0,0,-35);
+  const beacon = new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,2.4,12),new THREE.MeshStandardMaterial({color:0xd9ad69,emissive:0x9b5b1e,emissiveIntensity:1.3}));
+  beacon.position.y=1.2; objective.add(beacon);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.1,.035,8,32),mats.brass); ring.rotation.x=Math.PI/2; ring.position.y=.12; objective.add(ring);
+
+  const keys = new Set(); let yaw=0, pitch=-.12, locked=false, complete=false;
+  const forward = new THREE.Vector3(), right = new THREE.Vector3();
+  addEventListener("keydown",e=>{keys.add(e.code); if(e.code==="KeyE" && nearObjective() && !complete){complete=true;toast.textContent="SIGNAL RECOVERED · OBJECTIVE COMPLETE";prompt.classList.add("hidden");}});
+  addEventListener("keyup",e=>keys.delete(e.code));
+  renderer.domElement.addEventListener("click",()=>renderer.domElement.requestPointerLock?.());
+  document.addEventListener("pointerlockchange",()=>locked=document.pointerLockElement===renderer.domElement);
+  document.addEventListener("mousemove",e=>{if(locked){yaw-=e.movementX*.0022;pitch=Math.max(-.55,Math.min(.25,pitch-e.movementY*.0017));}});
+  function nearObjective(){return player.position.distanceTo(objective.position)<3.1;}
+  const clock=new THREE.Clock();
+  function animate(){
+    requestAnimationFrame(animate); const dt=Math.min(clock.getDelta(),.04);
+    forward.set(-Math.sin(yaw),0,-Math.cos(yaw)); right.set(Math.cos(yaw),0,-Math.sin(yaw));
+    const move=new THREE.Vector3();
+    if(keys.has("KeyW"))move.add(forward); if(keys.has("KeyS"))move.sub(forward);
+    if(keys.has("KeyD"))move.add(right); if(keys.has("KeyA"))move.sub(right);
+    if(move.lengthSq()>0){move.normalize(); player.position.addScaledVector(move,dt*(keys.has("ShiftLeft")?9:5)); player.rotation.y=Math.atan2(move.x,move.z);}
+    player.position.x=THREE.MathUtils.clamp(player.position.x,-9,9);
+    player.position.z=THREE.MathUtils.clamp(player.position.z,-43,27);
+    const target=new THREE.Vector3(player.position.x,1.3,player.position.z);
+    const offset=new THREE.Vector3(Math.sin(yaw)*6,3.1+pitch*3,Math.cos(yaw)*6);
+    camera.position.lerp(target.clone().add(offset),1-Math.pow(.001,dt)); camera.lookAt(target);
+    objective.rotation.y+=dt*.45; beacon.material.emissiveIntensity=1.1+Math.sin(performance.now()*.003)*.35;
+    prompt.classList.toggle("hidden",!nearObjective()||complete);
+    renderer.render(scene,camera);
+  }
+  addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+  loading.classList.add("hidden"); animate();
+} catch(err) {
+  loading.classList.add("hidden"); errorBox.classList.remove("hidden");
+  errorBox.textContent="KHAOS failed to initialize: "+(err?.message||String(err));
+  console.error(err);
+}
+function sixty(){return 60;}
