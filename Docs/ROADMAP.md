@@ -52,3 +52,10 @@ All four-city/open-world content, extra missions, side missions, branching endin
 - [x] Add blended walk/run limb motion and subtle body movement.
 - [ ] Verify the new Windows build and inspect the character in a live game session.
 - [ ] Replace the blockout with final character art only after the runtime and performance gate passes.
+
+
+## Seven-day sprint — Day 4 update (21 Dec 2026)
+- [x] Add primary-building collision volumes for the player.
+- [x] Add third-person camera obstruction handling against building meshes.
+- [ ] Verify wall sliding, corners, and camera clearance in a live Windows session.
+- [ ] Extend collision coverage to selected street props only where playtesting shows it is needed.
