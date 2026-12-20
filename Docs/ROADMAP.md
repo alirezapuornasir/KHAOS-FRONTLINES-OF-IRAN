@@ -45,3 +45,10 @@ A polished, photorealistic game plus a verified installer in seven days is not g
 
 ## Deferred
 All four-city/open-world content, extra missions, side missions, branching endings, driving, traffic simulation, advanced police AI, multiplayer, DLC and additional countries.
+
+
+## Seven-day sprint — Day 3 update (21 Dec 2026)
+- [x] Add a first articulated procedural humanoid blockout for Kian Farzan.
+- [x] Add blended walk/run limb motion and subtle body movement.
+- [ ] Verify the new Windows build and inspect the character in a live game session.
+- [ ] Replace the blockout with final character art only after the runtime and performance gate passes.
