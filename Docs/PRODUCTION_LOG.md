@@ -138,3 +138,25 @@ On a Windows PC with Node.js LTS installed, run npm install and npm start from P
 1. Confirm the new CI run succeeds and inspect its uploaded installer artifact.
 2. Review the build on a real Windows machine for material scale, texture repetition, lighting and frame rate.
 3. Proceed to Kian's actual character model/animation only after the district build remains stable.
+
+
+## 2026-12-21 — Day 3: procedural third-person character blockout
+**Status:** Source implementation committed; Windows CI result pending. Not final character art and not yet visually verified in a live session.
+
+### Concrete changes
+- Replaced the single capsule player proxy with a lightweight articulated humanoid blockout named Kian Farzan.
+- Added torso/vest silhouette, head/hair blockout, separate upper/lower arms and legs, hands and boots.
+- Added blended procedural walk/run limb swings, subtle body bob and movement lean.
+- Reduced top movement speeds slightly to keep the current prototype readable while the locomotion blockout is evaluated.
+- Kept geometry procedural and local; no external model, animation, texture or license dependency was introduced.
+
+### Verification and limitations
+- Confirmed the previous district art-pass Windows CI runs were still in progress before this change.
+- Reviewed the edited source transformation against the current main.js content before committing.
+- No local Vite build, Electron launch, screenshot review, Windows gameplay test or performance measurement was available in this environment.
+- This is a greybox humanoid rig made from primitive meshes, not a production-quality scanned or sculpted character, and the movement is procedural rather than motion-capture animation.
+
+### Next
+1. Confirm Windows CI for this character increment.
+2. Run the packaged build on the target PC and inspect proportions, foot contact, camera framing and frame rate.
+3. Only after runtime verification, replace primitive geometry with a properly authored/licensed character asset and improve locomotion.
