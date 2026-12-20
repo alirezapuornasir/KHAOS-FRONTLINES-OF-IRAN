@@ -66,3 +66,23 @@
 
 ### Next required action
 Run the steps in `Docs/UE5_FEASIBILITY_GATE.md` on the development PC and record the exact UE version and test outcome. Separately complete Blender Bridge account/trial setup before retrying its connection check.
+
+
+## 2026-12-20 — Day 3: repeatable read-only UE5 inventory
+**Status:** A local diagnostic helper was added; the actual UE5 runtime gate remains blocked pending execution on the Windows development PC.
+
+### Concrete change
+- Added `Tools/Collect-UE5-Feasibility.ps1`. It collects Windows version/build, CPU, installed RAM, graphics adapter/driver, detected Epic Launcher Unreal installations and free disk space.
+- The script writes `KHAOS-UE5-inventory.md` in the current directory and does not install, launch or modify Unreal Engine.
+- This reduces manual data gathering before the documented Third Person / 10-minute Play-in-Editor test.
+
+### Verification and limitations
+- Confirmed the repository is the canonical `main` branch and inspected the latest production log, roadmap and UE5 feasibility gate before this change.
+- Reviewed the PowerShell source for read-only behavior and the intended output fields. It was not executed in this environment; PowerShell/Windows and the user's PC are not available here. Therefore no hardware inventory, UE installation, PIE test, Blender import, build or game test is claimed.
+- Blender Bridge readiness check remains blocked by its account trial/subscription setup message. No Blender scene was accessed or changed.
+- Replit was not inspected because this increment is specifically the UE5 feasibility diagnostic and does not depend on the web prototype.
+
+### Next required action
+1. On the Windows development PC, download `Tools/Collect-UE5-Feasibility.ps1` from this repository and run it in PowerShell with `powershell -ExecutionPolicy Bypass -File .\\Collect-UE5-Feasibility.ps1` from the downloaded Tools folder.
+2. Share the generated `KHAOS-UE5-inventory.md` and complete the manual Third Person / 10-minute Play-in-Editor test in `UE5_FEASIBILITY_GATE.md`.
+3. Complete Blender Bridge account/trial setup before retrying its connection check.
