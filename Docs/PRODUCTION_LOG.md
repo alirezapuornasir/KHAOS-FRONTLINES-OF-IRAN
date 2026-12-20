@@ -86,3 +86,33 @@ Run the steps in `Docs/UE5_FEASIBILITY_GATE.md` on the development PC and record
 1. On the Windows development PC, download `Tools/Collect-UE5-Feasibility.ps1` from this repository and run it in PowerShell with `powershell -ExecutionPolicy Bypass -File .\\Collect-UE5-Feasibility.ps1` from the downloaded Tools folder.
 2. Share the generated `KHAOS-UE5-inventory.md` and complete the manual Third Person / 10-minute Play-in-Editor test in `UE5_FEASIBILITY_GATE.md`.
 3. Complete Blender Bridge account/trial setup before retrying its connection check.
+
+
+## 2026-12-20 — Seven-day sprint Day 1: non-Unreal desktop prototype foundation
+**Status:** Source scaffold committed to the canonical repository. Not yet executed locally; no EXE/installer is claimed.
+
+### User-approved production reset
+- User explicitly selected Windows-only standalone EXE target and realistic/cinematic direction.
+- User explicitly prohibited Unreal Engine and Godot for this sprint.
+- Immediate deadline is seven days from 20 Dec 2026 (27 Dec 2026); this is a target, not a guarantee.
+- One compact fictional Iranian-inspired district and one short mission only. All expansive/open-world features remain deferred.
+
+### Concrete changes
+- Added Prototype/package.json for Three.js + Electron + Vite and Windows NSIS packaging.
+- Added Electron main process with context isolation, no Node integration in renderer, and packaged/local renderer loading.
+- Added Vite config with relative asset paths for local desktop packaging.
+- Added a first Three.js procedural district blockout, proxy third-person character, keyboard movement, mouse-look, signal beacon objective and completion interaction.
+- Added a minimal cinematic HUD and local system-font styling; removed remote Google Fonts dependency.
+- Added Windows packaging workflow at .github/workflows/windows-build.yml.
+
+### Checks and blockers
+- Inspected canonical repository metadata, current README, production log, roadmap, testing strategy and asset policy before changing scope.
+- GitHub confirmed public repository, default branch main, and write permission.
+- Source was reviewed for the intended local-only runtime path, but no Node/npm environment or Windows desktop is available in this run. npm install, Vite build, Electron launch, gameplay, Windows packaging, installer launch and performance tests have NOT been run.
+- Blender Bridge setup remains blocked by account trial/subscription activation; no Blender scene or asset was created.
+- Replit Agent returned no reply on the audit request; no Replit changes were made.
+- Current scene uses procedural graybox geometry and a capsule proxy, not realistic final assets. The selected visual target is not yet achieved.
+- No asset generation or third-party asset import was performed; no asset license claims are made.
+
+### Next required action
+On a Windows PC with Node.js LTS installed, run npm install and npm start from Prototype/; report startup errors and a screenshot/video of the first scene. Then improve one visible district block and character asset only after the runtime works. The GitHub Actions Windows workflow must complete successfully before any EXE/installer is claimed.
