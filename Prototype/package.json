@@ -9,7 +9,8 @@
     "desktop": "wait-on http://127.0.0.1:5173 && electron .",
     "start": "concurrently -k \"npm:dev\" \"npm:desktop\"",
     "build": "vite build",
-    "dist:win": "npm run build && electron-builder --win nsis --x64"
+    "dist:win": "npm run build && electron-builder --win nsis --x64",
+    "test:smoke": "node scripts/smoke-test.mjs"
   },
   "dependencies": {
     "three": "^0.171.0"
