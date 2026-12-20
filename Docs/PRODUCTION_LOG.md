@@ -208,3 +208,29 @@ On a Windows PC with Node.js LTS installed, run npm install and npm start from P
 - Reviewed the source edits for the expected graphics, map, jump, crouch and stamina code paths.
 - No local dependency install, Vite build, Electron launch, screenshot review, Windows gameplay, collision regression, jump test or frame-rate benchmark was run.
 - Collision remains an approximate horizontal footprint test; props are static obstacles, not movable rigid bodies. The minimap is a simplified schematic, not a navigable world map. Quality presets are runtime controls, not a guarantee of stable FPS on every machine.
+
+
+## 2026-12-21 — Character interaction foundation
+**Status:** Source committed; Windows CI and runtime verification pending.
+
+### Implemented
+- Added two procedural held-weapon prototypes and keyboard equipment switching (1/2).
+- Added a timed right-arm punch pose (F).
+- Added a compact in-game phone/status panel (P).
+- Added a two-palette outfit material toggle (C).
+- Added a sit/stand pose toggle (X).
+
+### Controls
+- 1: rifle prototype; 2: pistol prototype.
+- F: punch pose.
+- P: show/hide phone panel.
+- C: switch urban-dark / field-olive outfit palette.
+- X: sit/stand pose.
+
+### Limitations
+- Weapons are primitive procedural meshes, with no firing, reload, aiming, ammunition, recoil, sound or hit detection.
+- Punch and sitting are simple procedural poses, not authored animation clips.
+- Phone is a static status panel, not a fully functional smartphone.
+- Outfit change is a material-color toggle, not a wardrobe/customization system.
+- Vehicle entry/driving, house/interior, hair presets, food, exercise, park activities, sleep, NPC dialogue, watches and mirrors remain planned work.
+- No local Vite build, Electron launch, screenshot review, Windows gameplay or FPS benchmark was run. CI result must be checked separately.
