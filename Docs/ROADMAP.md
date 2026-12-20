@@ -92,3 +92,13 @@ The user requested a broad life-simulation and character feature set. This is in
 - Cars, home interior, full inventory, food, exercise, park, sleep, detailed watch/mirror props, NPC dialogue and production animation clips are not delivered by this increment.
 - Procedural placeholders must not be presented as final realistic art.
 - Runtime, visual, animation and FPS tests remain required on Windows before calling any feature verified.
+
+
+## Mission / persistence / NPC / ambience systems
+- [x] Multi-step Chapter 01 mission: locate transmitter, speak to contact, recover radio component, return and restore signal.
+- [x] Context-sensitive interaction for objective, NPC and pickup item.
+- [x] Local save slot using versioned browser localStorage; F5 saves, F9 loads, and window close attempts autosave.
+- [x] Lightweight NPC patrol route, proximity alert state and contextual dialogue.
+- [x] Procedural low-level ambient drone generated with Web Audio after the first interaction key press; no external audio asset.
+- [ ] Runtime test mission progression, save/load round trip, NPC pathing, dialogue, audio unlock and browser storage behavior on Windows.
+- [ ] Replace procedural ambience with original/licensed environmental recordings and expand NPC behavior only after performance validation.
