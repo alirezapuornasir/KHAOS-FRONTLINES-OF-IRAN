@@ -119,3 +119,45 @@ The user requested a broad life-simulation and character feature set. This is in
 - [x] Add source syntax, DOM-ID and core-system smoke checks to the Windows CI pipeline.
 - [ ] Confirm the newest smoke-test and Windows packaging run succeeds.
 - [ ] Complete actual Windows launch, mission, save/load, audio and 10-minute stability tests on the target PC.
+
+
+---
+
+## AUTHORITATIVE RESET — 21 December 2026 (supersedes the seven-day sprint above)
+
+The former 20–27 December 2026 Three.js/Electron sprint is superseded as the production target. Preserve `Prototype/` as a reference prototype; do not mistake it for the Unreal release or silently expand its scope.
+
+### One-year first-release target
+- **Target date:** 17 December 2027.
+- **Production stack:** Unreal Engine 5 + Blender.
+- **Release shape:** one compact authored Iranian-inspired district and one complete standalone action-adventure chapter.
+- **Required content:** Kian Farzan; a small essential NPC cast; third-person movement/camera; interaction; objective tracking; one complete main mission; checkpoint/save; UI; original/licensed audio.
+- **Optional:** driving only if a minimal prototype can be completed without threatening the core chapter schedule; otherwise cut.
+- **Deferred:** four-city open world, ten missions, side missions, three endings, dense traffic, advanced police simulation, multiplayer, DLC and additional countries.
+
+### Milestone sequence and gates
+1. **Production environment gate — BLOCKED:** confirm UE5 version, launch the Third Person template, complete a 10-minute Play-in-Editor test, record memory/FPS/crashes, and identify a viable development machine.
+2. **Blender pipeline gate — BLOCKED:** establish an authenticated Blender Bridge/desktop connection; create one original test prop; save a native .blend; export/import to UE5; record provenance and scale/material checks.
+3. **UE5 vertical-slice foundation:** create the canonical UE5 project, source-controlled project settings, input mapping, third-person controller and a compact district graybox.
+4. **Complete chapter systems:** mission state machine, essential NPC interactions, objective tracking, checkpoint/save, UI and audio.
+5. **Art and performance pass:** authored district kit, Kian character, lighting/materials, animation and optimization to a measured hardware budget.
+6. **Release verification:** automated and manual functional tests, 10-minute stability, save/load round trip, asset-license audit, clean Windows install, standalone build and installer verification.
+
+### Current blockers
+- `Docs/UE5_FEASIBILITY_GATE.md` remains BLOCKED: no UE5 version, editor launch, Play-in-Editor result, RAM peak or FPS has been recorded.
+- Blender Bridge setup/connectivity probes returned an account trial/subscription setup requirement. No Blender scene was accessed or changed.
+- Last owner-reported PC configuration is i5-7500 / RX 580 8 GB / 8 GB RAM. Treat the 8 GB system RAM as a serious feasibility risk until measured; do not claim the machine is UE5-ready.
+- The current Three.js/Electron prototype is not a substitute for the UE5 production project.
+
+### Release acceptance criteria
+- UE5 project opens and packages reproducibly from the canonical repository.
+- The complete single mission can be started, completed and replayed.
+- Kian's movement, camera, interaction, objective tracking and essential NPC behavior pass documented functional tests.
+- Checkpoint/save and load round-trip correctly.
+- UI and audio work in a standalone build.
+- The district and character meet the agreed visual target within a measured performance budget.
+- No blocking crash or softlock during a documented 10-minute play session.
+- Asset provenance/licensing is complete.
+- Standalone Windows build and installer install and launch on a clean Windows environment.
+
+No release milestone is complete merely because documentation or a CI job succeeded. Report exact test evidence and remaining limitations.
