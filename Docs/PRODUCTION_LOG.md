@@ -288,3 +288,26 @@ On a Windows PC with Node.js LTS installed, run npm install and npm start from P
 - GitHub Actions is the authoritative remote Windows build/test environment for this increment; its latest run is being checked.
 - Static smoke tests and packaging do not replace a real Electron launch, GPU rendering, mission playthrough, save/load round trip, audio device test or performance test on the target PC.
 - No local Windows session or target-PC FPS measurement is available from this environment.
+
+
+## 2026-12-21 — One-year UE5 production reset
+**Status:** Production scope and technical direction reconciled in the canonical documentation. No UE5 project or Blender asset is claimed.
+
+### Decision recorded
+- Replaced the superseded seven-day Electron sprint as the production target with the one-year first-release target of **17 Dec 2027**.
+- Locked the production stack to **Unreal Engine 5 + Blender**.
+- Kept the first release to one compact authored Iranian-inspired district, one complete main mission, Kian Farzan, a small essential NPC cast, third-person movement/camera, interaction, objective tracking, checkpoint/save, UI and audio.
+- Driving remains optional and must be cut if it threatens the core schedule.
+- Explicitly deferred the four-city open world, ten missions, side missions, three endings, dense traffic, advanced police simulation, multiplayer, DLC and additional countries.
+- Reclassified the existing Three.js/Electron `Prototype/` as a reference prototype, not the production UE5 deliverable.
+
+### Checks and blockers
+- Re-read the canonical README, roadmap, production log, UE5 feasibility gate and Windows workflow before editing.
+- Latest observed Windows prototype CI run `50687385605` (commit `11a27f3c`) completed successfully. It runs the Node source/DOM smoke test and packages the Electron Windows installer; this does not validate UE5 or the release criteria.
+- UE5 feasibility remains BLOCKED: no local editor version, template launch, 10-minute Play-in-Editor run, RAM peak or FPS evidence is recorded.
+- Blender Bridge setup and connectivity probes returned an account trial/subscription setup requirement. No Blender scene was opened or modified.
+- Replit was not inspected because the next production gate is local UE5/Blender environment readiness; the existing Replit web prototype cannot establish either gate.
+- No UE5 project, Blender asset, Blender-to-Unreal import, Unreal build, standalone UE5 package or release installer was produced in this increment.
+
+### Next required action
+Run the exact Third Person template feasibility procedure in `Docs/UE5_FEASIBILITY_GATE.md` on a machine with UE5 installed; record editor version, whether it opens twice, 10-minute Play-in-Editor stability, RAM peak and FPS. Separately resolve Blender Bridge account/trial access. Do not begin production district asset work until both gates are understood.
