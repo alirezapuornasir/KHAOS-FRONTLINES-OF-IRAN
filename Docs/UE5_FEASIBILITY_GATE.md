@@ -47,3 +47,19 @@ These are user-reported specifications, not a live hardware inventory. No claim 
 ## Immediate owner action
 
 Run the procedure above on the development PC and provide the UE version plus whether the Third Person template opens and plays. With the reported 8 GB RAM, do not assume the machine is production-ready. A RAM upgrade and a stable GPU/driver configuration may be needed, but confirm the actual bottleneck before buying parts.
+
+
+## Automated inventory interpretation — 22 Dec 2026
+
+The read-only inventory now adds risk flags after collecting system data:
+- Less than 16 GB installed RAM is reported as **HIGH RISK**; 16–31 GB is **CAUTION**; 32 GB or more is only a capacity signal, not a pass.
+- It checks whether an Unreal Editor executable is listed in the Epic Launcher installation manifest.
+- The script always labels the overall gate **NOT PASSED** until the manual Third Person Play-in-Editor and close/reopen tests are completed.
+
+Run from the downloaded `Tools` directory:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Collect-UE5-Feasibility.ps1
+```
+
+The generated `KHAOS-UE5-inventory.md` is a diagnostic aid, not a benchmark. A detected executable does not prove that the editor launches, shaders compile, or the project remains stable. Record observed RAM peak, FPS, resolution and failures from the manual test separately.
