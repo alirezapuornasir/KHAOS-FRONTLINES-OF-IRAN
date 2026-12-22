@@ -24,9 +24,11 @@ try {
 } catch { $lines.Add("- CPU query failed: $($_.Exception.Message)") }
 $lines.Add("")
 $lines.Add("## Memory")
+$installedRamGB = $null
 try {
   $ram = Get-CimInstance Win32_ComputerSystem
-  $lines.Add("- Installed RAM: $([math]::Round($ram.TotalPhysicalMemory / 1GB, 2)) GB")
+  $installedRamGB = [math]::Round($ram.TotalPhysicalMemory / 1GB, 2)
+  $lines.Add("- Installed RAM: $installedRamGB GB")
 } catch { $lines.Add("- RAM query failed: $($_.Exception.Message)") }
 $lines.Add("")
 $lines.Add("## Graphics")
@@ -38,13 +40,16 @@ try {
 } catch { $lines.Add("- GPU query failed: $($_.Exception.Message)") }
 $lines.Add("")
 $lines.Add("## Unreal Engine installations")
+$ueInstallFound = $false
 $buildsFile = Join-Path $env:ProgramData 'Epic\UnrealEngineLauncher\LauncherInstalled.dat'
 if (Test-Path $buildsFile) {
   try {
     $data = Get-Content $buildsFile -Raw | ConvertFrom-Json
     foreach ($item in $data.InstallationList) {
       $editor = Join-Path $item.InstallLocation 'Engine\Binaries\Win64\UnrealEditor.exe'
-      $lines.Add("- AppName=$($item.AppName); path=$($item.InstallLocation); editor_exists=$(Test-Path $editor)")
+      $editorExists = Test-Path $editor
+      if ($editorExists) { $ueInstallFound = $true }
+      $lines.Add("- AppName=$($item.AppName); path=$($item.InstallLocation); editor_exists=$editorExists")
     }
   } catch { $lines.Add("- Launcher manifest could not be parsed: $($_.Exception.Message)") }
 } else {
@@ -57,6 +62,23 @@ try {
     $lines.Add("- $($_.DeviceID): $([math]::Round($_.FreeSpace / 1GB, 1)) GB free of $([math]::Round($_.Size / 1GB, 1)) GB")
   }
 } catch { $lines.Add("- Disk query failed: $($_.Exception.Message)") }
+$lines.Add("")
+$lines.Add("## Automated risk flags")
+if ($null -eq $installedRamGB) {
+  $lines.Add("- RAM assessment: unavailable; query failed.")
+} elseif ($installedRamGB -lt 16) {
+  $lines.Add("- RAM assessment: HIGH RISK — less than 16 GB installed. Do not assume UE5 Editor is usable; test only if already installed and expect memory pressure.")
+} elseif ($installedRamGB -lt 32) {
+  $lines.Add("- RAM assessment: CAUTION — 16–31 GB installed. Run the full editor test and monitor peak memory.")
+} else {
+  $lines.Add("- RAM assessment: capacity is at or above 32 GB; this alone does not establish UE5 readiness.")
+}
+if (-not $ueInstallFound) {
+  $lines.Add("- Unreal assessment: no valid UnrealEditor.exe was detected in the Epic Launcher manifest.")
+} else {
+  $lines.Add("- Unreal assessment: an editor executable was detected; launch and stability are still unverified.")
+}
+$lines.Add("- Overall gate: NOT PASSED by inventory alone. A 10-minute Third Person Play-in-Editor test and a close/reopen test remain mandatory.")
 $lines.Add("")
 $lines.Add("## Manual test still required")
 $lines.Add("- Open a Third Person template project in the installed UE version.")
