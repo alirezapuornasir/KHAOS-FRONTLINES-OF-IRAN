@@ -311,3 +311,28 @@ On a Windows PC with Node.js LTS installed, run npm install and npm start from P
 
 ### Next required action
 Run the exact Third Person template feasibility procedure in `Docs/UE5_FEASIBILITY_GATE.md` on a machine with UE5 installed; record editor version, whether it opens twice, 10-minute Play-in-Editor stability, RAM peak and FPS. Separately resolve Blender Bridge account/trial access. Do not begin production district asset work until both gates are understood.
+
+
+## 2026-12-22 — UE5 feasibility gate: diagnostic output made actionable
+**Status:** One small production-readiness improvement committed. The actual UE5 hardware/runtime gate remains BLOCKED pending execution on the Windows development PC.
+
+### Concrete change
+- Updated `Tools/Collect-UE5-Feasibility.ps1` to retain installed RAM as a measured value and emit explicit capacity risk bands: below 16 GB = HIGH RISK; 16–31 GB = CAUTION; 32 GB or more = capacity signal only, not a pass.
+- Added detection of a valid `UnrealEditor.exe` referenced by the Epic Launcher installation manifest.
+- Added an explicit overall **NOT PASSED** status unless manual Third Person Play-in-Editor and close/reopen tests are performed.
+- Expanded `Docs/UE5_FEASIBILITY_GATE.md` with run instructions and interpretation limits; updated the roadmap with the remaining owner-side test steps.
+
+### Verification
+- Read the canonical README, latest production log, roadmap, reset decision, feasibility gate and existing inventory script from `main` before editing.
+- Confirmed the repository's prior `main` head was `03c504b26bdbd05f4a2885c75d489b2cf2ca630a`.
+- Script change committed as `bd00a300e96096e84a23f52720be586494a05122`.
+- Reviewed the patch text for the new RAM branches, editor detection and non-pass rule. PowerShell execution, Windows hardware inventory, UE5 launch, shader compilation, Play-in-Editor, FPS/RAM measurement and project reopen were NOT run in this environment.
+- Blender Bridge readiness still reports that account trial/subscription access must be checked. No Blender scene or asset was touched.
+- Replit was not inspected because the next production gate is local UE5 hardware/runtime feasibility; the existing Replit prototype cannot establish that gate.
+
+### Blockers and next action
+1. Run `Tools/Collect-UE5-Feasibility.ps1` on the Windows development PC and share `KHAOS-UE5-inventory.md`.
+2. If UE5 is installed, complete the documented 10-minute Third Person PIE plus close/reopen test and record actual RAM peak/FPS/resolution/crashes.
+3. Resolve Blender Bridge account access, then verify the receiving Desktop/Blender connection before creating the first original test prop.
+
+No UE5 project, Blender asset, Blender-to-Unreal integration, game build or Windows installer is claimed by this increment.
