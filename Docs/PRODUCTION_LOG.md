@@ -361,3 +361,32 @@ No UE5 project, Blender asset, Blender-to-Unreal integration, game build or Wind
 1. Run `Tools/Collect-UE5-Feasibility.ps1` on the actual Windows PC and commit/share `KHAOS-UE5-inventory.md`.
 2. If UE 5.9 is installed, open a Third Person template, finish shader compilation, run PIE for 10 minutes, then close/reopen the project and record peak RAM/FPS/errors.
 3. Complete Blender Bridge account/trial access and repeat the read-only setup check. Only then create one original test prop and verify .blend → FBX/GLB → UE import.
+
+
+## 2026-12-23 — Production stack reset: standalone Three.js/Electron runtime
+**Status:** CMD launcher and authoritative production decision committed. No new game build or Windows execution is claimed.
+
+### User-directed decision
+- User requested that the game no longer depend on Unreal Engine or separate creative applications, and asked for CMD to help launch the game.
+- This entry supersedes the 21–23 Dec UE5 + Blender production-stack decisions. The existing `Prototype/` Three.js + Electron project is now the active production base, not merely a reference prototype.
+- The one-year target remains 17 Dec 2027, with the same strict single-district / single-main-mission chapter scope and all previously deferred open-world features still deferred.
+- Runtime direction is Three.js/WebGL inside Electron, packaged as a Windows x64 standalone application. The installed player build should not require Node.js, npm, Unreal, Blender, Replit or a separately installed browser.
+- CMD is only a launcher. It is not the renderer or physics engine. The packaged Electron app owns the game window; Three.js/WebGL renders the scene.
+- Graphics and physics targets must be reached through measured incremental improvements. No “maximum graphics”, photorealism or full rigid-body physics claim is made for the current prototype.
+
+### Concrete change
+- Added `Prototype/START-KHAOS.cmd`. It searches common per-user and per-machine install paths plus the unpacked Windows build, launches a found standalone executable, and otherwise falls back to developer mode if Node.js/npm are present.
+- Rewrote `README.md` to make the standalone Three.js/Electron architecture authoritative and clearly distinguish CMD launcher from game runtime.
+- Replaced `Docs/ROADMAP.md` with a roadmap for the existing standalone chapter, including measured rendering targets, physics priorities, Windows launch gates and the retained one-year scope.
+
+### Verification and limitations
+- Confirmed repository `alirezapuornasir/KHAOS-FRONTLINES-OF-IRAN`, default branch `main`, and write permission.
+- Read the latest production log, roadmap, README, package manifest, main renderer source, Electron entry point, HTML HUD and Windows build workflow before making the change.
+- Confirmed existing package scripts: `npm run start`, `npm run build`, `npm run test:smoke`, and `npm run dist:win`; the Windows workflow runs the smoke test before creating the NSIS installer.
+- The launcher file and revised README/roadmap were committed to `main`; their commits are recorded in the handoff summary.
+- Blender Bridge setup check still returns an account trial/subscription requirement. Blender is no longer a required production dependency for this release; no Blender scene was accessed or changed.
+- No local Windows/CMD execution, npm install, smoke test, Vite build, Electron launch, GPU rendering, physics playtest, FPS/RAM measurement, CI result for this revision, installer installation or clean-machine test was performed in this run.
+- Existing prototype systems remain limited: procedural district and character blockout, LOW/MED/HIGH render presets, approximate static collision, gravity/jump, crouch/sprint, camera obstruction, mission/NPC/save foundations. They are not yet a high-fidelity finished game or full rigid-body physics simulation.
+
+### Next required action
+On Windows, pull the latest `main` and run `Prototype/START-KHAOS.cmd`. Confirm whether it launches an installed/unpacked executable or reaches the Node/npm developer fallback. Then capture a 10-minute playtest with resolution, FPS, RAM use, GPU use, driver errors, movement/collision issues and a screenshot. Use that evidence to choose the next single graphics or physics improvement.
