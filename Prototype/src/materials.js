@@ -81,9 +81,9 @@ export function createDistrictMaterials() {
   const stone = createSurface("#a99b88", 103, "stone");
 
   return {
-    asphalt: new THREE.MeshStandardMaterial({ color: 0xffffff, map: asphalt.map, bumpMap: asphalt.bumpMap, bumpScale: 0.045, roughness: 0.94 }),
-    stone: new THREE.MeshStandardMaterial({ color: 0xffffff, map: stone.map, bumpMap: stone.bumpMap, bumpScale: 0.075, roughness: 0.92 }),
-    plaster: new THREE.MeshStandardMaterial({ color: 0xffffff, map: plaster.map, bumpMap: plaster.bumpMap, bumpScale: 0.065, roughness: 0.91 }),
+    asphalt: new THREE.MeshStandardMaterial({ color: 0xffffff, map: asphalt.map, bumpMap: asphalt.bumpMap, bumpScale: 0.045, roughness: 0.94, roughnessMap: asphalt.bumpMap }),
+    stone: new THREE.MeshStandardMaterial({ color: 0xffffff, map: stone.map, bumpMap: stone.bumpMap, bumpScale: 0.075, roughness: 0.92, roughnessMap: stone.bumpMap }),
+    plaster: new THREE.MeshStandardMaterial({ color: 0xffffff, map: plaster.map, bumpMap: plaster.bumpMap, bumpScale: 0.065, roughness: 0.91, roughnessMap: plaster.bumpMap }),
     dark: new THREE.MeshStandardMaterial({ color: 0x333a3d, roughness: 0.82 }),
     teal: new THREE.MeshStandardMaterial({ color: 0x385c5b, map: plaster.map, bumpMap: plaster.bumpMap, bumpScale: 0.05, roughness: 0.88 }),
     brass: new THREE.MeshStandardMaterial({ color: 0xb28a4f, metalness: 0.52, roughness: 0.42 }),

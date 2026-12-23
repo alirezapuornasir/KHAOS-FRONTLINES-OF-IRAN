@@ -4,6 +4,11 @@ import { createDistrictMaterials } from "./materials.js";
 import chapterData from "./chapter-data.json";
 import "./style.css";
 import { createCrowd } from "./crowd-system.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { SSAOPass } from "three/addons/postprocessing/SSAOPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
 const root = document.querySelector("#game");
 const loading = document.querySelector("#loading");
@@ -21,8 +26,9 @@ try {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.15));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.useLegacyLights = false;
   let graphicsQuality = "medium";
-  const qualitySettings = { low:{pixelRatio:.85,shadows:false,shadowSize:512,fog:.016,exposure:1.02,sun:2.4}, medium:{pixelRatio:1.1,shadows:true,shadowSize:1024,fog:.012,exposure:1.06,sun:2.8}, high:{pixelRatio:1.45,shadows:true,shadowSize:2048,fog:.009,exposure:1.12,sun:3.1}, ultra:{pixelRatio:1.8,shadows:true,shadowSize:4096,fog:.007,exposure:1.16,sun:3.3} };
+  const qualitySettings = { low:{pixelRatio:.85,shadows:false,shadowSize:512,fog:.016,exposure:1.02,sun:2.4,ao:false,bloom:0.08}, medium:{pixelRatio:1.1,shadows:true,shadowSize:1024,fog:.012,exposure:1.06,sun:2.8,ao:false,bloom:0.12}, high:{pixelRatio:1.45,shadows:true,shadowSize:2048,fog:.009,exposure:1.12,sun:3.1,ao:true,bloom:0.2}, ultra:{pixelRatio:1.8,shadows:true,shadowSize:4096,fog:.007,exposure:1.16,sun:3.3,ao:true,bloom:0.28} };
   function applyGraphicsQuality(level) {
     graphicsQuality = qualitySettings[level] ? level : "medium";
     const settings = qualitySettings[graphicsQuality];
@@ -33,6 +39,10 @@ try {
     scene.fog.density=settings.fog;
     renderer.toneMappingExposure=settings.exposure;
     sun.intensity=settings.sun;
+    ssaoPass.enabled=settings.ao;
+    bloomPass.strength=settings.bloom;
+    composer.setPixelRatio(Math.min(devicePixelRatio,settings.pixelRatio));
+    composer.setSize(innerWidth,innerHeight);
     sun.shadow.bias=-0.00012;
     sun.shadow.normalBias=0.025;
     sun.shadow.camera.updateProjectionMatrix();
@@ -41,6 +51,16 @@ try {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene,camera));
+  const ssaoPass = new SSAOPass(scene,camera,innerWidth,innerHeight);
+  ssaoPass.kernelRadius = 12;
+  ssaoPass.minDistance = 0.002;
+  ssaoPass.maxDistance = 0.12;
+  composer.addPass(ssaoPass);
+  const bloomPass = new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.18,0.42,0.84);
+  composer.addPass(bloomPass);
+  composer.addPass(new OutputPass());
   root.prepend(renderer.domElement);
 
   scene.add(new THREE.HemisphereLight(0xc9d8e2, 0x44372c, 1.8));
@@ -363,9 +383,9 @@ try {
     prompt.classList.toggle("hidden",!canInteract||complete);
     if(!componentCollected){pickup.rotation.y+=dt*.7;pickup.position.y=.04+Math.sin(performance.now()*.002)*.07;}
     if(performance.now()-lastDialogue>5200)npcPanel.classList.add("hidden");
-    renderer.render(scene,camera);
+    composer.render();
   }
-  addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+  addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);});
   loading.classList.add("hidden"); animate();
 } catch(err) {
   loading.classList.add("hidden"); errorBox.classList.remove("hidden");
