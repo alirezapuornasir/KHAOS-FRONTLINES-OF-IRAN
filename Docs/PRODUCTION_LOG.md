@@ -336,3 +336,28 @@ Run the exact Third Person template feasibility procedure in `Docs/UE5_FEASIBILI
 3. Resolve Blender Bridge account access, then verify the receiving Desktop/Blender connection before creating the first original test prop.
 
 No UE5 project, Blender asset, Blender-to-Unreal integration, game build or Windows installer is claimed by this increment.
+
+
+## 2026-12-23 — Day 4: official UE5/Blender requirements review
+**Status:** Feasibility evidence improved; local production environment remains blocked. No engine project or asset created.
+
+### Concrete change
+- Added a dated official-requirements comparison to `Docs/UE5_FEASIBILITY_GATE.md`.
+- Recorded Unreal Engine 5.9 (released 10 Dec 2026) as the first candidate to test, not a production version lock.
+- Recorded Blender 5.2 LTS as the conservative candidate pending actual machine compatibility.
+- Compared official vendor recommendations with the last owner-reported PC: 8 GB RAM is substantially below UE5's 32 GB recommendation and Blender's 32 GB recommendation. RX 580's reported 8 GB VRAM matches the nominal recommended capacity, but DX12/driver behavior and performance are untested. i5-7500 has four cores, but editor responsiveness is unknown.
+- Updated the authoritative roadmap with this review and the still-blocked next actions.
+
+### Checks and blockers
+- Inspected the canonical `main` branch, latest production log, roadmap, feasibility gate and inventory script before editing.
+- Re-read the modified gate and roadmap after committing; official URLs and the comparison table are present.
+- Current public Epic documentation lists UE 5.9 recommendations: 32 GB RAM, 8 GB+ graphics memory and a DX12-compatible GPU. Epic announced UE 5.9 on 10 Dec 2026.
+- Blender's official requirements list 8 GB minimum / 32 GB recommended RAM and 2 GB minimum / 8 GB recommended GPU memory.
+- Blender Bridge setup probe again returned: “Open your Blender Bridge account and check your trial or subscription, then return to the chat.” No receiving Desktop/Blender session was accessed; no scene was modified.
+- Latest existing prototype CI run remains run `50687385605` (commit `11a27f3c`, success). This is only the old Three.js/Electron prototype workflow, not UE5.
+- No PowerShell execution, local UE5 editor, PIE test, Blender operation, asset import, UE build or Windows installer verification was available in this run.
+
+### Next required action
+1. Run `Tools/Collect-UE5-Feasibility.ps1` on the actual Windows PC and commit/share `KHAOS-UE5-inventory.md`.
+2. If UE 5.9 is installed, open a Third Person template, finish shader compilation, run PIE for 10 minutes, then close/reopen the project and record peak RAM/FPS/errors.
+3. Complete Blender Bridge account/trial access and repeat the read-only setup check. Only then create one original test prop and verify .blend → FBX/GLB → UE import.
