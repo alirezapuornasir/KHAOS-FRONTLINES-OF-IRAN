@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { Sky } from "three/addons/objects/Sky.js";
 import { createDistrictMaterials } from "./materials.js";
+import chapterData from "./chapter-data.json";
 import "./style.css";
 
 const root = document.querySelector("#game");
@@ -200,13 +201,7 @@ try {
   // Mission, NPC, world interaction, local save/load and procedural ambience.
   const missionTitle=document.querySelector("#mission-title"), missionObjective=document.querySelector("#mission-objective"), missionProgress=document.querySelector("#mission-progress");
   const saveStatus=document.querySelector("#save-status"), npcPanel=document.querySelector("#npc-panel"), npcLine=document.querySelector("#npc-line");
-  const missionSteps=[
-    {title:"Find the signal source",text:"Reach the transmitter in the old bazaar."},
-    {title:"Speak with the local contact",text:"Find the contact near the side street."},
-    {title:"Recover the radio component",text:"Collect the missing component from the supply crate."},
-    {title:"Restore the transmitter",text:"Return to the signal beacon and interact."},
-    {title:"Chapter complete",text:"The signal is back online. Mission complete."}
-  ];
+  const missionSteps=chapterData.missionSteps;
   let missionStep=0, componentCollected=false, npcTalked=false, npcMood="calm", lastDialogue=0;
   function refreshMission(){const step=missionSteps[missionStep];missionTitle.textContent=step.title;missionObjective.textContent=step.text;missionProgress.style.background=`linear-gradient(90deg,#c9a36e ${missionStep/4*100}%,#ffffff22 ${missionStep/4*100}%)`;}
   refreshMission();

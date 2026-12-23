@@ -1,0 +1,122 @@
+{
+  "world": "KHAOS: Frontlines of Iran",
+  "chapter": "chapter-01-the-last-route",
+  "district": {
+    "id": "old-bazaar",
+    "name": "Old Bazaar",
+    "inspiration": "Fictional Iranian-inspired urban district; not a 1:1 real-world map",
+    "playableBounds": {
+      "x": [
+        -9,
+        9
+      ],
+      "z": [
+        -4,
+        44
+      ]
+    },
+    "streetWidth": 24,
+    "districtFootprint": [
+      180,
+      180
+    ]
+  },
+  "landmarks": [
+    {
+      "id": "signal-arch",
+      "name": "Signal Arch",
+      "position": [
+        0,
+        8,
+        -49
+      ]
+    },
+    {
+      "id": "side-street-contact",
+      "name": "Contact Corner",
+      "position": [
+        5,
+        0,
+        -15
+      ]
+    },
+    {
+      "id": "supply-crates",
+      "name": "Supply Stash",
+      "position": [
+        -8,
+        0,
+        5
+      ]
+    }
+  ],
+  "buildingBlocks": {
+    "rowsPerSide": 7,
+    "sides": [
+      "west",
+      "east"
+    ],
+    "heightPattern": [
+      9,
+      11,
+      13
+    ],
+    "facades": [
+      "aged-plaster",
+      "teal-plaster"
+    ],
+    "details": [
+      "shop-sign",
+      "awning",
+      "balcony",
+      "roof-utility-box",
+      "window-glass"
+    ]
+  },
+  "surfaceMaterials": [
+    {
+      "id": "asphalt",
+      "resolution": 1024,
+      "maps": [
+        "base-color",
+        "bump"
+      ],
+      "roughness": 0.94
+    },
+    {
+      "id": "stone",
+      "resolution": 1024,
+      "maps": [
+        "base-color",
+        "bump"
+      ],
+      "roughness": 0.92
+    },
+    {
+      "id": "aged-plaster",
+      "resolution": 1024,
+      "maps": [
+        "base-color",
+        "bump"
+      ],
+      "roughness": 0.91
+    }
+  ],
+  "ambient": {
+    "timeOfDay": "late-afternoon",
+    "sky": "procedural-atmospheric-sky",
+    "fog": "heightless-exp2",
+    "lighting": "hemisphere-plus-directional-sun"
+  },
+  "futureExpansion": {
+    "planned": [
+      "vehicle-driving",
+      "pedestrian-crowds",
+      "combat-AI",
+      "larger-neighbourhoods",
+      "weather-cycles",
+      "additional-chapters"
+    ],
+    "status": "design-data-only-not-yet-implemented"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "chapter-01-the-last-route",
+  "title": "The Last Route",
+  "district": "Old Bazaar",
+  "version": "0.2.1",
+  "missionSteps": [
+    {
+      "title": "Find the signal source",
+      "text": "Reach the transmitter in the old bazaar."
+    },
+    {
+      "title": "Speak with the local contact",
+      "text": "Find the contact near the side street."
+    },
+    {
+      "title": "Recover the radio component",
+      "text": "Collect the missing component from the supply crate."
+    },
+    {
+      "title": "Restore the transmitter",
+      "text": "Return to the signal beacon and interact."
+    },
+    {
+      "title": "Chapter complete",
+      "text": "The signal is back online. Mission complete."
+    }
+  ],
+  "contact": {
+    "id": "local-contact-01",
+    "displayName": "Local Contact",
+    "position": {
+      "x": 5,
+      "y": 0,
+      "z": -15
+    },
+    "dialogue": {
+      "intro": "The radio part was left beside the supply crates. Take it back to the transmitter.",
+      "ambient": "Stay sharp. Something is wrong with the signal.",
+      "alert": "Keep your distance. The streets aren't safe."
+    }
+  },
+  "pickup": {
+    "id": "radio-component-01",
+    "type": "mission-item",
+    "position": {
+      "x": -8,
+      "y": 0,
+      "z": 5
+    },
+    "interaction": "recover"
+  },
+  "transmitter": {
+    "id": "signal-beacon-01",
+    "type": "objective",
+    "interaction": "restore"
+  },
+  "player": {
+    "codename": "Kian Farzan",
+    "spawn": {
+      "x": 0,
+      "y": 0,
+      "z": 18
+    },
+    "loadout": [
+      "rifle-prototype",
+      "pistol-prototype"
+    ]
+  },
+  "controls": {
+    "move": [
+      "W",
+      "A",
+      "S",
+      "D"
+    ],
+    "look": "Mouse",
+    "sprint": "Left Shift",
+    "jump": "Space",
+    "crouch": "Left Ctrl",
+    "interact": "E",
+    "save": "F5",
+    "load": "F9",
+    "phone": "P"
+  },
+  "technical": {
+    "renderer": "Three.js WebGL",
+    "desktop": "Electron",
+    "platform": "Windows x64",
+    "qualityPresets": [
+      "LOW",
+      "MED",
+      "HIGH",
+      "ULTRA"
+    ],
+    "textureGeneration": "procedural 1024px canvas textures"
+  }
+}
