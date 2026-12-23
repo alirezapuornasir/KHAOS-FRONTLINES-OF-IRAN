@@ -36,7 +36,9 @@ jobs:
           Copy-Item "START-KHAOS.cmd" "$packageDir\\"
           Copy-Item "data\\*" "$packageDir\\data\\" -Recurse
           Copy-Item "src\\chapter-data.json" "$packageDir\\data\\chapter-01-runtime.json"
-          Get-ChildItem $packageDir -Recurse -File | Get-FileHash -Algorithm SHA256 | ForEach-Object { "$($_.Hash)  $($_.Path.Substring($packageDir.Length + 1))" } | Out-File "$packageDir\\SHA256SUMS.txt" -Encoding ascii
+          $rootPath = (Resolve-Path $packageDir).Path
+          $hashLines = Get-ChildItem $packageDir -Recurse -File | Where-Object { $_.Name -ne "SHA256SUMS.txt" } | Get-FileHash -Algorithm SHA256 | ForEach-Object { "$($_.Hash)  $($_.Path.Substring($rootPath.Length + 1))" }
+          $hashLines | Set-Content "$packageDir\\SHA256SUMS.txt" -Encoding ascii
           Compress-Archive -Path "$packageDir\\*" -DestinationPath "release\\KHAOS-Complete-Windows-x64.zip" -CompressionLevel Optimal
       - name: Upload complete game package
         uses: actions/upload-artifact@v4

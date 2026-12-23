@@ -1,6 +1,6 @@
 {
   "name": "khaos-frontlines-of-iran",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "KHAOS: cinematic third-person action-adventure prototype with high-detail PBR district materials and atmospheric lighting",
   "main": "electron/main.cjs",
