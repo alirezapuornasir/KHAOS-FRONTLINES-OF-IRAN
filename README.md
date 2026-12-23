@@ -1,31 +1,41 @@
 # KHAOS: Frontlines of Iran
 ## BLACKLINE IRAN: THE LAST ROUTE
 
-KHAOS is an original single-player action-adventure game. The first release is a small, polished, standalone chapter—not an open-world service game.
+KHAOS is an original single-player action-adventure game. The first release is a compact, polished, standalone chapter—not an open-world service game.
 
-## Authoritative production decision — 21 December 2026
+## Current production decision — 23 December 2026
 
-- **Release target:** 17 December 2027 (one-year target; not a guarantee).
-- **Production stack:** Unreal Engine 5 + Blender.
+- **Release target:** 17 December 2027 (aggressive one-year target; not a guarantee).
+- **Runtime:** Three.js + WebGL renderer inside Electron, packaged for Windows x64.
 - **Source of truth:** this GitHub repository, default branch `main`.
-- **First-release scope:** one compact authored Iranian-inspired district; one complete main mission; protagonist Kian Farzan; a small essential NPC cast; third-person movement and camera; interaction; objective tracking; checkpoint/save; UI; and original or properly licensed audio.
-- **Driving:** optional only if a small prototype does not threaten the schedule. Cut it immediately if it consumes time needed by the core chapter.
+- **Command-line launch:** `Prototype/START-KHAOS.cmd` starts an installed or unpacked standalone build; if none is present, it offers the developer-mode fallback (Node.js + npm required).
+- **No engine-editor dependency for players:** the packaged Windows application is intended to run without Unreal Engine, Blender, Replit, Node.js or a browser being separately installed. The .cmd file is a launcher, not the graphics/physics engine.
+- **First-release scope:** one compact authored Iranian-inspired district; one complete main mission; protagonist Kian Farzan; a small essential NPC cast; third-person movement/camera; interaction; objective tracking; checkpoint/save; UI; and original or properly licensed audio.
+- **Driving:** optional only if a minimal prototype does not threaten the chapter schedule; otherwise cut it.
 - **Explicitly deferred:** four-city open world, ten missions, side missions, three endings, dense traffic, advanced police simulation, multiplayer, DLC and additional countries.
+
+## Rendering and physics direction
+
+The current prototype already uses Three.js with locally generated procedural materials and geometry. Continue this existing codebase; do not replace the project with another engine or scaffold.
+
+The visual target is a strong cinematic result within the actual Windows hardware budget—not an unsupported promise of maximum/photorealistic graphics. Improve PBR-style materials, lighting, shadows, tone mapping, post-processing and scene detail incrementally, with Low/Medium/High presets and measured performance. Experimental Ultra settings must never be the default on the reported i5-7500 / RX 580 8 GB / 8 GB RAM machine until tested.
+
+Physics improvements must be implemented and verified in the existing runtime: stable frame-rate-independent movement, gravity/jump, grounded checks, robust player-vs-world collision, camera obstruction and predictable interaction. Do not describe the current approximate collision resolver as a full rigid-body physics engine.
 
 ## Production status
 
-The repository currently contains a Three.js/Electron Windows prototype under `Prototype/`. It is a useful interaction/mission reference and its CI packaging has succeeded, but it is **not the production Unreal project** and does not satisfy the first-release acceptance criteria. Do not silently treat its installer as the final KHAOS release.
+`Prototype/` is the active Windows desktop prototype and the base for the standalone chapter. Existing code includes a procedural district, Kian blockout, third-person controls, mission progression, one NPC route/contact, local save/load, HUD/minimap, basic ambience and graphics presets. These are prototype systems; live gameplay, visual quality, save/load, stability and target-PC performance still require manual verification.
 
-The Unreal feasibility gate is blocked pending a local test on the development PC. The last reported hardware is i5-7500, RX 580 8 GB and 8 GB system RAM; 8 GB RAM is a serious risk for UE5 Editor. These are owner-reported specifications, not a fresh hardware measurement. Blender Bridge readiness is also blocked pending account/trial/subscription setup. No Unreal project, Blender asset pipeline or integrated UE5 build is claimed as completed.
+The new `Prototype/START-KHAOS.cmd` launcher searches common per-user/per-machine install paths and the unpacked Windows build. If no packaged executable exists, it attempts developer mode and therefore requires Node.js + npm. The final installed app itself must not require Node.js.
 
 ## Production gates
 
-1. Confirm a UE5 version and a development machine that can open and run the Third Person template for 10 minutes.
-2. Establish the Blender-to-Unreal asset pipeline with one original test asset and documented provenance.
-3. Create the minimal UE5 project and a single compact district graybox.
-4. Implement and verify Kian's movement/camera, interaction, objective, mission completion, checkpoint/save, UI and audio.
-5. Polish and optimize the complete chapter; run repeatable functional, performance and stability tests.
-6. Produce and verify a standalone Windows build and installer on a clean Windows environment.
+1. Run the existing Windows prototype on the target PC and record actual resolution, FPS, RAM use, GPU use, crashes and driver stability.
+2. Verify movement, camera, collision, jump/grounding, mission progression, NPC interaction and save/load round trip.
+3. Improve one visible rendering or physics system at a time; retain measured LOW/MED/HIGH presets and add any ULTRA profile only as an explicitly experimental option.
+4. Complete and polish the single mission, district, essential NPC cast, UI and original/licensed audio.
+5. Run a documented 10-minute stability test and fix blockers before adding optional content.
+6. Build a Windows x64 installer, then verify install, launch, gameplay and uninstall/reinstall on a clean Windows environment. Record workflow run, artifact and SHA-256.
 
 ## Canon and asset rules
 
