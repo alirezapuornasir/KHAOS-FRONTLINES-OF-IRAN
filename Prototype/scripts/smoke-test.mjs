@@ -22,7 +22,7 @@ for (const file of ["src/main.js", "src/materials.js", "electron/main.cjs", "vit
     console.log("PASS: syntax", file);
   }
 }
-for (const token of ["function interactWorld", "function saveGame", "function loadGame", "function updateNPC", "function startAmbience", "function applyGraphicsQuality"]) {
+for (const token of ["function interactWorld", "function saveGame", "function loadGame", "function updateNPC", "function startAmbience", "function applyGraphicsQuality", "ultra:{pixelRatio:1.8", "new Sky()"]) {
   if (!source.includes(token)) {
     console.error("Missing expected game system:", token);
     process.exitCode = 1;
