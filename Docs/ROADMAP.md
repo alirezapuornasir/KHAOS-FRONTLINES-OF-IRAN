@@ -163,6 +163,15 @@ The former 20–27 December 2026 Three.js/Electron sprint is superseded as the p
 No release milestone is complete merely because documentation or a CI job succeeded. Report exact test evidence and remaining limitations.
 
 
+## Production environment gate — official requirements review (23 Dec 2026)
+- [x] Reviewed Epic's UE 5.9 official hardware specifications and release notice.
+- [x] Reviewed Blender's official system requirements and release status.
+- [x] Compared the vendor recommendations with the last owner-reported PC without presenting them as measured results.
+- [ ] Run the inventory on the actual Windows development PC.
+- [ ] Test UE 5.9 Third Person template for 10 minutes and record RAM peak, FPS, resolution and failures.
+- [ ] Decide whether this PC is usable or a different development machine is required.
+- [ ] Resolve Blender Bridge account/trial access and establish a verified Blender-to-UE asset round trip.
+
 ## Production environment gate — diagnostic improvement (22 Dec 2026)
 - [x] Extend the read-only inventory script with explicit RAM risk bands and Epic Launcher editor-executable detection.
 - [x] Make the script report NOT PASSED unless the manual editor/play/reopen test is completed.
