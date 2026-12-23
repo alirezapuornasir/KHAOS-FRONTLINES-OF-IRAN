@@ -63,3 +63,29 @@ powershell -ExecutionPolicy Bypass -File .\Collect-UE5-Feasibility.ps1
 ```
 
 The generated `KHAOS-UE5-inventory.md` is a diagnostic aid, not a benchmark. A detected executable does not prove that the editor launches, shaders compile, or the project remains stable. Record observed RAM peak, FPS, resolution and failures from the manual test separately.
+
+
+## Current official requirements check — 23 Dec 2026
+
+### Version candidates
+- Unreal Engine **5.9** was officially released on 10 Dec 2026. Treat it as the first candidate to test, not an automatic production lock; verify plugin/tool compatibility and the actual editor launch on the target machine before selecting it.
+- Blender **5.2 LTS** is the conservative production candidate; the Blender release page lists 5.2 LTS maintenance and a newer 5.3 stable release. Prefer the LTS line for a one-person production unless a required feature justifies a newer version.
+
+### Official hardware guidance versus the last owner-reported PC
+| Area | Official guidance | Last reported PC | Gate implication |
+|---|---|---|---|
+| UE5 system RAM | 32 GB recommended | 8 GB | Severe gap; editor + OS + Blender contention likely |
+| UE5 graphics memory | 8 GB or more recommended | RX 580 8 GB | Capacity matches the stated VRAM figure; DX12 feature/driver and real performance still need testing |
+| UE5 CPU | Quad-core Intel/AMD 2.5 GHz or faster recommended | i5-7500, 4 cores | Core count matches; real editor/shader responsiveness remains unknown |
+| Blender RAM | 8 GB minimum, 32 GB recommended | 8 GB | At minimum, not a comfortable simultaneous UE5/Blender workflow |
+| Blender GPU | 2 GB VRAM minimum, 8 GB recommended | RX 580 8 GB | Nominal VRAM capacity matches; driver/API support and viewport performance remain unverified |
+
+**Decision:** Do not begin production asset creation on the assumption that this PC can run UE5 and Blender together. The next production gate is still a measured local editor test. If the editor cannot stay usable, use a better development machine or reduce tool concurrency; do not pretend a documentation change solved the hardware blocker.
+
+### Official references
+- Epic, *Hardware and Software Specifications for Unreal Engine 5.9*: https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-specifications-for-unreal-engine?application_version=5.9
+- Epic, *Unreal Engine 5.9 is now available* (10 Dec 2026): https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available
+- Blender, *System Requirements*: https://www.blender.org/download/requirements/
+- Blender, *Releases*: https://www.blender.org/releases/
+
+These are vendor recommendations, not benchmark results for this project PC. No hardware purchase is prescribed until the local inventory and PIE test identify the actual bottleneck.
