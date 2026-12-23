@@ -118,5 +118,27 @@
       "additional-chapters"
     ],
     "status": "design-data-only-not-yet-implemented"
+  },
+  "crowdSystem": {
+    "status": "implemented-prototype",
+    "population": 32,
+    "rendering": "GPU-instanced meshes",
+    "behaviour": [
+      "wandering-waypoints",
+      "personal-space-steering",
+      "player-distance-avoidance",
+      "procedural-walk-bob"
+    ],
+    "bounds": {
+      "x": [
+        -10.2,
+        10.2
+      ],
+      "z": [
+        -41,
+        28
+      ]
+    },
+    "note": "32 lightweight procedural civilian agents; not final scanned character assets."
   }
 }

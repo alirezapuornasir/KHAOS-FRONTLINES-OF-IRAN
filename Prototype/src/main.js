@@ -3,6 +3,7 @@ import { Sky } from "three/addons/objects/Sky.js";
 import { createDistrictMaterials } from "./materials.js";
 import chapterData from "./chapter-data.json";
 import "./style.css";
+import { createCrowd } from "./crowd-system.js";
 
 const root = document.querySelector("#game");
 const loading = document.querySelector("#loading");
@@ -213,6 +214,11 @@ try {
   npc.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
   const npcRoute=[new THREE.Vector3(5,0,-15),new THREE.Vector3(7,0,-11),new THREE.Vector3(4,0,-8),new THREE.Vector3(5,0,-15)];
   let npcRouteIndex=1,npcWait=1.5;
+  const crowd = createCrowd(THREE, scene);
+  const crowdLabel = document.createElement("div");
+  crowdLabel.textContent = "CIVILIANS · " + crowd.count;
+  Object.assign(crowdLabel.style,{position:"absolute",left:"28px",top:"92px",zIndex:"2",padding:"7px 10px",background:"rgba(5,8,12,.72)",border:"1px solid rgba(208,170,112,.3)",color:"#d9bd8e",fontSize:"9px",letterSpacing:"1.5px",pointerEvents:"none"});
+  root.appendChild(crowdLabel);
   const pickup=new THREE.Group();scene.add(pickup);pickup.position.set(-5,0,-3);
   const pickupMesh=new THREE.Mesh(new THREE.BoxGeometry(.48,.28,.32),new THREE.MeshStandardMaterial({color:0xb78a4d,metalness:.45,roughness:.5,emissive:0x3c2108}));pickupMesh.position.y=.35;pickup.add(pickupMesh);
   const pickupRing=new THREE.Mesh(new THREE.TorusGeometry(.55,.025,6,24),mats.brass);pickupRing.rotation.x=Math.PI/2;pickupRing.position.y=.06;pickup.add(pickupRing);
@@ -297,7 +303,7 @@ try {
   function nearObjective(){return missionStep===0&&player.position.distanceTo(objective.position)<3.1 || missionStep===3&&player.position.distanceTo(objective.position)<3.1;}
   const clock=new THREE.Clock();
   function animate(){
-    requestAnimationFrame(animate); const dt=Math.min(clock.getDelta(),.04); updateNPC(dt);
+    requestAnimationFrame(animate); const dt=Math.min(clock.getDelta(),.04); updateNPC(dt); crowd.update(dt, player.position);
     forward.set(-Math.sin(yaw),0,-Math.cos(yaw)); right.set(Math.cos(yaw),0,-Math.sin(yaw));
     const move=new THREE.Vector3();
     if(keys.has("KeyW"))move.add(forward); if(keys.has("KeyS"))move.sub(forward);
