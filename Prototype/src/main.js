@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { Sky } from "three/addons/objects/Sky.js";
 import { createDistrictMaterials } from "./materials.js";
 import "./style.css";
 
@@ -19,15 +20,20 @@ try {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   let graphicsQuality = "medium";
-  const qualitySettings = { low:{pixelRatio:.85,shadows:false,shadowSize:512,fog:.016}, medium:{pixelRatio:1.15,shadows:true,shadowSize:1024,fog:.012}, high:{pixelRatio:1.5,shadows:true,shadowSize:2048,fog:.009} };
+  const qualitySettings = { low:{pixelRatio:.85,shadows:false,shadowSize:512,fog:.016,exposure:1.02,sun:2.4}, medium:{pixelRatio:1.1,shadows:true,shadowSize:1024,fog:.012,exposure:1.06,sun:2.8}, high:{pixelRatio:1.45,shadows:true,shadowSize:2048,fog:.009,exposure:1.12,sun:3.1}, ultra:{pixelRatio:1.8,shadows:true,shadowSize:4096,fog:.007,exposure:1.16,sun:3.3} };
   function applyGraphicsQuality(level) {
     graphicsQuality = qualitySettings[level] ? level : "medium";
     const settings = qualitySettings[graphicsQuality];
-    renderer.setPixelRatio(Math.min(devicePixelRatio * settings.pixelRatio, settings.pixelRatio * 1.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, settings.pixelRatio));
     renderer.setSize(innerWidth,innerHeight);
     renderer.shadowMap.enabled=settings.shadows;
     sun.shadow.mapSize.set(settings.shadowSize,settings.shadowSize);
     scene.fog.density=settings.fog;
+    renderer.toneMappingExposure=settings.exposure;
+    sun.intensity=settings.sun;
+    sun.shadow.bias=-0.00012;
+    sun.shadow.normalBias=0.025;
+    sun.shadow.camera.updateProjectionMatrix();
     document.querySelectorAll("[data-quality]").forEach(button=>button.classList.toggle("selected",button.dataset.quality===graphicsQuality));
   }
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -38,12 +44,23 @@ try {
   scene.add(new THREE.HemisphereLight(0xc9d8e2, 0x44372c, 1.8));
   const sun = new THREE.DirectionalLight(0xffd5a0, 3.2);
   sun.position.set(-28, 48, 20); sun.castShadow = true;
+  sun.shadow.bias = -0.00012; sun.shadow.normalBias = 0.025;
+  sun.shadow.camera.near = 1; sun.shadow.camera.far = 150;
   sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.camera.left = -48; sun.shadow.camera.right = 48;
   sun.shadow.camera.top = 48; sun.shadow.camera.bottom = -48;
   scene.add(sun);
+  const sky = new Sky();
+  sky.scale.setScalar(450000);
+  sky.material.uniforms.turbidity.value = 7.5;
+  sky.material.uniforms.rayleigh.value = 2.2;
+  sky.material.uniforms.mieCoefficient.value = 0.0045;
+  sky.material.uniforms.mieDirectionalG.value = 0.82;
+  sky.material.uniforms.sunPosition.value.copy(sun.position).normalize();
+  sky.frustumCulled = false;
+  scene.add(sky);
   document.querySelectorAll("[data-quality]").forEach(button=>button.addEventListener("click",()=>applyGraphicsQuality(button.dataset.quality)));
-  applyGraphicsQuality("medium");
+  applyGraphicsQuality("high");
 
   const mats = createDistrictMaterials();
   const buildingMeshes = [];
