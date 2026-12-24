@@ -390,3 +390,28 @@ No UE5 project, Blender asset, Blender-to-Unreal integration, game build or Wind
 
 ### Next required action
 On Windows, pull the latest `main` and run `Prototype/START-KHAOS.cmd`. Confirm whether it launches an installed/unpacked executable or reaches the Node/npm developer fallback. Then capture a 10-minute playtest with resolution, FPS, RAM use, GPU use, driver errors, movement/collision issues and a screenshot. Use that evidence to choose the next single graphics or physics improvement.
+
+
+## 2026-12-24 — Production stack reconciliation and feasibility hold
+**Status:** Canonical documentation reconciled to the current instruction (UE5 + Blender). Actual engine and asset work remains blocked; no engine build is claimed.
+
+### Concrete change
+- Reconciled README and roadmap to the one-year UE5 + Blender production stack and preserved the locked single-district / single-mission scope with 17 Dec 2027 target.
+- Added `Docs/PRODUCTION_RESET_2026-12-24.md` to explicitly supersede the 23 Dec standalone Electron decision for production direction. The existing Electron prototype remains reference-only; no replacement project was created.
+- Kept the four-city open world, ten missions, side missions, three endings, dense traffic, advanced police simulation, multiplayer, DLC and additional countries deferred.
+- Identified UE5 5.9 as the first editor candidate to test and Blender 5.2 LTS as the conservative asset-tool candidate, not as installed/verified versions.
+
+### Checks and blockers
+- Inspected GitHub `main` at `b7aedaf595d4de695dabf7308f5bf1088d2a72ce`, the full repository tree, latest production log, README, roadmap, UE5 feasibility gate, reset decision and test strategy.
+- Fresh official web lookup on 24 Dec 2026 confirmed Epic announced UE 5.9 on 10 Dec 2026; Epic's published UE5.9 guidance recommends 32 GB system RAM. Blender's official release page lists 5.3 as current stable and 5.2 LTS as maintained through July 2028.
+- Blender Bridge connectivity probe failed before reaching the receiving Desktop/Blender runtime: account trial/subscription access must be checked. No Blender scene or asset was touched.
+- The last reported PC has 8 GB RAM; this is owner-reported and not freshly measured. It is materially below the UE5.9 32 GB recommendation. No UE5 editor, shader compilation, PIE test, FPS/RAM measurement or project reopen test was run.
+- Replit was not inspected: it is a legacy web prototype and cannot satisfy the current UE5/Blender feasibility gates. Its Agent also requires an interactive turn to query, unavailable in this scheduled run.
+- No UE5 project, Blender asset, Blender-to-Unreal import, game build, Windows installer or release acceptance test was produced.
+- Documentation review only; no automated UE5 test suite exists yet and no build was triggered by this documentation-only change.
+
+### Next required action
+1. Run `Tools/Collect-UE5-Feasibility.ps1` on the Windows development PC and share the generated inventory.
+2. Complete the documented Third Person template test: editor version, two successful opens, 10-minute PIE, RAM peak, FPS/resolution and crashes.
+3. Resolve Blender Bridge account/trial access and repeat its read-only readiness check.
+4. If the current PC cannot pass, use a capable alternate workstation before creating UE5 production content. Do not mask the 8 GB RAM risk with documentation or prototype CI.

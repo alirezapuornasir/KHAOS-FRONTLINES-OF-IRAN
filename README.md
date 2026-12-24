@@ -3,39 +3,38 @@
 
 KHAOS is an original single-player action-adventure game. The first release is a compact, polished, standalone chapter—not an open-world service game.
 
-## Current production decision — 23 December 2026
+## Current production decision — 24 December 2026
 
 - **Release target:** 17 December 2027 (aggressive one-year target; not a guarantee).
-- **Runtime:** Three.js + WebGL renderer inside Electron, packaged for Windows x64.
-- **Source of truth:** this GitHub repository, default branch `main`.
-- **Command-line launch:** `Prototype/START-KHAOS.cmd` starts an installed or unpacked standalone build; if none is present, it offers the developer-mode fallback (Node.js + npm required).
-- **No engine-editor dependency for players:** the packaged Windows application is intended to run without Unreal Engine, Blender, Replit, Node.js or a browser being separately installed. The .cmd file is a launcher, not the graphics/physics engine.
-- **First-release scope:** one compact authored Iranian-inspired district; one complete main mission; protagonist Kian Farzan; a small essential NPC cast; third-person movement/camera; interaction; objective tracking; checkpoint/save; UI; and original or properly licensed audio.
+- **Production stack:** Unreal Engine 5 + Blender. GitHub `main` is the canonical source of truth.
+- **Production project:** the UE5 project and Blender source assets are not yet present. The existing `Prototype/` Three.js/Electron app is retained as reference material only; its installer is not the final release.
+- **First-release scope:** one compact authored Iranian-inspired district; one complete main mission; protagonist Kian Farzan; a small essential NPC cast; basic third-person movement/camera; interaction; objective tracking; checkpoint/save; UI; and original or properly licensed audio.
 - **Driving:** optional only if a minimal prototype does not threaten the chapter schedule; otherwise cut it.
 - **Explicitly deferred:** four-city open world, ten missions, side missions, three endings, dense traffic, advanced police simulation, multiplayer, DLC and additional countries.
+- **Version candidates:** Unreal Engine 5.9 is the first editor candidate to test; Blender 5.2 LTS is the conservative asset-authoring candidate. Neither is confirmed installed or working on the development PC.
 
 ## Rendering and physics direction
 
-The current prototype already uses Three.js with locally generated procedural materials and geometry. Continue this existing codebase; do not replace the project with another engine or scaffold.
-
-The visual target is a strong cinematic result within the actual Windows hardware budget—not an unsupported promise of maximum/photorealistic graphics. Improve PBR-style materials, lighting, shadows, tone mapping, post-processing and scene detail incrementally, with Low/Medium/High presets and measured performance. Experimental Ultra settings must never be the default on the reported i5-7500 / RX 580 8 GB / 8 GB RAM machine until tested.
-
-Physics improvements must be implemented and verified in the existing runtime: stable frame-rate-independent movement, gravity/jump, grounded checks, robust player-vs-world collision, camera obstruction and predictable interaction. Do not describe the current approximate collision resolver as a full rigid-body physics engine.
+The production game is intended to be authored and packaged in Unreal Engine 5, with original environment and prop assets created in Blender and imported through a documented FBX/glTF pipeline. Keep rendering and asset complexity inside the measured target-PC budget. Do not claim Nanite/Lumen or other expensive features are viable until the actual editor and packaged build are profiled.
 
 ## Production status
 
-`Prototype/` is the active Windows desktop prototype and the base for the standalone chapter. Existing code includes a procedural district, Kian blockout, third-person controls, mission progression, one NPC route/contact, local save/load, HUD/minimap, basic ambience and graphics presets. These are prototype systems; live gameplay, visual quality, save/load, stability and target-PC performance still require manual verification.
+The canonical production stack is UE5 + Blender. No UE5 project, production .blend asset, Blender-to-Unreal import, Unreal build or final installer has been created or verified yet. `Prototype/` is a legacy Three.js/Electron reference prototype only; `Prototype/START-KHAOS.cmd` is not the production launcher.
 
-The new `Prototype/START-KHAOS.cmd` launcher searches common per-user/per-machine install paths and the unpacked Windows build. If no packaged executable exists, it attempts developer mode and therefore requires Node.js + npm. The final installed app itself must not require Node.js.
+The last owner-reported development PC is Intel i5-7500, Radeon RX 580 8 GB and 8 GB system RAM. This configuration has not been freshly measured and is a severe risk for running UE5 and Blender together; Epic's current UE5.9 guidance recommends 32 GB RAM. Do not start production content until the local feasibility gate passes or a more capable workstation is identified.
 
 ## Production gates
 
-1. Run the existing Windows prototype on the target PC and record actual resolution, FPS, RAM use, GPU use, crashes and driver stability.
-2. Verify movement, camera, collision, jump/grounding, mission progression, NPC interaction and save/load round trip.
-3. Improve one visible rendering or physics system at a time; retain measured LOW/MED/HIGH presets and add any ULTRA profile only as an explicitly experimental option.
-4. Complete and polish the single mission, district, essential NPC cast, UI and original/licensed audio.
-5. Run a documented 10-minute stability test and fix blockers before adding optional content.
-6. Build a Windows x64 installer, then verify install, launch, gameplay and uninstall/reinstall on a clean Windows environment. Record workflow run, artifact and SHA-256.
+1. On the Windows development PC, record installed RAM, GPU/driver, storage and whether the exact UE5 editor launches.
+2. Open a UE5 Third Person template twice and run Play-in-Editor for 10 minutes; record RAM peak, FPS, crashes and driver resets.
+3. Resolve Blender Bridge account access and verify the Desktop + Blender connection; create one original test prop only after readiness passes.
+4. Export the prop with documented scale, transforms, normals, materials and license/provenance; import it into UE5 and verify appearance.
+5. Establish the minimal UE5 project structure, then graybox the single district and implement the core chapter loop.
+6. Verify movement, camera, collision, mission progression, NPC interaction and checkpoint/save/load.
+7. Complete UI, original/licensed audio and visual polish within a measured performance budget.
+8. Build and verify a standalone Windows x64 installer; record workflow run, artifact, SHA-256, install/launch and gameplay evidence.
+
+A successful documentation commit or legacy prototype CI run is not proof of any UE5, Blender, gameplay or release acceptance criterion.
 
 ## Canon and asset rules
 

@@ -1,84 +1,68 @@
-# KHAOS — Standalone Windows Chapter Roadmap
+# KHAOS — One-Year UE5 Chapter Roadmap
 
-**Authoritative reset:** 23 December 2026  
+**Authoritative reset:** 24 December 2026  
 **Target date:** 17 December 2027 (aggressive; not guaranteed)  
-**Active runtime:** Three.js + WebGL + Electron, packaged for Windows x64  
+**Production stack:** Unreal Engine 5 + Blender  
 **Canonical source:** GitHub repository `main`
 
-This decision supersedes the earlier Unreal Engine 5 + Blender production-stack plan and the obsolete seven-day sprint text. Preserve the existing `Prototype/` project as the actual production base. Do not create a replacement project or reintroduce an engine-editor dependency.
+This roadmap follows the current production instruction and supersedes the 23 Dec 2026 standalone Three.js/Electron runtime decision. The earlier Electron `Prototype/` is retained as reference material only; do not create a replacement game or silently expand the release scope.
 
 ## Release scope — locked
 
 - One compact, authored Iranian-inspired district.
 - Kian Farzan and a small essential NPC cast.
 - One complete main mission with a clear start, progression, completion and replay path.
-- Third-person movement and camera, interaction, objective tracking and checkpoint/save.
+- Basic third-person movement and camera, interaction, objective tracking and checkpoint/save.
 - Essential UI and original/properly licensed audio.
-- One standalone Windows x64 installer.
+- One standalone Windows x64 installer built from UE5.
 
 **Optional:** driving only if a minimal prototype does not threaten core chapter polish; otherwise cut.
 
 **Deferred beyond this release:** four-city open world, ten missions, side missions, three endings, dense traffic, advanced police simulation, multiplayer, DLC and additional countries.
 
-## Runtime and player experience
+## Production architecture
 
-- The final packaged Windows app should run without the player installing Unreal Engine, Blender, Node.js, npm, Replit or a separate browser.
-- Electron packages the local renderer and application code. Three.js/WebGL performs real-time 3D rendering.
-- `Prototype/START-KHAOS.cmd` is a convenience launcher for installed/unpacked builds and a developer-mode fallback. CMD is not the rendering or physics engine.
-- GitHub Actions is the reproducible Windows build path. A successful CI package is not proof of clean installation or gameplay.
+- Unreal Engine 5 is the runtime, gameplay, rendering and Windows packaging platform.
+- Blender is the source-authoring tool for original props and environment assets.
+- GitHub `main` stores source, documentation, scripts and asset provenance. Large binary art may use Git LFS only when configured and verified.
+- Existing `Prototype/` Three.js/Electron files are reference-only. Its CMD launcher and Windows artifacts are not the UE5 release.
+- Do not use Google Maps tiles, Street View or Google-derived geometry.
+- Prefer a small number of original, well-tested assets over large unverified asset packs.
 
-## Visual target
+## Candidate tool versions and hardware risk
 
-Aim for a cohesive cinematic style that the actual target PC can sustain. Do not claim maximum, photorealistic or Ultra quality without measured evidence.
-
-1. Improve material response, texture detail, lighting, shadow quality, tone mapping and restrained post-processing.
-2. Keep LOW / MEDIUM / HIGH presets; treat any ULTRA mode as experimental until measured.
-3. Profile resolution, frame time, draw calls, GPU/VRAM and system RAM on the target PC.
-4. Prefer authored visual coherence and stable frame pacing over expensive effects that cause stutter.
-
-Last reported target hardware (owner-reported, not freshly measured): Intel i5-7500, Radeon RX 580 8 GB, system RAM 8 GB. This is a constrained target; do not assume high/ultra settings will be sustainable.
-
-## Physics and gameplay quality target
-
-The current prototype has gravity/jump, crouch/sprint, approximate static collision, building collision and camera obstruction. These are lightweight custom systems, not a complete rigid-body simulation.
-
-Priority order:
-1. Frame-rate-independent movement and camera response.
-2. Stable gravity, jump impulse, grounded detection and slope/step behavior.
-3. Reliable player collision against buildings and required mission props, including wall sliding and corners.
-4. Camera obstruction and recovery without clipping or sudden jumps.
-5. Predictable interaction range, NPC movement and mission-state transitions.
-6. Save/load round-trip and checkpoint recovery.
-
-Only add a third-party physics dependency if a concrete test demonstrates the current implementation cannot meet the required behavior, and document its license and package impact first.
+- Unreal Engine 5.9 (released 10 Dec 2026) is the first editor candidate to test, not a confirmed production lock.
+- Blender 5.2 LTS is the conservative asset-authoring candidate; Blender 5.3 is current stable but should be selected only if compatibility requires it.
+- Last owner-reported PC: Intel i5-7500, Radeon RX 580 8 GB, system RAM 8 GB. This is not a fresh inventory. Epic's UE5.9 guidance recommends 32 GB RAM; the reported 8 GB is a severe feasibility risk. Do not assume UE5 and Blender can run together on this machine.
+- If the editor cannot pass the feasibility gate, identify a capable alternate workstation or revise the target honestly before content production.
 
 ## Milestones
 
-1. **Standalone launch and target-PC baseline — IN PROGRESS:** provide CMD launcher; run the packaged app on Windows; record actual FPS, resolution, RAM, GPU, errors and driver behavior.
-2. **Core movement/physics verification:** test wall sliding, corners, jumping, grounding, sprint/crouch and camera obstruction.
-3. **Rendering quality pass:** improve one measurable visual subsystem at a time; compare Low/Medium/High on the target PC.
-4. **Complete chapter loop:** verify all mission states, essential NPC interaction, checkpoint/save/load and replay.
-5. **Atmosphere and polish:** UI, original/licensed audio, environment storytelling, lighting and performance.
-6. **Release hardening:** source smoke checks, 10-minute stability, save/load round trip, asset/license audit, Windows clean install, launch, uninstall/reinstall and artifact hash.
+1. **Development environment feasibility — BLOCKED:** record actual Windows hardware, install/launch candidate UE5, open the Third Person template twice and complete a 10-minute PIE test.
+2. **Blender readiness and interchange — BLOCKED:** resolve Blender Bridge account/trial access; verify Desktop + Blender connectivity; create one original test prop and confirm export/import into UE5.
+3. **UE5 project foundation:** create and commit the minimal project, input mapping, third-person controller, camera and project settings after the feasibility gate passes.
+4. **District graybox:** author one compact district with mission-critical routes, collision and landmarks.
+5. **Complete chapter loop:** Kian, essential NPCs, interaction, objective tracking, one complete mission, checkpoint/save/load and replay.
+6. **Art, UI and audio polish:** original/licensed environment assets, cohesive lighting, readable UI, soundscape and accessibility essentials.
+7. **Release hardening:** functional tests, 10-minute stability, performance profiling, asset/license audit, reproducible Windows build, clean install/launch and uninstall/reinstall.
 
 ## Current blockers and next action
 
-- The Windows development PC has not been measured in this run; no live game, FPS, RAM or GPU telemetry is available.
-- The CMD launcher has been committed but has not yet been executed on Windows.
-- No new Windows CI run has been verified for this launcher revision yet.
-- Existing procedural meshes and the Kian blockout are not final-quality art.
-- Current collision is approximate and needs Windows playtesting.
-- Blender Bridge is not part of this production pipeline and is not required for this release.
+- Blender Bridge readiness probe is blocked by an account trial/subscription requirement; no Blender scene was accessed or changed.
+- No local UE5 editor launch, Third Person PIE run, RAM peak or FPS evidence is available.
+- The reported 8 GB system RAM is below Epic's 32 GB recommendation for UE5.9. This is a risk assessment, not a measured failure.
+- The repository does not yet contain a UE5 production project. No UE5 build or installer is claimed.
+- Replit is not the canonical source of truth and cannot establish the UE5/Blender feasibility gates.
 
-**Next user action:** on Windows, pull the latest `main`, run `Prototype/START-KHAOS.cmd`, and report whether it launches the installed/unpacked game or reaches the developer fallback. Then record resolution, FPS, RAM use and any errors during a 10-minute play session.
+**Next owner action:** run `Tools/Collect-UE5-Feasibility.ps1` on the Windows development PC, then complete the manual Third Person template test described in `Docs/UE5_FEASIBILITY_GATE.md`. Separately resolve Blender Bridge account access. Do not start district production until a viable UE5 workstation and Blender interchange path are confirmed.
 
 ## Acceptance criteria
 
-- The Windows installer installs and launches on a clean Windows environment without requiring a separately installed engine/editor, Node.js or browser.
-- The full single mission can be started, completed and replayed.
+- The UE5 project opens reproducibly and runs the full chapter.
+- The mission can be started, completed and replayed.
 - Kian's movement, camera, interaction, objective tracking and essential NPC behavior pass documented functional tests.
 - Checkpoint/save and load round-trip correctly.
-- Visual quality meets the agreed target at a measured, stable performance budget on the minimum supported PC.
+- Visual quality meets an agreed target at a measured, stable performance budget on the minimum supported PC.
 - No blocking crash or softlock occurs during a documented 10-minute play session.
 - Asset provenance/licensing is complete.
-- The final Windows installer and installed app are genuinely verified; until then, do not announce release completion.
+- The final standalone Windows installer and installed app are genuinely verified; until then, do not announce release completion.
