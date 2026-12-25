@@ -54,7 +54,7 @@ This roadmap follows the current production instruction and supersedes the 23 De
 - The repository does not yet contain a UE5 production project. No UE5 build or installer is claimed.
 - Replit is not the canonical source of truth and cannot establish the UE5/Blender feasibility gates.
 
-**Next owner action:** run `Tools/Collect-UE5-Feasibility.ps1` on the Windows development PC, then complete the manual Third Person template test described in `Docs/UE5_FEASIBILITY_GATE.md`. Separately resolve Blender Bridge account access. Do not start district production until a viable UE5 workstation and Blender interchange path are confirmed.
+**Next owner action:** run `Tools/Collect-UE5-Feasibility.ps1` on the Windows development PC to inventory both UE and Blender installations, then complete the manual Third Person template test described in `Docs/UE5_FEASIBILITY_GATE.md`. Separately resolve Blender Bridge account access. Do not start district production until a viable UE5 workstation and Blender interchange path are confirmed.
 
 ## Acceptance criteria
 

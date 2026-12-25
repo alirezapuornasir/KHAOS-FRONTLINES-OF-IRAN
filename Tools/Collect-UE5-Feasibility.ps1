@@ -56,6 +56,38 @@ if (Test-Path $buildsFile) {
   $lines.Add("- Epic Launcher installation manifest not found at $buildsFile")
 }
 $lines.Add("")
+$lines.Add("")
+$lines.Add("## Blender installations")
+$blenderCandidates = [System.Collections.Generic.List[string]]::new()
+$blenderRoots = @(
+  (Join-Path $env:ProgramFiles 'Blender Foundation'),
+  (Join-Path ${env:ProgramFiles(x86)} 'Blender Foundation'),
+  (Join-Path $env:LOCALAPPDATA 'Programs\Blender Foundation')
+) | Where-Object { $_ -and (Test-Path $_) }
+foreach ($root in $blenderRoots) {
+  Get-ChildItem -Path $root -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+    $candidate = Join-Path $_.FullName 'blender.exe'
+    if (Test-Path $candidate) { $blenderCandidates.Add($candidate) }
+  }
+}
+try {
+  $pathBlender = Get-Command blender.exe -ErrorAction SilentlyContinue
+  if ($pathBlender -and (Test-Path $pathBlender.Source)) { $blenderCandidates.Add($pathBlender.Source) }
+} catch {}
+$uniqueBlender = @($blenderCandidates | Select-Object -Unique)
+if ($uniqueBlender.Count -eq 0) {
+  $lines.Add("- No Blender executable detected in common install locations or PATH.")
+} else {
+  foreach ($candidate in $uniqueBlender) {
+    try {
+      $version = (Get-Item $candidate).VersionInfo.ProductVersion
+      if (-not $version) { $version = "version metadata unavailable" }
+      $lines.Add("- $candidate; file version=$version")
+    } catch { $lines.Add("- $candidate; version query failed: $($_.Exception.Message)") }
+  }
+}
+$lines.Add("- Detection is read-only and does not launch Blender or verify the Blender Bridge connection.")
+$lines.Add("")
 $lines.Add("## Disk free space")
 try {
   Get-CimInstance Win32_LogicalDisk -Filter "DriveType=3" | ForEach-Object {

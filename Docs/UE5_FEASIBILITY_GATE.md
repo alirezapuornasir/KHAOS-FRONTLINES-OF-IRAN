@@ -89,3 +89,18 @@ The generated `KHAOS-UE5-inventory.md` is a diagnostic aid, not a benchmark. A d
 - Blender, *Releases*: https://www.blender.org/releases/
 
 These are vendor recommendations, not benchmark results for this project PC. No hardware purchase is prescribed until the local inventory and PIE test identify the actual bottleneck.
+
+
+## Blender local inventory — 25 Dec 2026
+
+The read-only inventory script now also searches common Windows Blender install locations and PATH, and records the executable path plus file-version metadata when available. Run the same command:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Collect-UE5-Feasibility.ps1
+```
+
+This detects a local executable only. It does **not** launch Blender, prove the version is compatible with the receiving Desktop extension, or establish Blender Bridge readiness. The current official Blender release page lists Blender 5.3.0 as stable (released 10 Nov 2026) and Blender 5.2.5 LTS as updated 24 Nov 2026; 5.2 LTS is supported through July 2028. Keep 5.2 LTS as the conservative project candidate unless a verified workflow requires 5.3.
+
+Official references:
+- https://www.blender.org/download/
+- https://www.blender.org/releases/5-2/

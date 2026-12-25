@@ -415,3 +415,32 @@ On Windows, pull the latest `main` and run `Prototype/START-KHAOS.cmd`. Confirm 
 2. Complete the documented Third Person template test: editor version, two successful opens, 10-minute PIE, RAM peak, FPS/resolution and crashes.
 3. Resolve Blender Bridge account/trial access and repeat its read-only readiness check.
 4. If the current PC cannot pass, use a capable alternate workstation before creating UE5 production content. Do not mask the 8 GB RAM risk with documentation or prototype CI.
+
+
+## 2026-12-25 — Day 5: combined UE5 + Blender local inventory
+
+**Status:** A read-only diagnostic increment is committed. No local Windows inventory or engine test was executed in this environment.
+
+### Concrete change
+- Extended `Tools/Collect-UE5-Feasibility.ps1` to detect Blender executables in common Program Files / LocalAppData install locations and PATH.
+- The report now records discovered Blender executable paths and file-version metadata, without launching Blender or modifying the machine.
+- Updated `Docs/UE5_FEASIBILITY_GATE.md` with the exact interpretation: detection is not proof of Blender Bridge readiness, scene access, or interchange.
+- Updated the roadmap's immediate owner action to collect UE5 and Blender installation inventory together, then perform the manual UE5 Third Person gate.
+- Kept the one-district / one-mission / 17 Dec 2027 scope unchanged.
+
+### Current public information checked
+- Epic announced Unreal Engine 5.9 on 10 Dec 2026; the official UE5.9 hardware page recommends 32 GB system RAM and 8 GB+ graphics memory.
+- Blender's official download page lists 5.3.0 stable (10 Nov 2026); Blender 5.2.5 LTS was updated 24 Nov 2026 and the 5.2 LTS line is supported through July 2028.
+- 5.2 LTS remains the conservative candidate for this project; neither Blender version is confirmed installed.
+
+### Checks and blockers
+- Re-inspected the canonical `main` head, latest production log, README, roadmap, feasibility gate and inventory script before editing.
+- Reviewed the PowerShell insertion for read-only behavior; the new detection only checks executable paths and file metadata. It was not run because this environment has no access to the user's Windows PC.
+- Blender Bridge setup probe was attempted again but returned the account trial/subscription access requirement before any receiving Desktop/Blender runtime was reached. No scene was inspected or modified.
+- No local UE5 editor launch, shader compilation, Third Person Play-in-Editor test, FPS/RAM measurement, Blender launch, FBX/GLB export/import, game build or Windows installer was run.
+- Replit was not inspected: it is a legacy web prototype and cannot satisfy the active UE5/Blender feasibility gate.
+
+### Next required action
+Run `Tools/Collect-UE5-Feasibility.ps1` from the downloaded Tools directory on the Windows development PC and share `KHAOS-UE5-inventory.md`. Then complete the manual 10-minute Third Person PIE and close/reopen test. Resolve Blender Bridge account access separately; only after the receiving Desktop + Blender connection is genuinely ready should the first original test prop be created and imported into UE5.
+
+No UE5 project, Blender asset, Blender-to-Unreal integration, game build or Windows installer is claimed by this increment.
