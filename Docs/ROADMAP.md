@@ -32,7 +32,7 @@ This roadmap follows the current production instruction and supersedes the 23 De
 ## Candidate tool versions and hardware risk
 
 - Unreal Engine 5.9 (released 10 Dec 2026) is the first editor candidate to test, not a confirmed production lock.
-- Blender 5.2 LTS is the conservative asset-authoring candidate; Blender 5.3 is current stable but should be selected only if compatibility requires it.
+- Blender 5.2.6 (5.2 LTS line) is the conservative asset-authoring candidate. The official Blender build index lists 5.2.6 Stable for Windows x64 on 26 Dec 2026; this is a version recommendation only, not evidence that it is installed or Bridge-compatible.
 - Last owner-reported PC: Intel i5-7500, Radeon RX 580 8 GB, system RAM 8 GB. This is not a fresh inventory. Epic's UE5.9 guidance recommends 32 GB RAM; the reported 8 GB is a severe feasibility risk. Do not assume UE5 and Blender can run together on this machine.
 - If the editor cannot pass the feasibility gate, identify a capable alternate workstation or revise the target honestly before content production.
 

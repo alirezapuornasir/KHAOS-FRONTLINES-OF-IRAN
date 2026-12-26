@@ -444,3 +444,25 @@ On Windows, pull the latest `main` and run `Prototype/START-KHAOS.cmd`. Confirm 
 Run `Tools/Collect-UE5-Feasibility.ps1` from the downloaded Tools directory on the Windows development PC and share `KHAOS-UE5-inventory.md`. Then complete the manual 10-minute Third Person PIE and close/reopen test. Resolve Blender Bridge account access separately; only after the receiving Desktop + Blender connection is genuinely ready should the first original test prop be created and imported into UE5.
 
 No UE5 project, Blender asset, Blender-to-Unreal integration, game build or Windows installer is claimed by this increment.
+
+
+## 2026-12-26 — Day 9: refresh Blender LTS candidate against current official builds
+**Status:** Version-selection documentation updated; local Blender/UE5 feasibility remains blocked and unmeasured.
+
+### Concrete change
+- Refreshed the recommended Blender candidate from the older 5.2.5 reference to **Blender 5.2.6 Stable (5.2 LTS line)** after checking the official Blender build index on 26 Dec 2026.
+- Updated README, one-year roadmap and UE5 feasibility gate so the version recommendation is consistent.
+- Kept Unreal Engine 5.9 as a candidate only; no version is declared installed or production-locked.
+
+### Checks and blockers
+- Re-read the canonical `main` head, README, roadmap, feasibility gate, inventory script and production log before this update.
+- Verified that Blender's official build index listed **5.2.6 Stable for Windows x64** on 26 Dec 2026. This is a public version listing, not a local installation or compatibility test.
+- Rechecked Blender Bridge Desktop status; the account service still requires the user to open Blender Bridge account settings and check trial/subscription. No Blender connection, scene, model or export was performed.
+- No Windows development PC, PowerShell runtime, Unreal Editor or local Blender process is exposed in this run. The inventory script, Third Person template, 10-minute PIE, close/reopen, Blender export/import, game tests and Windows build were not run.
+- No Replit inspection was needed: the next gate remains the native UE5 workstation feasibility check, and Replit is not the production source of truth.
+
+### Next owner action
+1. On the Windows development PC, run `Tools/Collect-UE5-Feasibility.ps1` and share `KHAOS-UE5-inventory.md`.
+2. Run the documented UE5 Third Person template twice and complete the 10-minute PIE test, recording exact UE version, peak RAM, FPS/resolution and failures.
+3. Separately open Blender Bridge account settings and resolve trial/subscription access; only then rerun the read-only setup check.
+4. Do not start district asset production until the UE5 feasibility and Blender interchange gates are demonstrated.
