@@ -3,7 +3,7 @@
 
 KHAOS is an original single-player action-adventure game. The first release is a compact, polished, standalone chapter—not an open-world service game.
 
-## Current production decision — 24 December 2026
+## Current production decision — 27 December 2026
 
 - **Release target:** 17 December 2027 (aggressive one-year target; not a guarantee).
 - **Production stack:** Unreal Engine 5 + Blender. GitHub `main` is the canonical source of truth.
@@ -13,15 +13,15 @@ KHAOS is an original single-player action-adventure game. The first release is a
 - **Explicitly deferred:** four-city open world, ten missions, side missions, three endings, dense traffic, advanced police simulation, multiplayer, DLC and additional countries.
 - **Version candidates:** Unreal Engine 5.9 is the first editor candidate to test; Blender 5.2.6 (5.2 LTS line) is the conservative asset-authoring candidate. Neither is confirmed installed or working on the development PC.
 
-## Rendering and physics direction
+## Visual target and hardware-aware rendering
 
-The production game is intended to be authored and packaged in Unreal Engine 5, with original environment and prop assets created in Blender and imported through a documented FBX/glTF pipeline. Keep rendering and asset complexity inside the measured target-PC budget. Do not claim Nanite/Lumen or other expensive features are viable until the actual editor and packaged build are profiled.
+The visual target is a compact, cinematic Iranian-inspired district with strong art direction, dense authored detail, convincing materials, atmospheric lighting and polished composition—not an unmeasured promise of photorealism.
+
+The reported target PC (i5-7500, RX 580 8 GB, 8 GB system RAM) is unverified and is a severe risk. Epic's UE5.9 documentation recommends 32 GB RAM; its Lumen GI/reflections requirements list RX 6000-series or newer, so the reported RX 580 must not be treated as a Lumen-capable target. Until hardware is remeasured, the provisional renderer direction is conventional rasterization, authored/baked lighting, carefully budgeted dynamic shadows, high-quality material work and selective post-processing. See `Docs/RENDERING_BUDGET.md`. This is a design constraint, not proof the editor runs acceptably.
 
 ## Production status
 
 The canonical production stack is UE5 + Blender. No UE5 project, production .blend asset, Blender-to-Unreal import, Unreal build or final installer has been created or verified yet. `Prototype/` is a legacy Three.js/Electron reference prototype only; `Prototype/START-KHAOS.cmd` is not the production launcher.
-
-The last owner-reported development PC is Intel i5-7500, Radeon RX 580 8 GB and 8 GB system RAM. This configuration has not been freshly measured and is a severe risk for running UE5 and Blender together; Epic's current UE5.9 guidance recommends 32 GB RAM. Do not start production content until the local feasibility gate passes or a more capable workstation is identified.
 
 ## Production gates
 

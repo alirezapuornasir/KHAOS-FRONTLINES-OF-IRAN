@@ -466,3 +466,31 @@ No UE5 project, Blender asset, Blender-to-Unreal integration, game build or Wind
 2. Run the documented UE5 Third Person template twice and complete the 10-minute PIE test, recording exact UE version, peak RAM, FPS/resolution and failures.
 3. Separately open Blender Bridge account settings and resolve trial/subscription access; only then rerun the read-only setup check.
 4. Do not start district asset production until the UE5 feasibility and Blender interchange gates are demonstrated.
+
+
+## 2026-12-27 — Rendering strategy locked to the reported GPU's real feature limits
+**Status:** One production design decision documented and committed. No Unreal project, scene, asset or build was created in this increment.
+
+### Concrete change
+- Added `Docs/RENDERING_BUDGET.md` with a compact-scene visual strategy, hardware constraints, performance gates and asset rules.
+- Updated README and roadmap to use an authored cinematic look rather than assuming Lumen or indiscriminate Ultra settings.
+- Explicitly recorded that Epic's UE5.9 rendering table lists RX 6000-series or newer for Lumen GI/reflections. The last reported RX 580 is below that feature requirement.
+- Set a provisional direction: conventional rasterization, authored/baked lighting, limited dynamic shadows, high-quality materials, decals, atmospheric depth, instancing/LOD and selective post-processing.
+- Kept the one-district / one-mission / 17 Dec 2027 scope unchanged. Existing Three.js/Electron prototype remains reference-only.
+
+### Checks and blockers
+- Re-read the canonical README, roadmap, latest production log, rendering source prototype and main branch head before making this decision.
+- Fresh official web lookup on 27 Dec 2026 confirmed UE5.9 hardware recommendations (32 GB RAM) and the Lumen GPU requirement (RX 6000-series or newer). Blender's official build index lists Blender 5.2.6 Stable Windows x64 on 27 Dec 2026.
+- Confirmed current `main` before commit: `77e0e1877bdc904ab88886d98b254239483a0804`.
+- Blender Bridge readiness check failed before reaching Desktop/Blender: the account service requests trial/subscription setup. No scene was accessed.
+- Replit Agent inspection could not be completed in this non-interactive run because the connector requested user input; no Replit changes were made.
+- No local UE5 editor, PIE session, Blender runtime, asset export/import, FPS/RAM/VRAM profiling, automated engine test, Windows build or installer was run.
+- Documentation consistency and official-source URLs are the checks performed; this is not visual or runtime validation.
+
+### Next required action
+1. Run `Tools/Collect-UE5-Feasibility.ps1` on the Windows development PC and share the generated inventory.
+2. Complete the documented 10-minute UE5 Third Person PIE test.
+3. Resolve Blender Bridge account access and verify Desktop/Blender connectivity.
+4. Only after the environment gate passes, create the first original district hero prop and one UE5 lighting/material test corner; capture performance before scaling the art pass.
+
+No UE5 project, Blender asset, Blender-to-Unreal integration, gameplay build or Windows installer is claimed by this increment.

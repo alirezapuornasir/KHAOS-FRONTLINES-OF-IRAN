@@ -1,11 +1,11 @@
 # KHAOS — One-Year UE5 Chapter Roadmap
 
-**Authoritative reset:** 24 December 2026  
+**Authoritative update:** 27 December 2026  
 **Target date:** 17 December 2027 (aggressive; not guaranteed)  
 **Production stack:** Unreal Engine 5 + Blender  
 **Canonical source:** GitHub repository `main`
 
-This roadmap follows the current production instruction and supersedes the 23 Dec 2026 standalone Three.js/Electron runtime decision. The earlier Electron `Prototype/` is retained as reference material only; do not create a replacement game or silently expand the release scope.
+The earlier Electron `Prototype/` is retained as reference material only; do not create a replacement game or silently expand the release scope.
 
 ## Release scope — locked
 
@@ -16,7 +16,7 @@ This roadmap follows the current production instruction and supersedes the 23 De
 - Essential UI and original/properly licensed audio.
 - One standalone Windows x64 installer built from UE5.
 
-**Optional:** driving only if a minimal prototype does not threaten core chapter polish; otherwise cut.
+**Optional:** driving only if a minimal prototype does not threaten core chapter polish; otherwise cut it.
 
 **Deferred beyond this release:** four-city open world, ten missions, side missions, three endings, dense traffic, advanced police simulation, multiplayer, DLC and additional countries.
 
@@ -32,9 +32,15 @@ This roadmap follows the current production instruction and supersedes the 23 De
 ## Candidate tool versions and hardware risk
 
 - Unreal Engine 5.9 (released 10 Dec 2026) is the first editor candidate to test, not a confirmed production lock.
-- Blender 5.2.6 (5.2 LTS line) is the conservative asset-authoring candidate. The official Blender build index lists 5.2.6 Stable for Windows x64 on 26 Dec 2026; this is a version recommendation only, not evidence that it is installed or Bridge-compatible.
-- Last owner-reported PC: Intel i5-7500, Radeon RX 580 8 GB, system RAM 8 GB. This is not a fresh inventory. Epic's UE5.9 guidance recommends 32 GB RAM; the reported 8 GB is a severe feasibility risk. Do not assume UE5 and Blender can run together on this machine.
+- Blender 5.2.6 (5.2 LTS line) is the conservative asset-authoring candidate. The official Blender build index lists 5.2.6 Stable for Windows x64 on 26–27 Dec 2026; this is a version recommendation only, not evidence that it is installed or Bridge-compatible.
+- Last owner-reported PC: Intel i5-7500, Radeon RX 580 8 GB, system RAM 8 GB. This is not a fresh inventory. Epic's UE5.9 guidance recommends 32 GB RAM; the reported 8 GB is a severe feasibility risk.
+- Epic's UE5.9 feature table lists RX 6000-series or newer for Lumen GI/reflections. The reported RX 580 is older; do not design the minimum target around Lumen unless a different GPU is confirmed.
+- Provisional visual direction on the reported hardware: conventional rasterized rendering, baked/authored lighting, carefully limited dynamic shadows, strong material/texture work, fog/atmosphere and selective post effects. This is a provisional design choice pending actual editor and packaged-build profiling; it is not an implemented renderer.
 - If the editor cannot pass the feasibility gate, identify a capable alternate workstation or revise the target honestly before content production.
+
+## Visual budget
+
+See `Docs/RENDERING_BUDGET.md` for the first-pass visual priorities and performance gates. The intended quality comes from a compact authored scene and controlled composition, not indiscriminate maxing of every engine feature.
 
 ## Milestones
 
