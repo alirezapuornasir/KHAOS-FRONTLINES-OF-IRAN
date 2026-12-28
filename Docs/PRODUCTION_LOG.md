@@ -494,3 +494,33 @@ No UE5 project, Blender asset, Blender-to-Unreal integration, game build or Wind
 4. Only after the environment gate passes, create the first original district hero prop and one UE5 lighting/material test corner; capture performance before scaling the art pass.
 
 No UE5 project, Blender asset, Blender-to-Unreal integration, gameplay build or Windows installer is claimed by this increment.
+
+
+## 2026-12-28 — Day 6: prevent false VRAM readings in the workstation gate
+
+**Status:** Read-only inventory reporting fix committed. The actual Windows inventory and UE5 runtime gate remain unexecuted.
+
+### Concrete change
+- Corrected `Tools/Collect-UE5-Feasibility.ps1` so it no longer presents the 32-bit `Win32_VideoController.AdapterRAM` ceiling as an exact VRAM amount.
+- Values at the WMI ceiling are now reported as “4 GB or more” with an instruction to verify using Task Manager or `dxdiag`.
+- Updated the feasibility gate and roadmap with the same interpretation. This prevents a false 4 GB conclusion for GPUs that have more dedicated memory.
+
+### Current public information checked
+- Epic's official Unreal Engine 5.9 announcement is dated 10 Dec 2026; it describes expanded editor Python APIs and Unreal MCP, with some workflows/features marked experimental. These are not a substitute for the local editor feasibility test.
+- Blender's 5.2.6 LTS maintenance release is listed on 15 Dec 2026. Version listings do not prove local installation or Blender Bridge compatibility.
+
+### Checks and blockers
+- Re-inspected the current `main` head, latest production log, roadmap, feasibility gate and inventory script before editing.
+- Confirmed the source transformation only changes how the WMI VRAM field is interpreted; no system settings are changed and no application is launched.
+- Performed a static source check that the new branch handles the 32-bit maximum and directs the owner to independent verification. PowerShell was not available here, so the script was not executed on Windows.
+- Blender Bridge readiness check again returned the account trial/subscription setup requirement before a Desktop/Blender connection could be tested. No scene or asset was accessed.
+- Replit was not inspected: it is not the UE5 production environment and its connector requires an interactive user-input turn in this non-interactive run.
+- No UE5 editor, PIE session, Blender runtime, asset import, gameplay build, Windows installer or performance test was run.
+
+### Next required action
+1. Run the updated inventory script on the Windows development PC.
+2. If WMI reports a 4 GB ceiling, verify dedicated VRAM in Task Manager or `dxdiag` and include that evidence in the inventory.
+3. Complete the documented UE5 Third Person two-open / 10-minute PIE test.
+4. Resolve Blender Bridge trial/subscription access before attempting a real Blender-to-Unreal test asset.
+
+No UE5 project, Blender asset, game build or installer is claimed by this increment.

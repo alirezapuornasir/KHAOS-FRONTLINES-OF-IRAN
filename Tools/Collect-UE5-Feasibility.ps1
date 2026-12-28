@@ -34,8 +34,17 @@ $lines.Add("")
 $lines.Add("## Graphics")
 try {
   Get-CimInstance Win32_VideoController | ForEach-Object {
-    $vram = if ($_.AdapterRAM) { [math]::Round($_.AdapterRAM / 1GB, 2) } else { "unknown" }
-    $lines.Add("- $($_.Name); reported adapter memory=$vram GB; driver=$($_.DriverVersion); resolution=$($_.CurrentHorizontalResolution)x$($_.CurrentVerticalResolution)")
+    # Win32_VideoController.AdapterRAM is a 32-bit WMI field and cannot
+    # represent dedicated VRAM values above 4 GiB accurately.
+    $adapterBytes = if ($null -ne $_.AdapterRAM) { [double]$_.AdapterRAM } else { 0 }
+    if ($adapterBytes -ge 4294967295) {
+      $vram = "4 GB or more (WMI 32-bit ceiling; verify with dxdiag)"
+    } elseif ($adapterBytes -gt 0) {
+      $vram = "$([math]::Round($adapterBytes / 1GB, 2)) GB (WMI-reported; verify if unexpected)"
+    } else {
+      $vram = "unknown (verify with dxdiag)"
+    }
+    $lines.Add("- $($_.Name); reported adapter memory=$vram; driver=$($_.DriverVersion); resolution=$($_.CurrentHorizontalResolution)x$($_.CurrentVerticalResolution)")
   }
 } catch { $lines.Add("- GPU query failed: $($_.Exception.Message)") }
 $lines.Add("")

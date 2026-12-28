@@ -105,3 +105,10 @@ Official references:
 - https://www.blender.org/download/
 - https://www.blender.org/releases/5-2/
 - Blender official build index (5.2.6 Stable Windows x64 listed 26 Dec 2026): https://builder.blender.org/download/daily/
+
+
+## VRAM inventory interpretation — 28 Dec 2026
+
+The inventory script now flags the Windows `Win32_VideoController.AdapterRAM` field's 32-bit ceiling. A value at or near 4 GiB must be read as **4 GB or more / unknown above the WMI ceiling**, not proof that an 8 GB GPU has only 4 GB. Confirm dedicated GPU memory in Task Manager → Performance → GPU or in `dxdiag` before making a graphics-budget decision. Driver-reported memory and actual usable VRAM are still not a performance benchmark.
+
+This is a reporting safeguard only; it does not change the UE5 feasibility gate. The Third Person editor launch, 10-minute PIE session, close/reopen test and measured performance remain mandatory.

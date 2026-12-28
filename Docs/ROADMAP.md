@@ -72,3 +72,8 @@ See `Docs/RENDERING_BUDGET.md` for the first-pass visual priorities and performa
 - No blocking crash or softlock occurs during a documented 10-minute play session.
 - Asset provenance/licensing is complete.
 - The final standalone Windows installer and installed app are genuinely verified; until then, do not announce release completion.
+
+
+## Inventory caveat added — 28 Dec 2026
+
+Windows WMI's `Win32_VideoController.AdapterRAM` is a 32-bit field and may cap or misstate dedicated VRAM above 4 GiB. If the inventory script reports a 4 GiB ceiling, confirm VRAM in Task Manager or `dxdiag`; do not downgrade or approve the GPU based on that field alone. This does not clear the UE5 feasibility gate.
