@@ -524,3 +524,28 @@ No UE5 project, Blender asset, Blender-to-Unreal integration, gameplay build or 
 4. Resolve Blender Bridge trial/subscription access before attempting a real Blender-to-Unreal test asset.
 
 No UE5 project, Blender asset, game build or installer is claimed by this increment.
+
+
+## 2026-12-29 — Day 7: verify the Blender LTS Windows build listing
+
+**Status:** Production-tool version record refreshed from the official Blender build index. No local installation or engine/asset work is claimed.
+
+### Concrete change
+- Rechecked the official Blender build index on 29 Dec 2026 and confirmed a Blender **5.2.6 Stable Windows x64** build is listed with build identifier `7ff2de0bb2c1`.
+- Updated README, roadmap and UE5 feasibility gate to record the exact current Windows x64 build listing and date.
+- Retained Blender 5.2.6 LTS as the conservative tool candidate; did not switch to the newer feature-focused 5.3 line.
+- Kept the locked one-district / one-main-mission / 17 Dec 2027 release scope unchanged.
+
+### Checks and blockers
+- Re-inspected the current `main` branch, README, roadmap, feasibility gate and latest production log before this update.
+- Official build-index lookup on 29 Dec 2026 returned Blender 5.2.6 Stable for Windows x64, build `7ff2de0bb2c1`. The LTS milestone states support through July 2028.
+- Blender Bridge readiness check was attempted; the service returned the account trial/subscription requirement before a Desktop/Blender runtime could be reached. No scene was inspected or modified.
+- No local Windows inventory, Blender installation/launch, UE5 editor launch, Third Person PIE test, Blender-to-Unreal export/import, game build or Windows installer was run.
+- Replit was not inspected because it is not the canonical production environment and cannot establish the UE5/Blender gates.
+
+### Next required action
+1. Run `Tools/Collect-UE5-Feasibility.ps1` on the Windows development PC and share `KHAOS-UE5-inventory.md`.
+2. Complete the documented UE5 Third Person two-open / 10-minute PIE test, recording exact editor version, RAM peak, FPS/resolution and failures.
+3. Resolve Blender Bridge account/trial access; only then verify the receiving Desktop/Blender connection and perform the first original test-prop export/import.
+
+No Blender asset, Blender-to-Unreal integration, UE5 project, gameplay build or Windows installer is claimed by this increment.
