@@ -32,7 +32,7 @@ The earlier Electron `Prototype/` is retained as reference material only; do not
 ## Candidate tool versions and hardware risk
 
 - Unreal Engine 5.9 (released 10 Dec 2026) is the first editor candidate to test, not a confirmed production lock.
-- Blender **5.2.6 LTS** is the conservative asset-authoring candidate. The official Blender build index lists Windows x64 Stable builds on 29 Dec 2026 (build identifier `7ff2de0bb2c1`). This is a version recommendation only, not evidence that it is installed or Bridge-compatible.
+- Blender **5.2.5 LTS** is the conservative asset-authoring candidate; the official release page lists it as the latest 5.2 LTS maintenance build and supports the 5.2 LTS line until July 2028. Blender 5.3.0 is the current feature release (10 Nov 2026), but the project retains the LTS baseline for stability. This is a version recommendation only, not evidence that it is installed or Bridge-compatible.
 - Last owner-reported PC: Intel i5-7500, Radeon RX 580 8 GB, system RAM 8 GB. This is not a fresh inventory. Epic's UE5.9 guidance recommends 32 GB RAM; the reported 8 GB is a severe feasibility risk.
 - Epic's UE5.9 feature table lists RX 6000-series or newer for Lumen GI/reflections. The reported RX 580 is older; do not design the minimum target around Lumen unless a different GPU is confirmed.
 - Provisional visual direction on the reported hardware: conventional rasterized rendering, baked/authored lighting, carefully limited dynamic shadows, strong material/texture work, fog/atmosphere and selective post effects. This is a provisional design choice pending actual editor and packaged-build profiling; it is not an implemented renderer.

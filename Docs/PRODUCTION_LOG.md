@@ -549,3 +549,30 @@ No UE5 project, Blender asset, game build or installer is claimed by this increm
 3. Resolve Blender Bridge account/trial access; only then verify the receiving Desktop/Blender connection and perform the first original test-prop export/import.
 
 No Blender asset, Blender-to-Unreal integration, UE5 project, gameplay build or Windows installer is claimed by this increment.
+
+
+## 2026-12-30 — Correct Blender production baseline against official release pages
+
+**Status:** Tool-version record corrected in the canonical documents. No local installation or asset work is claimed.
+
+### Concrete change
+- Corrected the previous 29 Dec entry that called Blender 5.2.6 a stable Windows x64 LTS build and assigned it build identifier `7ff2de0bb2c1`. The official stable-release pages do not support that claim; it is explicitly withdrawn.
+- Set Blender 5.2.5 LTS as the conservative production baseline. Blender 5.3.0 is the current feature release, published 10 Nov 2026; the 5.2 LTS line is supported through July 2028.
+- Updated README, roadmap and the UE5 feasibility gate so the version decision is consistent and distinguishes the LTS baseline from the current feature release.
+
+### Current public information checked
+- Blender official Download page and Release Notes page checked on 30 Dec 2026: Blender 5.3.0 is current stable; Blender 5.2.5 is the latest listed 5.2 LTS maintenance version.
+- Epic's official Unreal Engine 5.9 announcement checked again: UE 5.9 was released 10 Dec 2026.
+
+### Checks and blockers
+- Re-read the canonical main branch production log, roadmap, README and feasibility gate before editing.
+- Blender Bridge readiness check was attempted; account service again requires trial/subscription setup before Desktop/Blender can be reached. No scene was accessed or changed.
+- Static text consistency check performed on the four edited documents. No local Blender/Unreal executable, PowerShell session, UE5 PIE, export/import, game build or installer was available or run.
+- No new CI run or Windows artifact is claimed.
+
+### Next required action
+1. Run the existing Windows inventory script and the documented UE5 Third Person / 10-minute PIE feasibility test on the development PC.
+2. Install Blender 5.2.5 LTS only if the local toolchain check confirms it is compatible with the user's Desktop/Bridge setup; otherwise record the exact compatible version.
+3. Do not start production asset creation until UE5 runtime feasibility and a real Blender-to-Unreal interchange test pass.
+
+No UE5 project, Blender asset, game build or installer is claimed by this increment.

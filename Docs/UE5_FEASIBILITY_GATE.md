@@ -99,7 +99,7 @@ The read-only inventory script now also searches common Windows Blender install 
 powershell -ExecutionPolicy Bypass -File .\Collect-UE5-Feasibility.ps1
 ```
 
-This detects a local executable only. It does **not** launch Blender, prove the version is compatible with the receiving Desktop extension, or establish Blender Bridge readiness. The official Blender build index lists Blender 5.2.6 Stable for Windows x64 on 29 Dec 2026 (build identifier `7ff2de0bb2c1`). For this one-person project, keep the 5.2 LTS line as the conservative candidate; do not jump to alpha or experimental builds. This listing does not prove installation, compatibility with Blender Bridge, or a successful Blender-to-Unreal export.
+This detects a local executable only. It does **not** launch Blender, prove the version is compatible with the receiving Desktop extension, or establish Blender Bridge readiness. The official Blender release pages list Blender 5.2.5 as the latest 5.2 LTS maintenance build and Blender 5.3.0 as the current feature release (10 Nov 2026). For this one-person project, keep the 5.2 LTS line as the conservative candidate; do not jump to alpha or experimental builds. The earlier log's claim of a 5.2.6 stable Windows build with identifier `7ff2de0bb2c1` was not supported by the official stable-release page and is withdrawn. The release listing does not prove local installation, compatibility with Blender Bridge, or a successful Blender-to-Unreal export.
 
 Official references:
 - https://www.blender.org/download/
