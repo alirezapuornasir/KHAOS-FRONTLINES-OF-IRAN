@@ -77,3 +77,10 @@ See `Docs/RENDERING_BUDGET.md` for the first-pass visual priorities and performa
 ## Inventory caveat added — 28 Dec 2026
 
 Windows WMI's `Win32_VideoController.AdapterRAM` is a 32-bit field and may cap or misstate dedicated VRAM above 4 GiB. If the inventory script reports a 4 GiB ceiling, confirm VRAM in Task Manager or `dxdiag`; do not downgrade or approve the GPU based on that field alone. This does not clear the UE5 feasibility gate.
+
+
+## Prototype versus production boundary — 31 Dec 2026
+
+The current `Prototype/` folder is a Three.js + Electron application (package version 0.4.0). Its Windows workflow runs JavaScript/DOM smoke checks and produces an Electron/NSIS installer. This is a useful prototype only; it is **not** the Unreal Engine 5 production project and its installer is **not** the UE5 first-release deliverable. The latest successful workflow observed in the repository audit was run #33 for commit `b7aedaf595d4de695dabf7308f5bf1088d2a72ce` (23 Dec 2026); it does not validate later source or documentation commits.
+
+The production gate remains unchanged: prove UE5 editor launch and Third Person PIE stability on the actual Windows workstation, then prove a Blender-to-UE5 test asset round trip. Until those gates pass, do not claim a UE5 project, UE5 gameplay feature, or UE5 Windows build. The one-district / one-main-mission scope and 17 Dec 2027 target remain locked.
