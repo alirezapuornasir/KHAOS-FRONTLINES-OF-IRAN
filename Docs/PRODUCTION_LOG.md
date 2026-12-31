@@ -576,3 +576,29 @@ No Blender asset, Blender-to-Unreal integration, UE5 project, gameplay build or 
 3. Do not start production asset creation until UE5 runtime feasibility and a real Blender-to-Unreal interchange test pass.
 
 No UE5 project, Blender asset, game build or installer is claimed by this increment.
+
+
+## 2026-12-31 — Prototype/production-stack boundary audit
+
+**Status:** Repository audit completed and the current prototype/production boundary is now explicitly recorded. No Unreal Engine project or new executable was created.
+
+### Concrete change
+- Audited the latest `main` tree, this production log, roadmap, feasibility gate, Electron package manifest, smoke-test script and Windows workflow.
+- Confirmed the existing `Prototype/` application is still Three.js + Electron (package version 0.4.0), not an Unreal Engine project. It remains a prototype/build artifact and must not be described as the UE5 production game.
+- Confirmed the Windows workflow runs the prototype smoke checks and packages an Electron/NSIS installer; it does not compile or package UE5.
+- Confirmed the latest successful Windows workflow is run #33, commit `b7aedaf595d4de695dabf7308f5bf1088d2a72ce`, completed 23 Dec 2026. No newer run was present in the Actions listing during this audit. Its success is evidence for that prototype source revision only, not for the current documentation head or UE5 production readiness.
+- Preserved the locked first-release scope: one compact district, one complete mission, Kian Farzan and essential NPCs, core third-person/interactions/objectives/save/UI/audio. Driving remains optional; the four-city/open-world and other deferred features remain out of release one.
+
+### Checks and blockers
+- Read the current `main` production log, roadmap and feasibility gate, then inspected `Prototype/package.json`, `Prototype/scripts/smoke-test.mjs`, and `.github/workflows/windows-build.yml`.
+- Confirmed the repository's latest main commit before this update was `7ca88ee885e51840972dd370f808668c52f576af` (30 Dec 2026).
+- Official current-source check: Epic announced UE 5.9 on 10 Dec 2026; Blender's official release page lists 5.2.5 LTS (24 Nov 2026) and Blender 5.3.0 (10 Nov 2026). The project retains 5.2.5 LTS as a conservative candidate, not an installed/verified dependency.
+- Blender Bridge readiness probe remains blocked by the account trial/subscription setup requirement. No local Blender/UE editor or Windows runtime is available in this run.
+- No new source-code test, UE5 test, Windows build, installer or gameplay session was executed. The last known Windows workflow result is the historical run above.
+
+### Next required action
+1. On the Windows development PC, run the UE5 inventory script and the documented Third Person / 10-minute PIE gate; attach the generated inventory and measured results to the project.
+2. Complete Blender Bridge account setup and verify Desktop/Blender connectivity, then perform one original Blender-to-UE5 test-prop round trip.
+3. Keep the Electron prototype clearly labeled as prototype-only until a real UE5 project is opened and committed. Do not treat its installer as the UE5 first-release build.
+
+No new game feature, UE5 project, Blender asset, UE5 build or installer is claimed by this increment.
