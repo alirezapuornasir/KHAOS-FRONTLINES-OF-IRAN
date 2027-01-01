@@ -17,7 +17,7 @@ KHAOS is an original single-player action-adventure game. The first release is a
 
 The visual target is a compact, cinematic Iranian-inspired district with strong art direction, dense authored detail, convincing materials, atmospheric lighting and polished composition—not an unmeasured promise of photorealism.
 
-The reported target PC (i5-7500, RX 580 8 GB, 8 GB system RAM) is unverified and is a severe risk. Epic's UE5.9 documentation recommends 32 GB RAM; its Lumen GI/reflections requirements list RX 6000-series or newer, so the reported RX 580 must not be treated as a Lumen-capable target. Until hardware is remeasured, the provisional renderer direction is conventional rasterization, authored/baked lighting, carefully budgeted dynamic shadows, high-quality material work and selective post-processing. See `Docs/RENDERING_BUDGET.md`. This is a design constraint, not proof the editor runs acceptably.
+The reported target PC (i5-7500, RX 580 8 GB, 16 GB system RAM (latest owner-reported update; not freshly measured)) is unverified and is a severe risk. Epic's UE5.9 documentation recommends 32 GB RAM; the latest owner-reported system RAM is 16 GB (updated 1 Jan 2027, not independently measured), its Lumen GI/reflections requirements list RX 6000-series or newer, so the reported RX 580 must not be treated as a Lumen-capable target. Until hardware is remeasured, the provisional renderer direction is conventional rasterization, authored/baked lighting, carefully budgeted dynamic shadows, high-quality material work and selective post-processing. See `Docs/RENDERING_BUDGET.md`. This is a design constraint, not proof the editor runs acceptably.
 
 ## Production status
 
