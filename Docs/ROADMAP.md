@@ -33,7 +33,7 @@ The earlier Electron `Prototype/` is retained as reference material only; do not
 
 - Unreal Engine 5.9 (released 10 Dec 2026) is the first editor candidate to test, not a confirmed production lock.
 - Blender **5.2.5 LTS** is the conservative asset-authoring candidate; the official release page lists it as the latest 5.2 LTS maintenance build and supports the 5.2 LTS line until July 2028. Blender 5.3.0 is the current feature release (10 Nov 2026), but the project retains the LTS baseline for stability. This is a version recommendation only, not evidence that it is installed or Bridge-compatible.
-- Last owner-reported PC: Intel i5-7500, Radeon RX 580 8 GB, system RAM 8 GB. This is not a fresh inventory. Epic's UE5.9 guidance recommends 32 GB RAM; the reported 8 GB is a severe feasibility risk.
+- Latest owner-reported PC: Intel i5-7500, Radeon RX 580 8 GB, system RAM 16 GB (updated 1 Jan 2027; not freshly measured). Epic's UE5.9 guidance recommends 32 GB RAM; 16 GB remains a material capacity risk.
 - Epic's UE5.9 feature table lists RX 6000-series or newer for Lumen GI/reflections. The reported RX 580 is older; do not design the minimum target around Lumen unless a different GPU is confirmed.
 - Provisional visual direction on the reported hardware: conventional rasterized rendering, baked/authored lighting, carefully limited dynamic shadows, strong material/texture work, fog/atmosphere and selective post effects. This is a provisional design choice pending actual editor and packaged-build profiling; it is not an implemented renderer.
 - If the editor cannot pass the feasibility gate, identify a capable alternate workstation or revise the target honestly before content production.
@@ -84,3 +84,8 @@ Windows WMI's `Win32_VideoController.AdapterRAM` is a 32-bit field and may cap o
 The current `Prototype/` folder is a Three.js + Electron application (package version 0.4.0). Its Windows workflow runs JavaScript/DOM smoke checks and produces an Electron/NSIS installer. This is a useful prototype only; it is **not** the Unreal Engine 5 production project and its installer is **not** the UE5 first-release deliverable. The latest successful workflow observed in the repository audit was run #33 for commit `b7aedaf595d4de695dabf7308f5bf1088d2a72ce` (23 Dec 2026); it does not validate later source or documentation commits.
 
 The production gate remains unchanged: prove UE5 editor launch and Third Person PIE stability on the actual Windows workstation, then prove a Blender-to-UE5 test asset round trip. Until those gates pass, do not claim a UE5 project, UE5 gameplay feature, or UE5 Windows build. The one-district / one-main-mission scope and 17 Dec 2027 target remain locked.
+
+
+## Hardware report correction — 1 Jan 2027
+
+The owner has since reported that system RAM was upgraded to **16 GB DDR4**. This supersedes the older 8 GB figure in historical log entries, but it is not a fresh machine inventory. The CPU and GPU remain as last reported (i5-7500 and RX 580 8 GB). The UE5 feasibility gate remains blocked until the inventory script and actual Third Person / 10-minute PIE test are run; 16 GB is still below Epic's 32 GB recommendation.
