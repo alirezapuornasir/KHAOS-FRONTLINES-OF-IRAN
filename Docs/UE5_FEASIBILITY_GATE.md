@@ -112,3 +112,8 @@ Official references:
 The inventory script now flags the Windows `Win32_VideoController.AdapterRAM` field's 32-bit ceiling. A value at or near 4 GiB must be read as **4 GB or more / unknown above the WMI ceiling**, not proof that an 8 GB GPU has only 4 GB. Confirm dedicated GPU memory in Task Manager → Performance → GPU or in `dxdiag` before making a graphics-budget decision. Driver-reported memory and actual usable VRAM are still not a performance benchmark.
 
 This is a reporting safeguard only; it does not change the UE5 feasibility gate. The Third Person editor launch, 10-minute PIE session, close/reopen test and measured performance remain mandatory.
+
+
+## Updated owner-reported RAM — 1 Jan 2027
+
+The latest owner-reported system RAM is **16 GB DDR4**, superseding the earlier 8 GB figure above. The older 8 GB references are retained as historical records of what was reported at the time. This update is not a live inventory and does not prove that the machine can run UE5. The 16 GB capacity is still below Epic's 32 GB recommendation. Run the inventory script and the complete Third Person two-open / 10-minute PIE test before passing the gate.
