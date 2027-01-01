@@ -602,3 +602,27 @@ No UE5 project, Blender asset, game build or installer is claimed by this increm
 3. Keep the Electron prototype clearly labeled as prototype-only until a real UE5 project is opened and committed. Do not treat its installer as the UE5 first-release build.
 
 No new game feature, UE5 project, Blender asset, UE5 build or installer is claimed by this increment.
+
+## 2027-01-01 — Correct latest owner-reported RAM in feasibility baseline
+
+**Status:** Documentation correction committed. The actual UE5 runtime gate remains BLOCKED; no engine or asset work is claimed.
+
+### Concrete change
+- Corrected the current workstation baseline from 8 GB to **16 GB DDR4**, reflecting the owner's latest reported RAM upgrade. The older 8 GB figures remain in earlier dated log entries as historical records.
+- Updated README, roadmap and the UE5 feasibility gate to distinguish the latest owner-reported 16 GB from a freshly measured inventory.
+- Reaffirmed that 16 GB is still below Epic's 32 GB UE5.9 recommendation; this correction reduces the severity of the RAM gap but does not pass the feasibility gate.
+
+### Current public information checked
+- Epic's official Unreal Engine 5.9 announcement, dated 10 Dec 2026, remains the current candidate-version reference. UE 5.9 adds expanded Python editor APIs and experimental Unreal MCP/Canvas workflows; none of those features removes the need to run the editor locally. https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available
+
+### Checks and blockers
+- Re-read the canonical main production log, README, roadmap and feasibility gate before editing.
+- Blender Bridge check and computer listing both failed before reaching the local Desktop/Blender runtime because the account service requires trial/subscription setup. No Blender scene was accessed or changed.
+- Replit inspection was not attempted: this increment corrects the native workstation feasibility record, and Replit cannot establish UE5 editor/PIE readiness. The Replit connector requires interactive input and is not suitable for this non-interactive run.
+- No fresh Windows inventory, PowerShell execution, UE5 editor launch, shader compilation, Third Person PIE session, RAM/FPS measurement, Blender interchange, automated game test, build or installer was run.
+- Static text checks: verified the updated current hardware baseline says 16 GB and explicitly labels it owner-reported/not freshly measured; verified historical 8 GB entries remain unchanged.
+
+### Next required action
+Run Tools/Collect-UE5-Feasibility.ps1 on the Windows development PC, attach the generated inventory, then perform the documented UE5 Third Person two-open / 10-minute PIE test and record exact UE version, peak RAM, FPS/resolution and failures. Resolve Blender Bridge account access before attempting the first Blender-to-UE5 test-prop round trip.
+
+No UE5 project, Blender asset, game build or Windows installer is claimed by this increment.
