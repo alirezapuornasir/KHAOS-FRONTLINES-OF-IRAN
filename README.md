@@ -11,7 +11,7 @@ KHAOS is an original single-player action-adventure game. The first release is a
 - **First-release scope:** one compact authored Iranian-inspired district; one complete main mission; protagonist Kian Farzan; a small essential NPC cast; basic third-person movement/camera; interaction; objective tracking; checkpoint/save; UI; and original or properly licensed audio.
 - **Driving:** optional only if a minimal prototype does not threaten the chapter schedule; otherwise cut it.
 - **Explicitly deferred:** four-city open world, ten missions, side missions, three endings, dense traffic, advanced police simulation, multiplayer, DLC and additional countries.
-- **Version candidates:** Unreal Engine 5.9 is the first editor candidate to test; Blender 5.2.5 LTS is the conservative asset-authoring candidate; the official Blender release page lists 5.2.5 as the latest 5.2 LTS maintenance build. Blender 5.3.0 is the current feature release, but is not selected as the conservative baseline. Neither is confirmed installed or working on the development PC.
+- **Version candidates:** Unreal Engine 5.9 is the first editor candidate to test; Blender 5.2.6 LTS is the conservative asset-authoring candidate; the official build index lists a Stable Windows x64 build (reference `7ff2de0bb2c1`) on 2 Jan 2027. Blender 5.3.1 is also listed as Stable, but the project retains the 5.2 LTS line as the conservative baseline. Neither version is confirmed installed or Bridge-compatible on the development PC. Neither is confirmed installed or working on the development PC.
 
 ## Visual target and hardware-aware rendering
 
