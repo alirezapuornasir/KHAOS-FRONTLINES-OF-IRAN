@@ -10,7 +10,7 @@
 |---|---|---|
 | CPU | Intel Core i5-7500 | Old 4-core/4-thread platform; likely to constrain editor and shader work. |
 | GPU | XFX Radeon RX 580 8 GB | Older GPU; suitable only for a carefully reduced rendering target if driver stability permits. |
-| RAM | 8 GB | Below a sensible working capacity for UE5 editor + OS + tools. Highest-priority bottleneck. |
+| RAM | 16 GB DDR4 (owner-reported 1 Jan 2027; not freshly measured) | Below Epic's 32 GB recommendation; still a material capacity risk. |
 | Motherboard | ASUS B250 Mining Expert | Reported; not independently inspected in this run. |
 
 These are user-reported specifications, not a live hardware inventory. No claim is made that Unreal Engine 5 is installed or currently launches on this PC.
@@ -46,7 +46,7 @@ These are user-reported specifications, not a live hardware inventory. No claim 
 
 ## Immediate owner action
 
-Run the procedure above on the development PC and provide the UE version plus whether the Third Person template opens and plays. With the reported 8 GB RAM, do not assume the machine is production-ready. A RAM upgrade and a stable GPU/driver configuration may be needed, but confirm the actual bottleneck before buying parts.
+Run the procedure above on the development PC and provide the UE version plus whether the Third Person template opens and plays. With the latest owner-reported 16 GB RAM, do not assume the machine is production-ready; it remains below Epic's 32 GB recommendation. A RAM upgrade and a stable GPU/driver configuration may be needed, but confirm the actual bottleneck before buying parts.
 
 
 ## Automated inventory interpretation — 22 Dec 2026
@@ -69,7 +69,7 @@ The generated `KHAOS-UE5-inventory.md` is a diagnostic aid, not a benchmark. A d
 
 ### Version candidates
 - Unreal Engine **5.9** was officially released on 10 Dec 2026. Treat it as the first candidate to test, not an automatic production lock; verify plugin/tool compatibility and the actual editor launch on the target machine before selecting it.
-- Blender **5.2 LTS** is the conservative production candidate; the Blender release page lists 5.2 LTS maintenance and a newer 5.3 stable release. Prefer the LTS line for a one-person production unless a required feature justifies a newer version.
+- Blender **5.2.6 LTS** is the conservative production candidate; the official build index lists a Stable Windows x64 build (reference `7ff2de0bb2c1`) on 2 Jan 2027. Blender 5.3.1 is also listed as Stable, but retain the 5.2 LTS line for stability unless a required feature justifies the newer line.
 
 ### Official hardware guidance versus the last owner-reported PC
 | Area | Official guidance | Last reported PC | Gate implication |
@@ -99,7 +99,7 @@ The read-only inventory script now also searches common Windows Blender install 
 powershell -ExecutionPolicy Bypass -File .\Collect-UE5-Feasibility.ps1
 ```
 
-This detects a local executable only. It does **not** launch Blender, prove the version is compatible with the receiving Desktop extension, or establish Blender Bridge readiness. The official Blender release pages list Blender 5.2.5 as the latest 5.2 LTS maintenance build and Blender 5.3.0 as the current feature release (10 Nov 2026). For this one-person project, keep the 5.2 LTS line as the conservative candidate; do not jump to alpha or experimental builds. The earlier log's claim of a 5.2.6 stable Windows build with identifier `7ff2de0bb2c1` was not supported by the official stable-release page and is withdrawn. The release listing does not prove local installation, compatibility with Blender Bridge, or a successful Blender-to-Unreal export.
+This detects a local executable only. It does **not** launch Blender, prove the version is compatible with the receiving Desktop extension, or establish Blender Bridge readiness. The official Blender build index lists Blender 5.2.6 Stable Windows x64 (reference `7ff2de0bb2c1`) and Blender 5.3.1 Stable. Keep the 5.2 LTS line as the conservative candidate; do not use alpha or experimental builds for production. This current index check supersedes the earlier withdrawal of the 5.2.6 stable listing. The release listing does not prove local installation, compatibility with Blender Bridge, or a successful Blender-to-Unreal export.
 
 Official references:
 - https://www.blender.org/download/
@@ -117,3 +117,10 @@ This is a reporting safeguard only; it does not change the UE5 feasibility gate.
 ## Updated owner-reported RAM — 1 Jan 2027
 
 The latest owner-reported system RAM is **16 GB DDR4**, superseding the earlier 8 GB figure above. The older 8 GB references are retained as historical records of what was reported at the time. This update is not a live inventory and does not prove that the machine can run UE5. The 16 GB capacity is still below Epic's 32 GB recommendation. Run the inventory script and the complete Third Person two-open / 10-minute PIE test before passing the gate.
+
+
+## Official Blender build-index refresh — 2 Jan 2027
+
+The official Blender build index was checked on 2 Jan 2027. It lists Blender **5.2.6 Stable** for Windows x64 (reference `7ff2de0bb2c1`) and Blender **5.3.1 Stable** for Windows x64. Keep 5.2.6 LTS as the conservative project baseline; do not use the 5.4.0 Alpha daily build for production. This corrects the 30 Dec 2026 note that had withdrawn the 5.2.6 stable listing: the current official index now explicitly labels 5.2.6 Stable. A public build listing does not prove local installation, Bridge compatibility or a successful interchange test.
+
+Official source: https://builder.blender.org/download/daily/
