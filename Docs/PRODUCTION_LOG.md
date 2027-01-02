@@ -626,3 +626,35 @@ No new game feature, UE5 project, Blender asset, UE5 build or installer is claim
 Run Tools/Collect-UE5-Feasibility.ps1 on the Windows development PC, attach the generated inventory, then perform the documented UE5 Third Person two-open / 10-minute PIE test and record exact UE version, peak RAM, FPS/resolution and failures. Resolve Blender Bridge account access before attempting the first Blender-to-UE5 test-prop round trip.
 
 No UE5 project, Blender asset, game build or Windows installer is claimed by this increment.
+
+
+## 2027-01-02 — Refresh Blender stable baseline and remove stale workstation figures
+
+**Status:** Canonical documentation corrected from a fresh official build-index lookup. UE5 and Blender runtime gates remain blocked; no engine or asset work is claimed.
+
+### Concrete change
+- Refreshed README, roadmap and feasibility gate to record Blender 5.2.6 LTS as the conservative candidate. The official Blender build index currently lists 5.2.6 Stable for Windows x64 (reference `7ff2de0bb2c1`) and also lists Blender 5.3.1 Stable.
+- Corrected the feasibility gate's current hardware table and immediate warning from the superseded 8 GB RAM figure to the latest owner-reported 16 GB DDR4 (not freshly measured). Retained older 8 GB statements as historical records.
+- Kept Unreal Engine 5.9 as the first editor candidate to test. No production engine version is locked until the actual editor and Third Person template pass locally.
+- Preserved the one-district / one-main-mission / 17 Dec 2027 scope and all explicit deferrals.
+
+### Current public information checked
+- Epic's official Unreal Engine 5.9 announcement confirms the release date as 10 Dec 2026: https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available
+- Blender's official build index checked 2 Jan 2027 lists Blender 5.2.6 Stable Windows x64 and Blender 5.3.1 Stable Windows x64: https://builder.blender.org/download/daily/
+- The 5.2.6 stable listing now explicitly appears in the current index, correcting the earlier 30 Dec note that withdrew that listing. This is a public version listing only, not local installation or compatibility evidence.
+
+### Checks and blockers
+- Re-read the current production log, README, roadmap and UE5 feasibility gate before editing.
+- GitHub updated the following files on `main`:
+  - README: commit `26ed7d27c0630e567dc9004386c2a7f976fda555`
+  - ROADMAP: commit `46dceac7ea5487c5c1883208d3f5ad19e5e8d650`
+  - UE5 feasibility gate: commit `5c5cb9b318c00d92f1aa3ca63edfce1e017c37be`
+- Blender Bridge connection and computer-list checks both failed before reaching the local Desktop/Blender runtime; the account service requires trial/subscription setup. No Blender scene was accessed or changed.
+- No Windows inventory, PowerShell execution, UE5 editor launch, shader compilation, Third Person PIE session, RAM/FPS measurement, Blender interchange, automated game test, game build or installer was run.
+- Static review verified the current feasibility table now says 16 GB owner-reported and retains the explicit 32 GB recommendation risk. Historical 8 GB log entries remain intact.
+- Replit was not inspected because it cannot establish the native UE5/Blender feasibility gates and no prototype work was needed for this documentation correction.
+
+### Next required action
+Run `Tools/Collect-UE5-Feasibility.ps1` on the Windows development PC, attach the generated inventory, then perform the documented UE5 Third Person two-open / 10-minute PIE test and record exact UE version, peak RAM, FPS/resolution and failures. Resolve Blender Bridge account access before attempting the first Blender-to-UE5 test-prop round trip.
+
+No UE5 project, Blender asset, Blender-to-Unreal integration, gameplay build or Windows installer is claimed by this increment.
