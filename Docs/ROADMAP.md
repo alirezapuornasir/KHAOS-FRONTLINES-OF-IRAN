@@ -32,7 +32,7 @@ The earlier Electron `Prototype/` is retained as reference material only; do not
 ## Candidate tool versions and hardware risk
 
 - Unreal Engine 5.9 (released 10 Dec 2026) is the first editor candidate to test, not a confirmed production lock.
-- Blender **5.2.5 LTS** is the conservative asset-authoring candidate; the official release page lists it as the latest 5.2 LTS maintenance build and supports the 5.2 LTS line until July 2028. Blender 5.3.0 is the current feature release (10 Nov 2026), but the project retains the LTS baseline for stability. This is a version recommendation only, not evidence that it is installed or Bridge-compatible.
+- Blender **5.2.6 LTS** is the conservative asset-authoring candidate; the official build index lists a Stable Windows x64 build (reference `7ff2de0bb2c1`) on 2 Jan 2027. Blender 5.3.1 is also listed as Stable, but the project retains the 5.2 LTS line for stability. This is a version recommendation only, not evidence that it is installed or Bridge-compatible.
 - Latest owner-reported PC: Intel i5-7500, Radeon RX 580 8 GB, system RAM 16 GB (updated 1 Jan 2027; not freshly measured). Epic's UE5.9 guidance recommends 32 GB RAM; 16 GB remains a material capacity risk.
 - Epic's UE5.9 feature table lists RX 6000-series or newer for Lumen GI/reflections. The reported RX 580 is older; do not design the minimum target around Lumen unless a different GPU is confirmed.
 - Provisional visual direction on the reported hardware: conventional rasterized rendering, baked/authored lighting, carefully limited dynamic shadows, strong material/texture work, fog/atmosphere and selective post effects. This is a provisional design choice pending actual editor and packaged-build profiling; it is not an implemented renderer.
@@ -56,7 +56,7 @@ See `Docs/RENDERING_BUDGET.md` for the first-pass visual priorities and performa
 
 - Blender Bridge readiness probe is blocked by an account trial/subscription requirement; no Blender scene was accessed or changed.
 - No local UE5 editor launch, Third Person PIE run, RAM peak or FPS evidence is available.
-- The reported 8 GB system RAM is below Epic's 32 GB recommendation for UE5.9. This is a risk assessment, not a measured failure.
+- The latest owner-reported 16 GB system RAM is below Epic's 32 GB recommendation for UE5.9. This is a risk assessment, not a measured failure.
 - The repository does not yet contain a UE5 production project. No UE5 build or installer is claimed.
 - Replit is not the canonical source of truth and cannot establish the UE5/Blender feasibility gates.
 
